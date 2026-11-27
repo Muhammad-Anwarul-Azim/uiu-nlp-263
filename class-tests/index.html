@@ -106,7 +106,11 @@ img{display:block}
 .st .d{display:block;font-size:18px;line-height:30px;font-weight:600;color:var(--ink)}.st .d small{font-size:15px;line-height:22.5px;font-weight:500;color:var(--text)}
 /* the primary materials of a class: its slides, recording, practice problems and textbook pages */
 .st .pm{margin:12px 0 4px;padding:12px 16px 12px 17px;background:var(--white);border-left:3px solid var(--orange);border-radius:0 5px 5px 0;font-size:16px;line-height:24px}.st.next .pm{background:var(--band)}
-.st .pm ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px}.st .pm a{font-weight:700}
+.st .pm ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.st .pm a{font-weight:700}
+/* the slides of a class: the one control a student should find first, a slate button with an orange ring */
+.st .pm a.go{display:inline-block;padding:6px 18px;border-radius:5px;background:var(--slate);color:var(--white);box-shadow:0 0 0 3px rgba(246,139,31,.45),0 2px 10px rgba(246,139,31,.35);transition:background .15s,box-shadow .15s}
+.st .pm a.go:hover{background:var(--teal);text-decoration:none;box-shadow:0 0 0 3px rgba(246,139,31,.75),0 2px 14px rgba(246,139,31,.5)}
+.st .pm a.go:focus-visible{outline-offset:4px}
 .st .pm .bk{display:grid;grid-template-columns:80px 1fr;gap:0 8px}.st .pm ul+.bk{margin-top:6px}.st .pm .bk>span{font-weight:600;color:var(--text)}
 
 .calw{position:relative}
@@ -188,6 +192,7 @@ footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,2
   .bar,.brand,footer,footer h3,footer a,footer .end{color:var(--ink)}
   .bar{border-bottom:1px solid var(--line)}
   .nav,.xall,.mtabs,.tip,.st .chev{display:none!important}
+  .st .pm a.go{background:none;color:var(--teal);box-shadow:none;padding:0}
   .sw button:not(.on){display:none}.sw button.on{background:none;border:0;color:var(--text);padding:0;height:auto}.sw button.on .chk{display:none}
   .st .x{grid-template-rows:1fr!important}.st,.mo,.score .c,.spec .c,.legend{break-inside:avoid}h2,h3,.shrow{break-after:avoid}
   .months{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-flow:row!important;gap:28px 40px!important;overflow:visible!important}
