@@ -183,19 +183,6 @@
 .reveal section.s01 .s01-foot .label { margin: 0; }
 .reveal section.s01 .s01-logo { display: block; height: var(--spacing-12); width: auto; margin: 0; }
 </style>
-<aside class="notes">
-<p>Class 1 of 24: an introduction to natural language processing (CSE 4811 / DS 4213). The strip shows the course: this is the first of 24 classes.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="two-kinds-of-language" class="slide level2 s02" data-section="Language">
 <h2>Two kinds of language</h2>
@@ -241,19 +228,6 @@
 .reveal section.s02 .s02-arr { width: 82px; height: 16px; margin: 0 12px; flex: none; }
 .reveal section.s02 .s02-arr path { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
 </style>
-<aside class="notes">
-<p>What is a natural language? Bangla, English, Arabic, French: the languages people speak. In a natural language, the language comes first and the grammar later: people speak first; grammar describes the language afterwards. Then what is an unnatural language? The opposite of natural: formal. In a formal language the order is reversed: grammar first, then the language. The rules are written first, and the language follows them.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="four-formal-languages" class="slide level2 s03">
 <h2>Four formal languages</h2>
@@ -272,19 +246,6 @@
 .reveal section.s03 .s03-x code { background: none; padding: 0; font-size: 34px; }
 .reveal section.s03 .s03-legal { flex-direction: column; align-items: flex-start; justify-content: center; font-size: 28px; line-height: 38px; font-weight: 300; }
 </style>
-<aside class="notes">
-<p>Four formal languages, in the order they appear. Algebra: (a + b) squared = a squared + 2ab + b squared. Logic: for every x, if x is a student, then there is a y such that x is enrolled in y. A legal contract: defined terms, numbered clauses, no pronouns. Code: for i in range(10): print(i). Each symbol has one meaning.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="processing-a-formal-language-is-easy" class="slide level2 s04">
 <h2>Processing a formal language is easy</h2>
@@ -318,19 +279,6 @@
 .reveal section.s04 .s04-n.accent { padding: 16px 15px; }
 .reveal section.s04 .s04-n .ex { font-size: 24px; line-height: 32px; font-weight: 400; white-space: nowrap; }
 </style>
-<aside class="notes">
-<p>A program in a formal language: for i in range(10): print(i). First, the grammar checks it: valid or invalid? Then the rules give the meaning: a compiler extracts the meaning. Here: print the numbers 0 to 9. A formal language is unambiguous by design, so there is exactly one meaning. This was solved by the 1960s. It is not in this course; it is taught in Compiler Design.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="nlp-text-in-useful-output-out" class="slide level2 s05">
 <h2>NLP: text in, useful output out</h2>
@@ -388,19 +336,6 @@
 .reveal .slides section.s05 .s05-ty .tag.fragment.visible { background: var(--layer-accent); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--layer-accent); }
 html.print-pdf .reveal .slides section.s05 .s05-ty .tag.fragment { background: var(--layer-accent); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--layer-accent); }
 </style>
-<aside class="notes">
-<p>Processing a natural language: text in, useful output out. News topic classification, today’s task: the input is a headline, the output is one label. “Apple security flaw could allow hackers to intercept emails”: science and technology. Sentiment analysis: a review in, one label out. “The food was cold and the service slow.”: negative. Part-of-speech tagging: a sentence in, one label per word out. “Dhaka beat India”: noun, verb, noun. Translation, English to Bangla: a sentence in, a sentence out. “The sun is rising”: সূর্য উঠছে. Query to a database: a question in; the output is a query, then its answer. “Find all students in section A”: Rafi and Shondha. Every output can be written as text.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="why-natural-language-is-hard" class="slide level2 s06">
 <h2>Why natural language is hard</h2>
@@ -446,19 +381,6 @@ html.print-pdf .reveal .slides section.s05 .s05-ty .tag.fragment { background: v
 .reveal section.s06 .s06-list span.ex { color: var(--text-primary); }
 .reveal section.s06 .s06-list small { font-size: 14px; line-height: 18px; color: var(--text-helper); }
 </style>
-<aside class="notes">
-<p>Why natural language is hard. Ambiguity: one word, many meanings, depending on context. The Bangla word কাল means yesterday in আমি কাল গিয়েছিলাম and tomorrow in আমি কাল যাব. Only the verb tells which. English: “I saw her duck.” Her duck, the bird; or she ducked. World knowledge: “The box was in the pen.” (Bar-Hillel, 1960). To read pen correctly, as a pen for animals or children and not a writing pen, the reader must know how big a box is. Variation: spelling, dialect, new words. No complete grammar: nobody has written all the rules.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="the-first-attempt-rules-1947-to-1966" class="slide level2 s07" data-auto-animate="true" data-auto-animate-easing="cubic-bezier(0.4, 0.14, 0.3, 1)" data-section="History">
 <h2 data-id="quarto-animate-title">The first attempt: rules, 1947 to 1966</h2>
@@ -540,23 +462,6 @@ html.print-pdf .reveal .slides section.s05 .s05-ty .tag.fragment { background: v
   .reveal section.s07 [data-auto-animate-target] { transition: none !important; }
 }
 </style>
-<aside class="notes">
-<p>The first attempt at machine translation: rules written by hand, 1947 to 1966.</p>
-<p>1947, Weaver: Russian is English “coded in some strange symbols”. Let’s decode it.</p>
-<p>1954, Georgetown and IBM: 60 Russian sentences, 250 words, six rules. “Solved in three to five years.” The dashed window on the axis is that promise: 1954 plus three to five years, so 1957 to 1959.</p>
-<p>1966, the ALPAC report: slower, less accurate, twice the cost of a human. Funding stops.</p>
-<p>Reason: rules cannot handle scale and ambiguity.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="from-rules-to-learning" class="slide level2 s08" data-auto-animate="true" data-auto-animate-easing="cubic-bezier(0.4, 0.14, 0.3, 1)">
 <h2 data-id="quarto-animate-title">From rules to learning</h2>
@@ -647,28 +552,6 @@ html.print-pdf .reveal .slides section.s05 .s05-ty .tag.fragment { background: v
   .reveal section.s08 [data-auto-animate-target] { transition: none !important; }
 }
 </style>
-<aside class="notes">
-<p>The same timeline, zoomed out to 1940 to 2025; each year has the same width.</p>
-<p>1947 to 1966: the first attempt, with rules.</p>
-<p>1966 to 1990: funding stops.</p>
-<p>1990, IBM: translation by counting, not by rules.</p>
-<p>2003, Bengio: a neural network predicts the next word (class 7).</p>
-<p>2013: word vectors (class 7).</p>
-<p>2017: the Transformer, “Attention is all you need” (classes 9 to 13).</p>
-<p>2018 to 2020: BERT, GPT-2, GPT-3. One model can do many tasks.</p>
-<p>November 2022: ChatGPT.</p>
-<p>One idea: stop writing rules; learn from text.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="forty-years-then-two-months" class="slide level2" data-section="History">
 <h2>Forty years, then two months</h2>
@@ -688,19 +571,6 @@ html.print-pdf .reveal .slides section.s05 .s05-ty .tag.fragment { background: v
 <style>
 .hbars.adopt { margin-top: 8px; row-gap: 36px; --bar: 36px; }
 </style>
-<aside class="notes">
-<p>Another phase transition. Forty years, then two months: the time from launch to mass use. Electricity: 1882 to half of US homes, about 1925. Personal computer: 1977 to half of US homes, 2000. Internet: 1991 to half of US adults, 2000. ChatGPT: November 2022 to 100 million users, January 2023. OpenAI reported 800 million weekly users in October 2025.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="failing-student-to-near-expert-in-three-years" class="slide level2 s10">
 <h2>Failing student to near expert in three years</h2>
@@ -751,23 +621,6 @@ html.print-pdf .reveal .slides section.s05 .s05-ty .tag.fragment { background: v
 .reveal .slides section.s10 .fragment.wipe.visible { clip-path: inset(0 0 0 0); }
 html.print-pdf .reveal .slides section.s10 .fragment.wipe { clip-path: none; }
 </style>
-<aside class="notes">
-<p>Model performance on MMLU: exam questions from 57 university subjects.</p>
-<p>GPT-3, 2020: 44 %. A failing student.</p>
-<p>GPT-4, 2023: 86 %.</p>
-<p>Expert human: about 90 %. This is an estimate.</p>
-<p>From GPT-3 to GPT-4: 86 - 44 = 42 points in three years (2020 to 2023). Failing student to expert in three years.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="ai-assistants-at-work-three-studies-2023" class="slide level2">
 <h2>AI assistants at work: three studies, 2023</h2>
@@ -783,19 +636,6 @@ html.print-pdf .reveal .slides section.s10 .fragment.wipe { clip-path: none; }
 .work3 .stat .v { font-size: 112px; }
 .work3 .stat .l { font-size: 24px; line-height: 32px; margin-top: 24px; }
 </style>
-<aside class="notes">
-<p>Three controlled studies, 2023. Each compared the same work done with and without an AI assistant (a large language model). Noy and Zhang (Science): 40 % less time on writing tasks, quality rated 18&nbsp;% higher. Brynjolfsson, Li and Raymond: 14 % more issues resolved per hour, 5,000 support agents; 34 % for new staff. Dell’Acqua and others: 40 % higher quality from 758 consultants, 25 % faster.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="todays-task" class="slide level2 divider dark" data-background-color="#161616" data-section="Today’s task">
 <h2>Today’s task</h2>
@@ -811,19 +651,6 @@ html.print-pdf .reveal .slides section.s10 .fragment.wipe { clip-path: none; }
 <style>
 .topics6 { margin-top: 56px; }
 </style>
-<aside class="notes">
-<p>Today’s task: a news item goes in, and one of six topics comes out, in Bangla and in English. The six topics keep these colours on every slide.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="two-items-from-the-training-set" class="slide level2 s13">
 <h2>Two items from the training set</h2>
@@ -859,21 +686,6 @@ html.print-pdf .reveal .slides section.s13 .fragment.s13-pick { background-color
 html.print-pdf .reveal .slides section.s13 .s13-pick::before { clip-path: none; }
 @media (prefers-reduced-motion: reduce) { .reveal .slides section.s13 .s13-pick, .reveal .slides section.s13 .s13-pick::before { transition: none !important; } }
 </style>
-<aside class="notes">
-<p>Two items from the training set: one Bangla, one English. Each item is a news text with exactly one of the six topic labels.</p>
-<p>The Bangla item (headline and first lines) is labeled sports; in the data file: bn · sports. The English item (headline and one sentence) is labeled science and technology; in the data file: en · science_technology.</p>
-<p>Ask the class: how can a program do this? Today we build one answer.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="our-dataset-six-topics-two-languages" class="slide level2 s14">
 <h2>Our dataset: six topics, two languages</h2>
@@ -920,7 +732,7 @@ html.print-pdf .reveal .slides section.s13 .s13-pick::before { clip-path: none; 
 <div class="s14-low fragment" data-fragment-index="3">
   <div class="s14-lab"><span class="s14-big">44,000</span><span class="s14-small">labeled items</span></div>
   <div class="s14-meter">
-    <div class="s14-barrow"><div class="s14-bar" role="img" aria-label="44,000 labeled items: 40,000 training and 4,000 development"><span class="s14-tr"></span><span class="s14-dv"></span></div><span class="s14-hd">+ a hidden test set on Kaggle</span></div>
+    <div class="s14-barrow"><div class="s14-bar" role="img" aria-label="44,000 labeled items: 40,000 training and 4,000 development"><span class="s14-tr"></span><span class="s14-dv"></span></div></div>
     <div class="legend s14-leg">
       <span><span class="sw" style="--c: var(--mark-accent)"></span>40,000 training</span>
       <span><span class="sw" style="--c: var(--mark-context)"></span>4,000 development</span>
@@ -971,7 +783,6 @@ html.print-pdf .reveal .slides section.s13 .s13-pick::before { clip-path: none; 
 .reveal section.s14 .s14-bar { display: flex; height: 32px; flex: 1 1 0; }
 .reveal section.s14 .s14-tr { flex: 40000 1 0; background: var(--mark-accent); }
 .reveal section.s14 .s14-dv { flex: 4000 1 0; background: var(--mark-context); margin-left: 2px; }
-.reveal section.s14 .s14-hd { flex: none; font-size: 17px; color: var(--text-secondary); white-space: nowrap; }
 .reveal section.s14 .s14-leg { margin-top: 12px; }
 .reveal section.s14 .s14-sw-hd { background: none; box-shadow: inset 0 0 0 1.5px var(--mark-context); }
 .reveal section.s14 .s14-mt { display: block; font-size: 20px; line-height: 26px; margin-bottom: 6px; }
@@ -985,25 +796,6 @@ html.print-pdf .reveal .slides section.s13 .s13-pick::before { clip-path: none; 
 html.print-pdf .reveal .slides section.s14 .s14-c circle { opacity: 1 !important; transition: none !important; }
 .reveal section.s14 .s14-src { position: absolute; left: var(--pad-side); right: var(--pad-side); bottom: calc(var(--pad-bottom) + 12px); margin: 0; }
 </style>
-<aside class="notes">
-<p>Macro-F1, the metric: for each topic, the F1 score balances precision and recall; macro-F1 is their plain average over the six topics. Perfect = 1.0; random guessing ≈ 0.17. Our dataset: news items in six topics, in Bangla and in English. 44,000 labeled items: 40,000 for training, 4,000 for development, and a hidden test set on Kaggle. Each dot is ten training items.</p>
-<p>Training items per topic, Bangla then English: national politics 3,334 and 3,475; international 3,334 and 3,475; sports 3,333 and 3,217; business and economy 3,333 and 3,474; entertainment 3,333 and 3,473; science and technology 3,333 and 2,886. Total: 20,000 Bangla and 20,000 English.</p>
-<p>Development items per topic: 334 Bangla and 334 English for national politics and for international; 333 and 333 for each of the other four topics. Total: 2,000 Bangla and 2,000 English.</p>
-<p>Totals per topic (training + development, both languages): national politics 7,477; international 7,477; sports 7,216; business and economy 7,473; entertainment 7,472; science and technology 6,885; all topics 44,000.</p>
-<p>A Bangla item is the headline and the first lines, about 60 words. An English item is the headline and one sentence, about 30 words.</p>
-<p>Metric: macro-F1. Perfect = 1.0; random guessing ≈ 0.17.</p>
-<p>Sources. Bangla: Potrika, Ahmad et al.&nbsp;2022, Mendeley Data, CC BY 4.0. English: News Category Dataset, Rishabh Misra 2022, HuffPost 2012 to 2022, CC BY 4.0. Both modified: extracts only, labels merged.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="corpus-the-training-data" class="slide level2 s15">
 <h2>Corpus: the training data</h2>
@@ -1050,21 +842,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe { clip-path: none;
 html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-after { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .reveal .slides section.s15 .s15-wipe, .reveal .slides section.s15 .s15-now, .reveal .slides section.s15 .s15-after { transition: none !important; } }
 </style>
-<aside class="notes">
-<p>A corpus is a body of text collected for study, of known origin: we know the author, the date, the language and the purpose.</p>
-<p>Today’s corpus is the C1 training set: 40,000 news items, half Bangla (20,000), half English (20,000). It has 1.82 million words: 1.21 million Bangla and 0.61 million English (1.21 + 0.61 = 1.82). It has 11.8 million characters.</p>
-<p>Same number of items, but Bangla has two thirds of the words (1.21 / 1.82 ≈ 0.66). A Bangla item has about twice as many words: about 60 (headline and first lines; 1.21 million / 20,000 ≈ 60) against about 30 for an English item (headline and one sentence; 0.61 million / 20,000 ≈ 30).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="how-big-are-training-corpora" class="slide level2 s16">
 <h2>How big are training corpora?</h2>
@@ -1126,20 +903,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
 .reveal section.s16 .s16-ours .s16-name, .reveal section.s16 .s16-ours .s16-v { font-weight: var(--weight-semibold); }
 .reveal section.s16 .s16-np .s16-name, .reveal section.s16 .s16-np .s16-yr, .reveal section.s16 .s16-q { font-size: 17px; fill: var(--text-helper); }
 </style>
-<aside class="notes">
-<p>How big are training corpora? Corpus size in tokens, on a log scale: each gridline is ten times the one before. Ours is counted in words.</p>
-<p>C1 training set (ours), 2026: 1.82 million words; 0.027 GB; 2 languages, Bangla and English; sources Potrika and HuffPost. Bangla2B+ (BanglaBERT), 2022: over 2 billion tokens; 27.5 GB; 1 language, Bangla; 110 Bangla websites. WebText (GPT-2), 2019: tokens not published; 40 GB; 1 language, English; 8 million web pages linked from Reddit. GPT-3, 2020: 300 billion tokens seen in training; 570 GB, the Common Crawl part; 93 % English by words; Common Crawl, WebText2, books, Wikipedia. Llama 3, 2024: 15 trillion tokens; size in GB not published; 8 supported languages; web, code, maths; the data is not released. Qwen3, 2025: 36 trillion tokens; size in GB not published; 119 languages; web, PDF documents, synthetic maths and code. Claude; GPT-4 and later: tokens, size, languages and sources not published.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="what-is-a-token" class="slide level2 s17">
 <h2>What is a token?</h2>
@@ -1186,24 +949,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
 .reveal section.s17 .tk-f { font-size: var(--size-small); line-height: 28px; }
 .reveal section.s17 .tk-f small { display: block; font-size: var(--size-label); line-height: 24px; color: var(--text-secondary); }
 </style>
-<aside class="notes">
-<p>Tokenizer: text → tokens. A token is the unit a program reads. Three ways to cut the same text, shown on the Bangla word ভারতকে and the English word newer.</p>
-<p>Characters: ভ া র ত ক ে and n e w e r. A few hundred distinct units; the sequence is long. (The vowel signs া and ে are characters of their own; the dotted circle shows where the letter they attach to would stand.)</p>
-<p>Words: ভারতকে and newer. Tens of thousands of distinct units, and growing; the sequence is short.</p>
-<p>Subwords: ভারত কে and new er. The number of units is chosen: 32,000 to 262,000. The sequence is between the two. In this example both cuts fall at meaningful pieces: ভারত (India) + কে (the object ending), and new + er. The subword row sits in the middle of the table because it lies between the other two.</p>
-<p>A token need not be a word. Subword vocabulary is fixed in advance. An unseen word is spelled from known pieces.</p>
-<p>Today: words, cut by one regular expression. Class 4: subwords, learned from the corpus (byte-pair encoding).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="three-ways-to-cut-text-into-tokens" class="slide level2 s18">
 <h2>Three ways to cut text into tokens</h2>
@@ -1460,19 +1205,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
   fontsIn.then(function () { document.addEventListener('DOMContentLoaded', function () { whenReady(start); }); if (document.readyState !== 'loading') whenReady(start); });
 })();
 </script>
-<aside class="notes">
-<p>Three ways to cut the same text into tokens. The corpus: three toy sentences, dhaka beat india in dhaka; india beat dhaka in dhaka; a new film in dhaka. Step 1, characters: every letter is one token. 57 tokens. The vocabulary lists each distinct token once: 13 characters. Each first occurrence is highlighted and copied into the vocabulary. Step 2, words: split at spaces. 15 tokens; a vocabulary of 7 words. Step 3, subwords: pieces chosen in advance (class 4), for example dha + ka and in + di + a. 24 tokens; a vocabulary of 8. Step 4, the training set, 40,000 news items (one dot = ten items; Bangla 3,334, 3,334, 3,333, 3,333, 3,333, 3,333; English 3,475, 3,475, 3,217, 3,474, 3,473, 2,886). Tokens: characters 11.8 million, subwords 3.69 million, words 1.82 million. Vocabulary: characters 290, subwords 40,286, words 111,441. On the training set the rule holds: characters give long sequences and a small vocabulary; words give short sequences and a large vocabulary; subwords sit in between. (On the three toy sentences the vocabulary order is reversed, 13, 8, 7, because the corpus is tiny: only 7 distinct words, but already 13 distinct letters.) Subwords here: the o200k_base tokenizer, used in GPT-4o. 40,286 is the number of its subwords that occur in our training set; the tokenizer’s full vocabulary is about 200,000 (slide 20). Each panel has its own linear scale.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="the-context-window" class="slide level2 s19">
 <h2>The context window</h2>
@@ -1499,22 +1231,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
 .reveal section.s19 .hbars.cw .cw-q .hl-val { color: var(--text-helper); font-size: 20px; }
 .reveal section.s19 .cw-why { position: absolute; left: var(--spacing-05); top: 50%; transform: translateY(-50%); font-size: var(--size-label); color: var(--text-helper); white-space: nowrap; }
 </style>
-<aside class="notes">
-<p>A model reads a fixed number of tokens at a time: its context window. GPT-2: 1,024 tokens. How much text fits depends on the unit.</p>
-<p>Characters: small vocabulary; 1,024 tokens ≈ 160 words.</p>
-<p>Subwords (GPT-4o): fixed vocabulary; 1,024 tokens ≈ 820 English words, ≈ 420 Bangla words. The same tokenizer fits about half as many Bangla words as English words (420 / 820 ≈ 0.51).</p>
-<p>The window size is GPT-2’s; the subword counts use the GPT-4o tokenizer, as in the original slide. Words: short sequence, one token per word, so 1,024 tokens would hold 1,024 words. But the vocabulary grows with every new word, so the outline bar is not a practical choice.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="how-big-is-a-vocabulary" class="slide level2 s20">
 <h2>How big is a vocabulary?</h2>
@@ -1560,21 +1276,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
 .reveal section.s20 .hbars.voc .hl-lab .yr { margin-left: var(--spacing-03); font-size: var(--size-label); color: var(--text-helper); }
 .reveal section.s20 .v20-st .stat .l .sw { margin-right: var(--spacing-03); position: relative; top: -2px; }
 </style>
-<aside class="notes">
-<p>Our training set, counted in words: 1.82 million word instances (running words, repeats counted); 111,441 word types (distinct words: today’s vocabulary); 60,715 types occurring at least 2 times (kept in the lab).</p>
-<p>Vocabulary size of well-known tokenizers, all subword tokenizers: BanglaBERT (2022) 32,000; GPT-2 (2019) 50,257; Llama 3 (2024) 128,256; Qwen3 (2025) about 152,000; GPT-4o (2024) about 200,000; Gemma 3 (2025) 262,000.</p>
-<p>The blue bars are ours, counted in words; the grey bars are subword vocabularies. Our 111,441 word types are more than BanglaBERT’s and GPT-2’s, and fewer than those of Llama 3, Qwen3, GPT-4o and Gemma 3. Even the 60,715 types we keep are more than GPT-2’s 50,257. A word vocabulary also keeps growing with more text; a subword vocabulary is fixed in advance.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="from-text-to-vectors" class="slide level2 divider dark" data-background-color="#161616" data-section="From text to vectors">
 <h2>From text to vectors</h2>
@@ -1592,19 +1293,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
 .t2v-vec span { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; background: var(--dark-layer-02); font-size: 22px; color: var(--dark-text-primary); font-variant-numeric: tabular-nums; }
 .t2v-vec span.hi { background: var(--interactive); }
 </style>
-<aside class="notes">
-<p>From here on: how to turn a text into numbers that a program can compare. The vector on the right is the bag of words of the first toy text, built on the next slides.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="each-text-becomes-a-vector" class="slide level2 s22" data-section="From text to vectors">
 <h2>Each text becomes a vector</h2>
@@ -1674,22 +1362,6 @@ html.print-pdf .reveal .slides section.s15 .fragment.s15-wipe ~ .s15-now, html.p
 .reveal section.s22 .s22-note > span { display: block; }
 html.print-pdf .reveal section.s22 .s22-svg .fragment.hlw, html.print-pdf .reveal section.s22 .s22-svg .fragment.hlc { fill: transparent !important; stroke: transparent !important; }
 </style>
-<aside class="notes">
-<p>A text of any length becomes one vector x in R^|V|: one position per vocabulary word. The toy vocabulary has seven words in a fixed order: 1 a, 2 beat, 3 dhaka, 4 film, 5 in, 6 india, 7 new.</p>
-<p>First text, dhaka beat india: a text of three words. Its vector has seven positions, one for each word of the vocabulary; the positions start empty. dhaka goes to position 3, beat to position 2, india to position 6. The vocabulary fixes the position, not the order of the words in the text.</p>
-<p>Second text, a new film in dhaka: five words. The same seven positions, in the same order: a 1, new 7, film 4, in 5, dhaka 3. 5 of 7 positions used; the length is always 7.</p>
-<p>Our corpus: 111,441 word types in one list, Bangla and English, so x is in R^111,441. |V| is the size of the vocabulary, the number of word types. Each position holds one number about its word. What value goes in each position? The next slide answers: the count.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="bag-of-words-count-every-word" class="slide level2" data-section="From text to vectors">
 <h2>Bag of words: count every word</h2>
@@ -1751,19 +1423,6 @@ html.print-pdf .reveal section.s22 .s22-svg .fragment.hlw, html.print-pdf .revea
 .reveal table.hm.bow td.rh { font-size: 24px; color: var(--text-primary); padding-right: 32px; }
 .reveal table.hm.bow th.rh { font-family: var(--sans); vertical-align: bottom; }
 </style>
-<aside class="notes">
-<p>Rows are texts, columns are the vocabulary. For each text, count each vocabulary word in turn. Text 1, dhaka beat india in dhaka: a 0, beat 1, dhaka 2, film 0, in 1, india 1, new 0. Text 2 has the same counts. Text 3, a new film in dhaka: a 1, beat 0, dhaka 1, film 1, in 1, india 0, new 1. dhaka and in occur in all three texts (highlighted); dhaka = 2 is the largest count of row 1 but says nothing about the topic. Texts 1 and 2 have different word orders but the same row: the bag of words keeps counts and loses order.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="bag-of-words-almost-all-zeros" class="slide level2 s24" data-section="From text to vectors">
 <h2>Bag of words: almost all zeros</h2>
@@ -1810,21 +1469,6 @@ html.print-pdf .reveal section.s22 .s22-svg .fragment.hlw, html.print-pdf .revea
 .reveal .slides section.s24 .s24-svg .fragment.after.visible { transition-delay: 600ms; }
 html.print-pdf .reveal section.s24 .s24-svg .fragment.shrink { transform: scaleX(0.5448) !important; transition: none !important; }
 </style>
-<aside class="notes">
-<p>Almost all zeros: 111,441 columns (the original said about 111,000), about 45 non-zero per text. Store only the non-zeros. The strip is one text as a vector: each blue mark is a non-zero count, everything else is zero. The positions of the marks are illustrative.</p>
-<p>Words seen once have no use on new text. We dropped those: of the 111,441 word types in the training set, 60,715 are seen at least twice and are kept (54.5 %); 111,441 - 60,715 = 50,726 types seen only once are dropped.</p>
-<p>Two problems remain: a long text has larger counts than a short one on the same topic, and “the” or এবং counts as much as ক্রিকেট.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="two-problems-of-raw-counts" class="slide level2 s25" data-section="From text to vectors">
 <h2>Two problems of raw counts</h2>
@@ -1868,21 +1512,6 @@ html.print-pdf .reveal section.s24 .s24-svg .fragment.shrink { transform: scaleX
 .reveal section.s25 .s25-sol1 { left: 64px; }
 .reveal section.s25 .s25-sol2 { left: 656px; }
 </style>
-<aside class="notes">
-<p>Two problems of raw counts.</p>
-<p>Length. The same text written twice has twice the counts: dhaka beat india gives beat 1, dhaka 1, india 1; the same text twice gives 2, 2, 2. Solution: scale each row to length 1. The length of (1, 1, 1) is the square root of 3, about 1.73; the length of (2, 2, 2) is the square root of 12, about 3.46, twice as long. Divided by its length, each row becomes (0.58, 0.58, 0.58), because 1 / 1.73 = 0.58: the same vector.</p>
-<p>Common words. dhaka and in are in all three toy texts. In the bag of words, row 1 has dhaka = 2: the largest count, but dhaka is not a topic word. “the” or এবং counts as much as ক্রিকেট. Solution: weight each word by how rare it is. That weight is idf, on the next slide.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="inverse-document-frequency" class="slide level2 s26" data-section="From text to vectors">
 <h2>Inverse document frequency</h2>
@@ -2010,22 +1639,6 @@ html.print-pdf .reveal .slides section.s26 .s26-svg .fragment.pg { transition-de
   fonts.then(function () { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { whenReady(start); }); else whenReady(start); });
 })();
 </script>
-<aside class="notes">
-<p>Inverse document frequency: idf(w) = log(N / df(w)). The formula computes in place, one word per step: w becomes the word, N becomes 3, the texts that contain the word light up and df becomes their number, then the log and the result; the point lands on the plot. At the end the formula returns to its general form. N: number of texts. df(w): number of texts that contain w.</p>
-<p>The three toy texts, N = 3: dhaka beat india in dhaka; india beat dhaka in dhaka; a new film in dhaka.</p>
-<p>a, film, new are in one text: df = 1, idf = log 3 = 1.10. beat, india are in two texts: df = 2, idf = log 1.5 = 0.41. dhaka, in are in all three texts: df = 3, idf = log 1 = 0.00. The values use the natural logarithm.</p>
-<p>In all texts → 0; in one text → the highest weight.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="from-counts-to-tf-idf" class="slide level2 s27" data-section="From text to vectors">
 <h2>From counts to TF-IDF</h2>
@@ -2143,23 +1756,6 @@ html.print-pdf .reveal section.s27 .s27-len .val > .fade-out { display: none; }
   .reveal section.s27 .s27-fig * { transition: none !important; }
 }
 </style>
-<aside class="notes">
-<p>From counts to TF-IDF: start from the counts, then two steps. TF is the term frequency: the count of a word in a text. Start from the counts: the bag of words of the three toy texts (rows 1, 2, 3).</p>
-<p>Step 1: count × idf. Multiply each count by the idf of its word (the row above the words). dhaka and in have idf 0.00, so they become 0 in every row, even dhaka = 2. Rows 1 and 2: beat 1 × 0.41 = 0.41 and india 1 × 0.41 = 0.41; the other entries are 0. Row 3: a, film and new, 1 × 1.10 = 1.10; the other entries are 0. Rarer words retain weight.</p>
-<p>Step 2: scale each row to length one. Divide every entry by the length of its row. Row 1: length = √(0.41² + 0.41²) = 0.57. Divide each entry by 0.57: 0.41 / 0.57 = 0.71. Row 2: the same. Row 3: length = √(1.10² + 1.10² + 1.10²) = 1.90. Divide each entry by 1.90: 1.10 / 1.90 = 0.58. (With the rounded 1.10 a student gets 1.10 × √3 = 1.91; the slide uses log 3 = 1.099, so the length is 1.903 ≈ 1.90, and 1.099 / 1.903 = 0.58.) If a student gets 0.58 and 0.72 for row 1: the slide uses the unrounded idf, log 1.5 = 0.405, so the length is 0.573 and 0.405 / 0.573 = 0.71.</p>
-<p>Colours: grey is 0; in each step, the darker the blue, the larger the value. The bars on the right show each row’s length to scale: after the division every row has length 1.</p>
-<p>dhaka, in → 0; rarer words keep their weight; every row has length 1.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="tf-idf-on-the-real-corpus" class="slide level2 s28" data-section="From text to vectors">
 <h2>TF-IDF on the real corpus</h2>
@@ -2225,22 +1821,6 @@ html.print-pdf .reveal section.s27 .s27-len .val > .fade-out { display: none; }
 .reveal section.s28 .hl-trk .fragment.grow.visible { transition-delay: calc(var(--d) * 120ms); }
 .reveal section.s28 .hl-trk .fragment.grow.visible ~ .hl-val { transition-delay: calc(var(--d) * 120ms + 450ms); }
 </style>
-<aside class="notes">
-<p>TF-IDF on the real corpus.</p>
-<p>Left: idf of four words on the 40,000 training texts. Which idf is largest? Ask the class before the click. the 0.97; এবং 2.44; ক্রিকেট 3.98; football 5.09. The common words (the, এবং) are in many texts and get a low idf; the topic words (ক্রিকেট, football) are rare and get a high idf.</p>
-<p>Right: one news item, “Apple Security Flaw Could Allow Hackers To Intercept Emails”, and its TF-IDF weights. Lightest: of 0.04, to 0.04, the 0.03. Heaviest: ipod 0.31, apple 0.30, intercept 0.29, patches 0.27. The slide shows only the headline: ipod, patches, the and of are in the rest of the item; only to, apple and intercept are in the headline.</p>
-<p>Topic words → highest weights.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="cosine-similarity-the-angle-between-two-texts" class="slide level2 s29" data-section="From text to vectors">
 <h2>Cosine similarity: the angle between two texts</h2>
@@ -2325,23 +1905,6 @@ html.print-pdf .reveal section.s29 .lab.fade-out { display: none; }
   .reveal section.s29 .s29-fig { transition: none; }
 }
 </style>
-<aside class="notes">
-<p>Cosine similarity: the angle between two texts.</p>
-<p>Every row has length one. So the dot product of two rows is the cosine of the angle between them: cos θ = x · y / (‖x‖ ‖y‖) = x · y.</p>
-<p>In the picture both arrows have length 1, so both end on the grey arc. The blue segment is cos θ: how far y reaches along x.</p>
-<p>1 → same words, same proportions: the two arrows point the same way, the angle is 0. 0 → no weighted word shared: the arrows are at right angles.</p>
-<p>The toy texts after TF-IDF: row 1 = row 2 = (0, 0.71, 0, 0, 0, 0.71, 0); row 3 = (0.58, 0, 0, 0.58, 0, 0, 0.58). Rows 1 and 2 → 1.00: the same direction (0.71 × 0.71 + 0.71 × 0.71 = 1.00, with the unrounded 0.707). Rows 1 and 3 → 0.00: no position where both are non-zero, so every product is 0; they are at right angles.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="classify-by-the-nearest-topic-average" class="slide level2 s30" data-section="Classification">
 <h2>Classify by the nearest topic average</h2>
@@ -2604,19 +2167,6 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
   });
 })();
 </script>
-<aside class="notes">
-<p>This classifier uses all 111,441 word types of the training set; the lab version keeps the 60,715 seen at least twice. Classify a news item by the nearest topic average. The line under the title names each step: 1 Vectorize: each training news item becomes a TF-IDF vector. 2 Average: for each topic, average its vectors, giving six topic averages. 3 Compare: a new article becomes a TF-IDF vector, and we compute its cosine similarity with each of the six averages. 4 Predict: the topic with the highest cosine similarity is the prediction. Step 1: each dot stands for a training text, as a TF-IDF vector of length 1; texts of one topic lie close together. The picture is a sketch (200 dots per topic): the real vectors have 111,441 dimensions, one per vocabulary word. Step 2: average the vectors of each topic, then scale each average to length 1. The six topic averages lie on the circle of vectors of length 1. Now copy and paste any Bangla or English news article into the box, then press Classify (or the right arrow key at the end of the text). Step 3: the text becomes a TF-IDF vector with the training vocabulary and idf; words the training set never saw are skipped. Its cosine with each topic average is written beside the topic and drawn as a bar, largest first. Only the positions are a sketch; the six cosines are real. Step 4: the largest cosine wins. The printed example is a Bangla dev item (Trudeau criticises China’s Hong Kong and Uyghur policy): international 0.070, national politics 0.046, entertainment 0.045, sports 0.031, science and technology 0.031, business and economy 0.028; 59 of 62 words known. Answer: international. Editing the text returns the scene to step 2.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="does-tf-idf-matter" class="slide level2 s31" data-section="Classification">
 <h2>Does TF-IDF matter?</h2>
@@ -2642,200 +2192,16 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
 .reveal section.s31 .s31-stat .v { font-size: 56px; }
 .reveal section.s31 .s31-stat .l { margin: 0; }
 </style>
-<aside class="notes">
-<p>Does TF-IDF matter? The same method as on the last slide (nearest topic average with cosine), scored on the 4,000 dev items. Macro-F1: perfect 1.0; random guessing about 0.17 (one topic in six: 1/6 ≈ 0.17).</p>
-<p>Guessing 0.17. Plain counts 0.58. TF-IDF 0.76. Counts → TF-IDF: 0.58 → 0.76. A learned classifier reaches ≈ 0.87 (next class).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
-<section id="the-course-ahead" class="slide level2 s32" data-section="The course">
-<h2>The course ahead</h2>
-<svg class="plan" width="1152" height="490" viewbox="0 0 1152 490" role="img" aria-label="The 24 classes of the course as 24 cells; class 1, today, is highlighted. Class 2: classification with probabilities; the leaderboard opens. Classes 3 to 6: how a model learns from text. Classes 7 to 11: neural language models and attention. Classes 12 to 15: how a Transformer reads and writes. Classes 16 to 19: from text predictor to assistant. Classes 20 to 24: inside the model, its limits, research writing. Class tests in classes 7, 12, 16 and 20.">
-  <!-- class k at x = (k - 1) * 48, 44 px wide (4 px gap); strip y 34..78; row r centre y = 146 + 62 r -->
-  <g class="strip">
-    <rect class="cell now" x="0" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="48" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="96" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="144" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="192" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="240" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="288" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="336" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="384" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="432" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="480" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="528" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="576" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="624" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="672" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="720" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="768" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="816" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="864" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="912" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="960" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="1008" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="1056" y="34" width="44" height="44"></rect>
-    <rect class="cell" x="1104" y="34" width="44" height="44"></rect>
-    <text class="no now" x="22" y="62.0">1</text>
-    <text class="no" x="70" y="62.0">2</text>
-    <text class="no" x="118" y="62.0">3</text>
-    <text class="no" x="166" y="62.0">4</text>
-    <text class="no" x="214" y="62.0">5</text>
-    <text class="no" x="262" y="62.0">6</text>
-    <text class="no" x="310" y="62.0">7</text>
-    <text class="no" x="358" y="62.0">8</text>
-    <text class="no" x="406" y="62.0">9</text>
-    <text class="no" x="454" y="62.0">10</text>
-    <text class="no" x="502" y="62.0">11</text>
-    <text class="no" x="550" y="62.0">12</text>
-    <text class="no" x="598" y="62.0">13</text>
-    <text class="no" x="646" y="62.0">14</text>
-    <text class="no" x="694" y="62.0">15</text>
-    <text class="no" x="742" y="62.0">16</text>
-    <text class="no" x="790" y="62.0">17</text>
-    <text class="no" x="838" y="62.0">18</text>
-    <text class="no" x="886" y="62.0">19</text>
-    <text class="no" x="934" y="62.0">20</text>
-    <text class="no" x="982" y="62.0">21</text>
-    <text class="no" x="1030" y="62.0">22</text>
-    <text class="no" x="1078" y="62.0">23</text>
-    <text class="no" x="1126" y="62.0">24</text>
-  </g>
-  <text class="today" x="0" y="104">today</text>
-  <!-- Class 2: x 48..92 -->
-  <g class="grp fragment grow" data-fragment-index="1">
-    <rect x="48" y="134" width="44" height="24"></rect>
-  </g>
-  <g class="fragment lag" data-fragment-index="1">
-    <text class="gl1" x="108" y="140" text-anchor="start">Class 2</text>
-    <text class="gl2" x="108" y="164" text-anchor="start">classification with probabilities</text>
-    <path class="mk-lb" d="M70 4.5L77.5 12L70 19.5L62.5 12Z"></path>
-    <path class="mk-lb" d="M8 422.5L15.5 430L8 437.5L0.5 430Z"></path><text class="mk-lab" x="26" y="436">leaderboard opens (class 2)</text>
-  </g>
-  <!-- Classes 3 to 6: x 96..284; their class test is held at class 7 -->
-  <g class="grp fragment grow" data-fragment-index="2">
-    <rect x="96" y="196" width="44" height="24"></rect>
-    <rect x="144" y="196" width="44" height="24"></rect>
-    <rect x="192" y="196" width="44" height="24"></rect>
-    <rect x="240" y="196" width="44" height="24"></rect>
-  </g>
-  <g class="fragment lag" data-fragment-index="2">
-    <text class="gl1" x="300" y="202" text-anchor="start">Classes 3 to 6</text>
-    <text class="gl2" x="300" y="226" text-anchor="start">how a model learns from text</text>
-    <rect class="mk-test" x="304" y="6" width="12" height="12"></rect>
-    <rect class="mk-test" x="2" y="454" width="12" height="12"></rect><text class="mk-lab" x="26" y="466">class test (classes 7, 12, 16, 20)</text>
-  </g>
-  <!-- Classes 7 to 11: x 288..524; class test at class 12 -->
-  <g class="grp fragment grow" data-fragment-index="3">
-    <rect x="288" y="258" width="44" height="24"></rect>
-    <rect x="336" y="258" width="44" height="24"></rect>
-    <rect x="384" y="258" width="44" height="24"></rect>
-    <rect x="432" y="258" width="44" height="24"></rect>
-    <rect x="480" y="258" width="44" height="24"></rect>
-  </g>
-  <g class="fragment lag" data-fragment-index="3">
-    <text class="gl1" x="540" y="264" text-anchor="start">Classes 7 to 11</text>
-    <text class="gl2" x="540" y="288" text-anchor="start">neural language models and attention</text>
-    <rect class="mk-test" x="544" y="6" width="12" height="12"></rect>
-  </g>
-  <!-- Classes 12 to 15: x 528..716; class test at class 16 -->
-  <g class="grp fragment grow" data-fragment-index="4">
-    <rect x="528" y="320" width="44" height="24"></rect>
-    <rect x="576" y="320" width="44" height="24"></rect>
-    <rect x="624" y="320" width="44" height="24"></rect>
-    <rect x="672" y="320" width="44" height="24"></rect>
-  </g>
-  <g class="fragment lag" data-fragment-index="4">
-    <text class="gl1" x="732" y="326" text-anchor="start">Classes 12 to 15</text>
-    <text class="gl2" x="732" y="350" text-anchor="start">how a Transformer reads and writes</text>
-    <rect class="mk-test" x="736" y="6" width="12" height="12"></rect>
-  </g>
-  <!-- Classes 16 to 19: x 720..908, label on the left; class test at class 20 -->
-  <g class="grp fragment grow" data-fragment-index="5">
-    <rect x="720" y="382" width="44" height="24"></rect>
-    <rect x="768" y="382" width="44" height="24"></rect>
-    <rect x="816" y="382" width="44" height="24"></rect>
-    <rect x="864" y="382" width="44" height="24"></rect>
-  </g>
-  <g class="fragment lag" data-fragment-index="5">
-    <text class="gl1" x="704" y="388" text-anchor="end">Classes 16 to 19</text>
-    <text class="gl2" x="704" y="412" text-anchor="end">from text predictor to assistant</text>
-    <rect class="mk-test" x="928" y="6" width="12" height="12"></rect>
-  </g>
-  <!-- Classes 20 to 24: x 912..1148, label on the left -->
-  <g class="grp fragment grow" data-fragment-index="6">
-    <rect x="912" y="444" width="44" height="24"></rect>
-    <rect x="960" y="444" width="44" height="24"></rect>
-    <rect x="1008" y="444" width="44" height="24"></rect>
-    <rect x="1056" y="444" width="44" height="24"></rect>
-    <rect x="1104" y="444" width="44" height="24"></rect>
-  </g>
-  <g class="fragment lag" data-fragment-index="6">
-    <text class="gl1" x="896" y="450" text-anchor="end">Classes 20 to 24</text>
-    <text class="gl2" x="896" y="474" text-anchor="end">inside the model, its limits, research writing</text>
-  </g>
-</svg>
-<style>
-/* the course plan. 24 cells (class k at x = (k - 1) * 48); each group of classes drops into its own row below
-   the strip, so every label sits in clear space. Markers above the strip: filled square = class test,
-   diamond (a milestone) = the leaderboard opens. Rows grow from their left edge; their labels follow. */
-.reveal section.s32 .plan { display: block; overflow: visible; margin-top: 2px; }
-.reveal section.s32 .plan .cell { fill: var(--layer-01); }
-.reveal section.s32 .plan .cell.now { fill: var(--interactive); }
-.reveal section.s32 .plan .no { font-size: 17px; fill: var(--text-secondary); text-anchor: middle; font-variant-numeric: tabular-nums; }
-.reveal section.s32 .plan .no.now { fill: var(--text-on-color); font-weight: var(--weight-semibold); }
-.reveal section.s32 .plan .today { font-size: 17px; font-weight: var(--weight-semibold); fill: var(--text-primary); }
-.reveal section.s32 .plan .grp rect { fill: var(--mark-context); }
-.reveal section.s32 .plan .gl1 { font-size: 17px; font-weight: var(--weight-semibold); fill: var(--text-secondary); }
-.reveal section.s32 .plan .gl2 { font-size: 20px; fill: var(--text-primary); }
-.reveal section.s32 .plan .mk-test { fill: var(--mark-ink); }
-.reveal section.s32 .plan .mk-lb { fill: var(--mark-ink); }
-.reveal section.s32 .plan .mk-lab { font-size: 17px; fill: var(--text-primary); }
-.reveal .slides section.s32 svg .fragment.grow { transform-box: fill-box; }
-.reveal .slides section.s32 svg .fragment.lag { transition-delay: 320ms; }
-</style>
-<aside class="notes">
-<p>The course ahead: 24 classes. Today is class 1.</p>
-<ul>
-<li>Class 2: classification with probabilities: logistic regression, softmax, cross-entropy. The leaderboard opens in class 2.</li>
-<li>Classes 3 to 6: how a model learns from text: n-gram language models, tokenization, gradient descent, neural networks. Class test 1 at the start of class 7.</li>
-<li>Classes 7 to 11: neural language models and attention: embeddings, recurrent networks, attention, self-attention, multi-head attention. Class test 2 in class 12.</li>
-<li>Classes 12 to 15: how a Transformer reads and writes: the transformer block, translation, training and sampling, encoder models such as BERT. Class test 3 in class 16.</li>
-<li>Classes 16 to 19: from text predictor to assistant: pre-training at scale, prompting, instruction tuning, learning from preferences. Class test 4 in class 20.</li>
-<li>Classes 20 to 24: inside a trained model, long context, evaluation and limits, research writing, and the course review.</li>
-</ul>
-<p>Each class test covers the classes before it: test 1 classes 1 to 6, test 2 classes 7 to 11, test 3 classes 12 to 15, test 4 classes 16 to 19.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="assessment-100-marks" class="slide level2 s33">
+<section id="assessment-100-marks" class="slide level2 s33" data-section="The course">
 <h2>Assessment: 100 marks</h2>
-<svg class="marks" width="1152" height="328" viewbox="0 0 1152 328" role="img" aria-label="100 marks: attendance 5, four class tests 20, leaderboard 10, term paper 25, final examination 40.">
+<svg class="marks" width="1152" height="328" viewbox="0 0 1152 328" role="img" aria-label="100 marks: attendance 5, four class tests 20, coding assignment 5, term paper 30, final examination 40.">
   <!-- 11.52 px per mark; bar y 136..176; segments separated by 2 px gaps -->
   <g class="track">
     <rect x="0" y="136" width="56.6" height="40"></rect>
     <rect x="58.6" y="136" width="228.4" height="40"></rect>
-    <rect x="289" y="136" width="113.2" height="40"></rect>
-    <rect x="404.2" y="136" width="286" height="40"></rect>
+    <rect x="289" y="136" width="55.6" height="40"></rect>
+    <rect x="346.6" y="136" width="343.6" height="40"></rect>
     <rect x="692.2" y="136" width="459.8" height="40"></rect>
   </g>
   <!-- attendance: 5 marks, x 0..56.6 -->
@@ -2849,20 +2215,19 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
   <g class="fragment lag" data-fragment-index="2">
     <text class="v" x="54.6" y="250">20</text>
     <text class="nm" x="58.6" y="295">four class tests</text>
-    <text class="dt" x="58.6" y="320">classes 7, 12, 16, 20</text>
   </g>
-  <!-- leaderboard: 10 marks, x 289..402.2 -->
-  <rect class="seg fragment grow" data-fragment-index="3" x="289" y="136" width="113.2" height="40"></rect>
+  <!-- coding assignment: 5 marks, x 289..344.6 -->
+  <rect class="seg fragment grow" data-fragment-index="3" x="289" y="136" width="55.6" height="40"></rect>
   <g class="fragment lag" data-fragment-index="3">
-    <text class="nm" x="289" y="30">leaderboard</text>
-    <text class="v" x="285" y="122">10</text>
+    <text class="nm" x="289" y="30">coding assignment</text>
+    <text class="v" x="285" y="122">5</text>
   </g>
-  <!-- term paper: 25 marks, x 404.2..690.2 -->
-  <rect class="seg fragment grow" data-fragment-index="4" x="404.2" y="136" width="286" height="40"></rect>
+  <!-- term paper: 30 marks, x 346.6..690.2 -->
+  <rect class="seg fragment grow" data-fragment-index="4" x="346.6" y="136" width="343.6" height="40"></rect>
   <g class="fragment lag" data-fragment-index="4">
-    <text class="v" x="400.2" y="250">25</text>
-    <text class="nm" x="404.2" y="295">term paper</text>
-    <text class="dt" x="404.2" y="320">conference format, peer review</text>
+    <text class="v" x="342.6" y="250">30</text>
+    <text class="nm" x="346.6" y="295">term paper</text>
+    <text class="dt" x="346.6" y="320">conference format, peer review</text>
   </g>
   <!-- final examination: 40 marks, x 692.2..1152 -->
   <rect class="seg fragment grow" data-fragment-index="5" x="692.2" y="136" width="459.8" height="40"></rect>
@@ -2873,7 +2238,6 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
 </svg>
 <div class="g cap3 fragment up" data-fragment-index="6">
   <div class="s6"><span class="h">Class tests</span>Pen and paper, 25 minutes, start of class.</div>
-  <div class="s6"><span class="h">Leaderboard</span>Weekly Kaggle rounds, all sections together. Opens in class 2.</div>
   <div class="s4"><span class="h">Details</span>The outline on Moodle.</div>
 </div>
 <style>
@@ -2891,27 +2255,6 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
 .reveal section.s33 .cap3 > div { border-top: var(--rule) solid var(--border-subtle); padding-top: 12px; font-size: var(--size-small); line-height: 28px; }
 .reveal section.s33 .cap3 .h { display: block; font-size: var(--size-label); line-height: 24px; font-weight: var(--weight-semibold); color: var(--text-secondary); margin-bottom: 2px; }
 </style>
-<aside class="notes">
-<p>Assessment and marks distribution, 100 marks in all:</p>
-<ul>
-<li>Attendance: 5.</li>
-<li>Four class tests: 20, in classes 7, 12, 16 and 20. Pen and paper, 25 minutes, at the start of class.</li>
-<li>Leaderboard: 10. Weekly Kaggle rounds, all sections together. It opens in class 2.</li>
-<li>Term paper: 25. Conference format, with peer review.</li>
-<li>Final examination: 40.</li>
-</ul>
-<p>5 + 20 + 10 + 25 + 40 = 100. Details: the course outline on Moodle.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="today-in-one-picture" class="slide level2 s34" data-section="Summary">
 <h2>Today in one picture</h2>
@@ -3060,38 +2403,6 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
 .reveal section.s34 .pipe .big { font-size: 64px; font-weight: var(--weight-light); fill: var(--text-primary); letter-spacing: -0.5px; }
 .reveal section.s34 .pipe .big.acc { fill: var(--text-primary); }
 </style>
-<aside class="notes">
-<p>Today in one picture. The method, left to right, with the first toy text:</p>
-<ul>
-<li>News item: “dhaka beat india in dhaka”.</li>
-<li>Words (tokens): dhaka, beat, india, in, dhaka. Four distinct words: the first occurrence of each is highlighted; the second dhaka is a repeat.</li>
-<li>Bag of words (counts): dhaka 2, beat 1, india 1, in 1. Word order is lost.</li>
-<li>TF-IDF: count times idf, then each row scaled to length 1. dhaka and in occur in all three toy texts, so they get 0; beat and india get 0.71.</li>
-<li>Cosine to the six topic averages; the topic is the one with the largest cosine.</li>
-<li>Result on the 4,000 dev items, macro-F1: 0.58 with plain counts, 0.76 with TF-IDF.</li>
-</ul>
-<p>The summary of the whole class:</p>
-<ul>
-<li>A natural language grew among people; a formal language has a grammar first.</li>
-<li>NLP: text → useful output, expressible as text.</li>
-<li>Rules were tried from 1947 and failed by 1966; learning from text took over.</li>
-<li>LLMs changed adoption, capability and work within a few years.</li>
-<li>Today’s task: a news item in, one of six topics out, in Bangla and English.</li>
-<li>A corpus is counted in tokens; words today, subwords from class 4.</li>
-<li>Bag of words: counts, no order. TF-IDF: common words down-weighted.</li>
-<li>Cosine, nearest topic average, macro-F1: 0.58 with counts, 0.76 with TF-IDF.</li>
-</ul>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="thank-you." class="slide level2 cover dark s35" data-background-color="#161616">
 <h2>Thank you.</h2>
@@ -3109,21 +2420,6 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
 .reveal section.s35 .next2 .k { font-size: var(--size-small); font-weight: var(--weight-regular); color: var(--dark-text-helper); }
 .reveal section.s35 .course24 span.next { background: transparent; box-shadow: inset 0 0 0 1px var(--dark-link); }
 </style>
-<aside class="notes">
-<p>Thank you.</p>
-<p>Next class, class 2: classification with probabilities.</p>
-<p>Reading for class 2: Jurafsky and Martin, Speech and Language Processing, chapter 4.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
 <section id="references" class="slide level2 s36" data-section="References">
 <h2>References</h2>
@@ -3160,19 +2456,6 @@ html.print-pdf #s30-nta *, html.print-pdf .reveal section.s30 .n-form, html.prin
 .reveal section.s36 .refs p { font-size: 15px; line-height: 21px; margin: 0 0 9px; color: var(--text-primary); text-wrap: pretty; }
 .reveal section.s36 .refs .so { color: var(--text-helper); }
 </style>
-<aside class="notes">
-<p>References, all entries of the original list. The work studies are the three controlled studies of work and David (1990); Gemma 3 is cited for the vocabulary-size comparison.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 
 </section>
     </div>

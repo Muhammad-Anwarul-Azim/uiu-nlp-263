@@ -1,0 +1,156 @@
+/* The scenes of the class 6 deck (scene/engine.js, scene/scenes.js), in the course's Carbon theme: every color is a
+   token of theme/tokens.scss. A scene is drawn in slide pixels: the title is the slide's own heading, the picture
+   stands between y = 112 and y = 560, and the sentence of the build sits on the line that ends at y = 648, above the
+   footer band. Nothing a student reads is under 22 px.
+
+   Color roles, the same on every slide:
+     Blue 60      the stream: the rows and matrices of activations, and the mark a build points at
+     Gray 100     the machinery: boxes that hold weights, and their wires
+     Gray 60, 30  context and quiet marks
+     Magenta 70, Teal 50   the two sets of prompts of Part 5, always with their names
+     Red 60, Green 50      a Problem line and a Solved line */
+.reveal section.sc { --ink: var(--text-primary); --ink2: var(--text-secondary); --quiet: var(--text-helper); --hair: var(--border-subtle);
+  --b: var(--interactive); --b10: var(--blue-10); --b20: var(--blue-20); --b30: var(--blue-30); --b40: var(--blue-40);
+  --ka: var(--topic-2); --ks: var(--topic-6); }
+.reveal section.sc > h2 { position: relative; z-index: 2; white-space: nowrap; max-width: none; }
+.reveal section.sc .sc-root { position: absolute; left: 0; top: 0; width: 1280px; height: 0; }
+.reveal section.sc .sc-g { position: absolute; left: 0; top: 0; width: 1280px; height: 0; transform-origin: 0 0; }
+.reveal section.sc .sc-g > * { position: absolute; margin: 0; box-sizing: border-box; }
+.reveal section.sc .sc-g > svg.sc-svg { left: 0; top: 0; width: 1280px; height: 656px; max-width: none; max-height: none; overflow: visible; pointer-events: none; }
+.reveal section.sc .sc-f { display: none; }
+.reveal section.sc.sc-instant, .reveal section.sc.sc-instant *, .reveal section.sc.sc-instant *::before, .reveal section.sc.sc-instant *::after { transition: none !important; animation: none !important; }
+
+/* ---- the sentence of a build ---- */
+.reveal section.sc .sc-say { position: absolute; left: var(--pad-side); right: var(--pad-side); bottom: 72px; min-height: 36px; display: grid; align-items: end; z-index: 2; }
+.reveal section.sc .sc-say p { grid-area: 1 / 1; margin: 0; font-size: 28px; line-height: 36px; color: var(--ink); text-wrap: pretty; }
+.reveal section.sc .sc-say p.in { animation: sc-rise 320ms var(--ease-entrance) 140ms both; }
+.reveal section.sc .sc-say p.out { animation: sc-gone 140ms var(--ease-productive) both; }
+@keyframes sc-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes sc-gone { to { opacity: 0; } }
+.reveal section.sc .sc-say p.bad { color: var(--support-error); font-weight: var(--weight-semibold); }
+.reveal section.sc .sc-say p.good { color: var(--support-success); font-weight: var(--weight-semibold); }
+.reveal section.sc .sc-say p.ask { font-weight: var(--weight-semibold); }
+.reveal section.sc .sc-say .katex { font-size: 1.02em; }
+.reveal section.sc .katex { white-space: nowrap; }                       /* a formula never breaks across two lines */
+.reveal section.sc .katex .accent { color: inherit; }                    /* KaTeX calls the hat of a letter "accent", the theme's class for blue text */
+.reveal section.sc .sc-say .ex { font-size: 26px; }
+
+/* ---- text ---- */
+.reveal section.sc .t40 { font-size: 40px; line-height: 48px; } .reveal section.sc .t34 { font-size: 34px; line-height: 42px; }
+.reveal section.sc .t30 { font-size: 30px; line-height: 38px; } .reveal section.sc .t28 { font-size: 28px; line-height: 36px; }
+.reveal section.sc .t26 { font-size: 26px; line-height: 34px; } .reveal section.sc .t24 { font-size: 24px; line-height: 32px; }
+.reveal section.sc .t22 { font-size: 22px; line-height: 28px; }
+.reveal section.sc .nw { white-space: nowrap; }
+.reveal section.sc .sec { color: var(--ink2); } .reveal section.sc .mut { color: var(--quiet); }
+.reveal section.sc .cb { color: var(--b); } .reveal section.sc .ca { color: var(--ka); } .reveal section.sc .cs { color: var(--ks); }
+.reveal section.sc .big { font-size: 64px; line-height: 72px; font-weight: var(--weight-light); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.reveal section.sc .tex { font-size: 28px; line-height: 1.25; white-space: nowrap; }
+.reveal section.sc .tex .katex, .reveal section.sc .nw .katex, .reveal section.sc .bx .katex { font-size: 1em; }
+.reveal section.sc .lt { font-weight: var(--weight-light); }
+.reveal section.sc .bar { background: var(--mark-context); }
+.reveal section.sc .bar.acc { background: var(--b); }
+.reveal section.sc .bar { transition: background-color 240ms var(--ease-productive); }
+.reveal section.sc .bar.ask { background: var(--background); outline: 2px dashed var(--mark-context); outline-offset: -2px; }
+.reveal section.sc .sw-w { background: var(--ink); }
+.reveal section.sc .sw-a { background: var(--b); }
+.reveal section.sc .sw.ka { background: var(--ka); } .reveal section.sc .sw.ks { background: var(--ks); }
+.reveal section.sc .quote { font-family: var(--mono); font-size: 24px; line-height: 32px; color: var(--ink); white-space: nowrap; }
+.reveal section.sc .semi { font-weight: var(--weight-semibold); }
+.reveal section.sc .hl { background: var(--highlight); box-shadow: 0 0 0 4px var(--highlight); }
+.reveal section.sc .num { font-variant-numeric: tabular-nums; }
+.reveal section.sc .cite { font-size: 22px; line-height: 28px; color: var(--ink2); white-space: nowrap; }
+
+/* ---- a token of the text ---- */
+.reveal section.sc .tok { height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 24px; line-height: 1;
+  white-space: nowrap; background: var(--background); border: 1px solid var(--border-strong); color: var(--ink);
+  transition: background-color 240ms var(--ease-productive), border-color 240ms var(--ease-productive), color 240ms var(--ease-productive); }
+.reveal section.sc .tok.sm { height: 40px; padding: 0 12px; font-size: 22px; }
+.reveal section.sc .tok.lg { height: 56px; font-size: 26px; }
+.reveal section.sc .tok.on { background: var(--b); border-color: var(--b); color: var(--text-on-color); }
+.reveal section.sc .tok.lit { background: var(--b20); border-color: var(--b); }
+.reveal section.sc .tok.quiet { color: var(--text-placeholder); border-color: var(--hair); }
+.reveal section.sc .tok.blank { border-style: dashed; color: var(--quiet); }
+.reveal section.sc .tok.bare { border-color: transparent; background: none; padding: 0; justify-content: flex-start; }
+/* a special token of the prompt (<system>, <user>, <end>): Gray 100, as the machinery that adds it */
+.reveal section.sc .tok.sp { background: var(--ink); border-color: var(--ink); color: var(--text-on-color); }
+
+/* ---- a box of the machinery: it holds weights ---- */
+.reveal section.sc .bx { display: flex; align-items: center; justify-content: center; text-align: center; background: var(--background); border: 2px solid var(--ink);
+  font-size: 24px; line-height: 30px; color: var(--ink);
+  transition: background-color 240ms var(--ease-productive), border-color 240ms var(--ease-productive), color 240ms var(--ease-productive); }
+.reveal section.sc .bx > span { display: block; transition: opacity 240ms var(--ease-productive); }
+.reveal section.sc .bx.lt { font-weight: var(--weight-light); }
+.reveal section.sc .bx.on { background: var(--b20); border-color: var(--b); }
+.reveal section.sc .bx.soft { background: var(--layer-01); border-color: var(--layer-01); }
+.reveal section.sc .bx.quiet { border-color: var(--mark-quiet); color: var(--quiet); }
+/* the transformer blocks of the overview, by the instructor's choice: Carbon Purple 20 fill and Purple 70 edge; lit, Purple 40 */
+.reveal section.sc .bx.pu { background: #E8DAFF; border-color: var(--topic-1); }
+.reveal section.sc .bx.pu.on { background: #BE95FF; border-color: var(--topic-1); }
+/* the matrix a stage holds, under the stage's name: its symbol and its shape */
+.reveal section.sc .bx .wt { display: block; margin-top: 28px; font-size: 26px; line-height: 38px; }
+.reveal section.sc .bx.dash { border-style: dashed; border-color: var(--mark-context); color: var(--ink2); }
+.reveal section.sc .bx.open { background: none; }
+.reveal section.sc .bx.open > span { opacity: 0; }
+.reveal section.sc .bx.upd { background: var(--ink); color: var(--text-on-color); }
+.reveal section.sc .bx.gone { border-style: dashed; border-color: var(--mark-quiet); color: var(--text-placeholder); }
+
+/* ---- a row of numbers: cells without numbers stand for the d numbers of a row of the stream ---- */
+.reveal section.sc .cells { display: flex; align-items: stretch; }
+.reveal section.sc .cells .cell { flex: none; display: flex; align-items: center; justify-content: center; background: var(--b20); box-shadow: inset 0 0 0 1px var(--b40);
+  font-family: var(--mono); font-size: 22px; line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums;
+  transition: background-color 240ms var(--ease-productive), box-shadow 240ms var(--ease-productive), color 240ms var(--ease-productive); }
+.reveal section.sc .cells .dots { flex: none; display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; color: var(--quiet); }
+.reveal section.sc .cells.w .cell { background: var(--background); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.reveal section.sc .cells.g .cell { background: var(--layer-01); box-shadow: inset 0 0 0 1px var(--border-strong); }
+.reveal section.sc .cells.hot .cell { background: var(--b); box-shadow: inset 0 0 0 1px var(--b); color: var(--text-on-color); }
+.reveal section.sc .cells.mark .cell { background: var(--b40); box-shadow: inset 0 0 0 2px var(--b); }
+.reveal section.sc .cells.lg .cell { font-size: 26px; }
+.reveal section.sc .cells .cell.pin { box-shadow: inset 0 0 0 3px var(--b); font-weight: var(--weight-semibold); }
+.reveal section.sc .cells.w.mark .cell { background: var(--b20); box-shadow: inset 0 0 0 2px var(--b); }
+.reveal section.sc .cells.ka .cell { background: color-mix(in srgb, var(--ka) 16%, var(--background)); box-shadow: inset 0 0 0 1px var(--ka); }
+.reveal section.sc .cells.ks .cell { background: color-mix(in srgb, var(--ks) 16%, var(--background)); box-shadow: inset 0 0 0 1px var(--ks); }
+
+/* ---- a distribution: a strip of length 1 cut into segments ---- */
+.reveal section.sc .strip { display: flex; align-items: stretch; box-shadow: 0 0 0 1px var(--border-strong); background: var(--layer-01); overflow: hidden; }
+.reveal section.sc .strip .seg { flex: none; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border-right: 1px solid var(--border-strong); background: var(--background);
+  font-family: var(--mono); font-size: 22px; line-height: 1; color: var(--ink); white-space: nowrap; overflow: hidden;
+  transition: background-color 240ms var(--ease-productive), color 240ms var(--ease-productive); }
+.reveal section.sc .strip .seg .lab { transition: opacity 240ms var(--ease-productive); }
+.reveal section.sc .strip .seg.rest { background: var(--layer-01); border-right: 0; color: var(--quiet); font-family: var(--sans); }
+.reveal section.sc .strip .seg.on { background: var(--b); color: var(--text-on-color); }
+.reveal section.sc .strip.lg .seg { font-size: 24px; }
+
+/* ---- lines ---- */
+.reveal section.sc svg .ln { fill: none; stroke: var(--quiet); stroke-width: 2; }
+.reveal section.sc svg .ln.k { stroke: var(--ink); } .reveal section.sc svg .ln.b { stroke: var(--b); } .reveal section.sc svg .ln.q { stroke: var(--mark-context); stroke-width: 1.5; }
+.reveal section.sc svg .ln.hair { stroke: var(--hair); stroke-width: 1; } .reveal section.sc svg .ln.rule { stroke: var(--border-strong); stroke-width: 1; }
+.reveal section.sc svg .ln.w3 { stroke-width: 3; } .reveal section.sc svg .ln.w4 { stroke-width: 4; } .reveal section.sc svg .ln.w6 { stroke-width: 6; }
+.reveal section.sc svg .ln.dash { stroke-dasharray: 8 7; }
+.reveal section.sc svg .ln.ka { stroke: var(--ka); } .reveal section.sc svg .ln.ks { stroke: var(--ks); }
+.reveal section.sc svg .ln.bad { stroke: var(--support-error); }
+.reveal section.sc svg .hd { fill: var(--quiet); stroke: none; }
+.reveal section.sc svg .hd.k { fill: var(--ink); } .reveal section.sc svg .hd.b { fill: var(--b); } .reveal section.sc svg .hd.q { fill: var(--mark-context); }
+.reveal section.sc svg .hd.ka { fill: var(--ka); } .reveal section.sc svg .hd.ks { fill: var(--ks); } .reveal section.sc svg .hd.bad { fill: var(--support-error); }
+.reveal section.sc svg .fb { fill: var(--b); } .reveal section.sc svg .fk { fill: var(--ink); } .reveal section.sc svg .fw { fill: var(--background); stroke: var(--b); stroke-width: 3; }
+.reveal section.sc svg .fa { fill: var(--ka); } .reveal section.sc svg .fs { fill: var(--ks); } .reveal section.sc svg .fq { fill: var(--mark-quiet); }
+.reveal section.sc svg .f10 { fill: var(--b10); stroke: var(--b40); stroke-width: 1.5; } .reveal section.sc svg .fl { fill: var(--layer-01); }
+.reveal section.sc svg .net { fill: var(--layer-01); stroke: var(--ink); stroke-width: 1.5; }
+.reveal section.sc svg .ring { fill: var(--background); stroke: var(--ink); stroke-width: 2; }
+.reveal section.sc svg .ring.b { stroke: var(--b); stroke-width: 3; }
+.reveal section.sc svg g { transform-box: fill-box; transform-origin: center; }
+.reveal section.sc .sc-ghost { pointer-events: none; z-index: 5; }
+
+/* ---- Part 6, studying a behavior (scene/p6_behavior.js) ---- */
+.reveal section.sc .quote.q22 { font-size: 22px; line-height: 28px; }
+.reveal section.sc .quote.sec { color: var(--ink2); }
+.reveal section.sc .quote .hl { box-shadow: none; padding: 2px 3px; }
+.reveal section.sc .cells .cell.act { background: var(--b); box-shadow: inset 0 0 0 1px var(--b); }
+.reveal section.sc .ctr { text-align: center; }
+.reveal section.sc .stp { font-size: 22px; line-height: 28px; color: var(--ink); text-wrap: pretty; }
+.reveal section.sc svg .ta { fill: color-mix(in srgb, var(--ka) 12%, transparent); }
+.reveal section.sc svg .ts { fill: color-mix(in srgb, var(--ks) 12%, transparent); }
+.reveal section.sc svg .ra { fill: var(--background); stroke: var(--ka); stroke-width: 3; }
+.reveal section.sc svg .rs { fill: var(--background); stroke: var(--ks); stroke-width: 3; }
+
+/* ---- print: reveal's print layout shows every fragment; a scene stands at its last build ---- */
+html.print-pdf .reveal section.sc .sc-say p { animation: none !important; opacity: 1; }
