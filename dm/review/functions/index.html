@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions: mid-term review, CSE 2213</title>
+<link rel="stylesheet" href="../../theme/katex/katex.min.css">
+<link rel="stylesheet" href="../kit/review.css">
+<script defer src="../../theme/katex/katex.min.js"></script>
+<script defer src="../../theme/katex/contrib/auto-render.min.js"></script>
+<style>
+/* element names: 1, 2, a, b ... */
+.el, svg text.el { font-family: 'KaTeX_Main', 'Times New Roman', serif; font-style: italic; font-weight: 700; color: #8a3ffc; fill: #8a3ffc; }
+
+/* motion shared by the diagrams */
+@keyframes drawin { to { stroke-dashoffset: 0; } }
+@keyframes fadein { to { opacity: 1; } }
+@keyframes ring { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+svg .ring { fill: none; stroke: var(--red); stroke-width: 3px; opacity: 0; transform-box: fill-box; transform-origin: center; pointer-events: none; }
+svg .ring.pulse { animation: ring 1s cubic-bezier(.2,0,.38,.9) forwards; }
+
+/* the cover: the three arrows draw in */
+.slide.cover .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.slide.cover.current .draw { animation: drawin .7s cubic-bezier(.2,0,.38,.9) .2s forwards; }
+.slide.cover.current .draw:nth-child(2) { animation-delay: .4s; }
+.slide.cover.current .draw:nth-child(3) { animation-delay: .6s; }
+
+/* small arrow diagrams: each arrow grows from its start, then its head appears */
+svg.mini .ov { fill: var(--g10); }
+svg.mini .d1 { fill: var(--m70); } svg.mini .d2 { fill: var(--m40); }
+svg.mini text { font-size: 18px; fill: var(--g100); } svg.mini .nm { font-size: 17px; font-weight: 600; fill: var(--g70); }
+svg.mini .ar { fill: none; stroke: var(--g100); stroke-width: 2.5px; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset .5s cubic-bezier(.2,0,.38,.9) var(--d, 0s); }
+svg.mini .hd { fill: var(--g100); opacity: 0; transition: opacity .12s linear var(--d, 0s); }
+.step.on svg.mini .ar, svg.mini .step.on .ar { stroke-dashoffset: 0; }
+.step.on svg.mini .hd, svg.mini .step.on .hd { opacity: 1; }
+svg.mini .redo { fill: var(--red); opacity: 0; transition: opacity .3s .8s; }
+.step.on svg.mini .redo { opacity: 1; }
+.step.on svg.mini .ring { animation: ring 1s .85s cubic-bezier(.2,0,.38,.9) forwards; }
+
+/* the arrow diagram to click */
+svg.arrows .dot { cursor: pointer; }
+svg.arrows .dot circle { stroke: #fff; stroke-width: 4px; }
+svg.arrows .dom circle { fill: var(--m70); }
+svg.arrows .cod circle { fill: var(--m40); }
+svg.arrows .dot.sel circle { stroke: var(--g100); stroke-width: 4px; r: 21px; }
+svg.arrows .dot.bad circle { fill: var(--red); }
+svg.arrows .dot text { font-size: 22px; fill: var(--g100); pointer-events: none; }
+svg.arrows .oval { fill: var(--g10); stroke: none; }
+svg.arrows .arr { stroke: var(--g100); stroke-width: 2.5px; fill: none; cursor: pointer; }
+svg.arrows .arr:hover { stroke: var(--red); stroke-width: 4px; }
+svg.arrows .ahd { fill: var(--g100); pointer-events: none; }
+svg.arrows .arr.fresh { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawin .4s cubic-bezier(.2,0,.38,.9) var(--d, 0s) forwards; }
+svg.arrows .ahd.fresh { opacity: 0; animation: fadein .1s linear calc(var(--d, 0s) + .32s) forwards; }
+svg.arrows .setname { font-size: 20px; font-weight: 600; fill: var(--g70); }
+.checks { border-top: 1px solid var(--g20); }
+.checks .ck { display: grid; grid-template-columns: 1fr auto; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--g20); font-size: 21px; }
+.checks .ck .why { grid-column: 1 / 3; font-size: 17px; color: var(--g70); min-height: 22px; }
+
+/* inverting: two sets, the arrows turn round, the labels swap */
+svg.inv .ov { fill: var(--g10); }
+svg.inv .d1 { fill: var(--m70); } svg.inv .d2 { fill: var(--m40); } svg.inv .redo { fill: var(--red); }
+svg.inv .ar, svg.inv .bar { stroke: var(--g100); stroke-width: 2.5px; }
+svg.inv .hd { fill: var(--g100); }
+svg.inv .role { font-size: 20px; font-weight: 600; fill: var(--g70); text-anchor: middle; }
+svg.inv .role.dom { fill: var(--m60); }
+svg.inv .setl, svg.inv .fn { font-family: 'KaTeX_Math', 'Times New Roman', serif; font-style: italic; font-size: 30px; fill: var(--g100); text-anchor: middle; }
+svg.inv .fn { font-size: 26px; }
+
+/* graphs: the line tests and the swap of x and y */
+svg.g2 { touch-action: none; cursor: grab; overflow: visible; }
+svg.g2.dragging { cursor: grabbing; }
+svg.g2 .bg { fill: #fff; }
+svg.g2 .grid { stroke: var(--g20); stroke-width: 1px; }
+svg.g2 .axis { stroke: var(--g60); stroke-width: 1.5px; }
+svg.g2 .tick { font-family: 'IBM Plex Mono', monospace; font-size: 13px; fill: var(--g60); }
+svg.g2 .axn { font-family: 'KaTeX_Math', 'Times New Roman', serif; font-style: italic; font-size: 22px; fill: var(--g100); }
+svg.g2 .mirror { stroke: var(--g60); stroke-width: 1.5px; stroke-dasharray: 3 5; }
+svg.g2 .mirt { font-family: 'KaTeX_Math', 'Times New Roman', serif; font-style: italic; font-size: 17px; fill: var(--g60); }
+svg.g2 .ghost { fill: none; stroke: var(--g30); stroke-width: 3px; }
+svg.g2 .curve { fill: none; stroke: var(--m60); stroke-width: 3.5px; stroke-linejoin: round; stroke-linecap: round; }
+svg.g2 .asym { stroke: var(--g50); stroke-width: 1.5px; stroke-dasharray: 6 5; }
+svg.g2 .probe { stroke: var(--g100); stroke-width: 2px; }
+svg.g2 .grip { fill: var(--g100); }
+svg.g2 .hit { fill: #fff; stroke: var(--m60); stroke-width: 3.5px; }
+svg.g2 .hit.bad { stroke: var(--red); }
+svg.g2 .sok, svg.g2 .sbad { stroke-width: 6px; }
+svg.g2 .sok { stroke: var(--m60); } svg.g2 .sbad { stroke: var(--red); }
+svg.g2 .mk { fill: #fff; stroke: var(--red); stroke-width: 3px; }
+svg.g2 .mk.ok { fill: var(--m60); stroke: #fff; stroke-width: 2px; }
+svg.g2 .fl { font-family: 'KaTeX_Math', 'Times New Roman', serif; font-style: italic; font-size: 22px; fill: var(--m70); }
+svg.g2 .fl.gh { fill: var(--g50); }
+svg.g2 .nbox { fill: #fff; fill-opacity: .95; stroke: var(--g30); }
+svg.g2 .nt { font-size: 15px; fill: var(--g100); }
+svg.g2 .nt.b { font-weight: 600; } svg.g2 .nt.red { fill: var(--red); }
+
+/* a question with its class vote */
+.qline { display: grid; grid-template-columns: 540px 1fr; align-items: center; gap: 20px; padding: 10px 0; border-bottom: 1px solid var(--g20); }
+.qline .q { font-size: 26px; }
+.center { align-self: center; text-align: center; }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- cover -->
+<section class="slide cover" data-title="Functions">
+  <svg width="380" height="300" viewBox="0 0 380 300" aria-hidden="true">
+    <rect x="10" y="10" width="120" height="280" fill="#262626"/><rect x="250" y="10" width="120" height="280" fill="#262626"/>
+    <g stroke="#c6c6c6" stroke-width="2.5" fill="none"><path class="draw" pathLength="1" d="M86 70 L 290 105"/><path class="draw" pathLength="1" d="M86 150 L 290 105"/><path class="draw" pathLength="1" d="M86 230 L 290 205"/></g>
+    <g fill="#9f1853"><circle cx="70" cy="70" r="14"/><circle cx="70" cy="150" r="14"/><circle cx="70" cy="230" r="14"/></g>
+    <g fill="#ff7eb6"><circle cx="310" cy="105" r="14"/><circle cx="310" cy="205" r="14"/></g>
+  </svg>
+  <div class="eyebrow">CSE 2213 Discrete Mathematics · Mid-term review</div>
+  <h1>Functions</h1>
+  <div class="sub">Rosen, section 2.3 · Section AM · Fall 2026</div>
+</section>
+
+<!-- part 1: functions as arrows -->
+<section class="slide" data-title="Relation between sets">
+  <h1><b>Relation</b> between <b>sets</b></h1>
+  <div class="row" style="gap:48px; align-items:center">
+    <svg class="mini big" width="560" height="430" data-spec='{"a":3,"b":4,"e":[[0,0],[0,1],[2,2]],"step":true,"names":true}'></svg>
+    <div class="col">
+      <p>The left set is the <b>domain</b>. The right set is the <b>codomain</b>.</p>
+      <p class="step">A <b>relation</b> draws arrows from elements of the domain to elements of the codomain.</p>
+      <p class="step">Any arrows are allowed in a relation. A function is a relation with a <b>rule</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="What is a function?">
+  <h1>What is a <b>function</b>?</h1>
+  <p>Every element of the domain sends <b>exactly one</b> arrow.</p>
+  <div class="row" style="gap:28px; margin-top:6px">
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":3,"b":3,"e":[[0,0],[1,0],[2,2]]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag yes">Function</span> each element sends one arrow</p></div>
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":3,"b":3,"e":[[0,0],[0,1],[1,1],[2,2]],"badA":[0]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag no">Not a function</span> <span class="el">1</span> sends two arrows</p></div>
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":3,"b":3,"e":[[0,0],[1,1]],"badA":[2]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag no">Not a function</span> <span class="el">3</span> sends no arrow</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="One-to-one">
+  <h1><b>One-to-one</b></h1>
+  <p>No two arrows land on the same element. Every input has its own image.</p>
+  <div class="row" style="gap:60px; margin-top:6px">
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":3,"b":4,"e":[[0,0],[1,1],[2,3]]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag yes">One-to-one</span> no two arrows meet</p></div>
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":3,"b":3,"e":[[0,0],[1,0],[2,2]],"badB":[0]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag no">Not one-to-one</span> <span class="el">1</span> and <span class="el">2</span> both land on <span class="el">a</span></p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Onto">
+  <h1><b>Onto</b></h1>
+  <p>Every element of the codomain receives an arrow. Nothing is left out.</p>
+  <div class="row" style="gap:60px; margin-top:6px">
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":4,"b":3,"e":[[0,0],[1,1],[2,2],[3,2]]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag yes">Onto</span> every element is reached</p></div>
+    <div class="col step"><svg class="mini" width="360" height="276" data-spec='{"a":3,"b":4,"e":[[0,0],[1,1],[2,2]],"badB":[3]}'></svg><p class="small" style="margin:6px 0 0"><span class="tag no">Not onto</span> <span class="el">d</span> receives no arrow</p></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Bijection">
+  <h1><b>Bijection</b></h1>
+  <p>One-to-one <b>and</b> onto: every element is paired with exactly one partner.</p>
+  <div class="step center">
+    <svg class="mini" width="440" height="336" data-spec='{"a":3,"b":3,"e":[[0,1],[1,0],[2,2]]}'></svg>
+    <p style="margin:8px 0 0"><span class="tag yes">One-to-one</span> <span class="tag yes">Onto</span> &nbsp;so \(f\) is a <b>bijection</b></p>
+  </div>
+</section>
+
+<section class="slide" data-title="Checking a diagram">
+  <h1>Checking a <b>diagram</b></h1>
+  <div class="row" style="gap:40px">
+    <div style="flex:none; width:480px">
+      <svg class="arrows" id="arrows" width="480" height="400" viewBox="0 0 520 430"></svg>
+      <p class="small muted wide-only" style="margin:6px 0 0">Click a dot in \(A\), then a dot in \(B\). Click an arrow to delete it.</p>
+    </div>
+    <div class="col">
+      <div class="ctls" id="presets" style="margin-bottom:16px">
+        <button class="ctl" data-p="two">Two images</button>
+        <button class="ctl" data-p="none">No image</button>
+        <button class="ctl" data-p="many">Shared image</button>
+        <button class="ctl" data-p="miss">Element missed</button>
+        <button class="ctl" data-p="bij">Bijection</button>
+        <button class="ctl" data-p="clear">Clear</button>
+      </div>
+      <div class="checks" id="checks"></div>
+      <div class="ctls" style="margin-top:14px"><button class="ctl primary" id="flip">Reverse the arrows</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="The formal definitions">
+  <h1>The formal <b>definitions</b></h1>
+  <table class="plain">
+    <tr><th>\(f : A \to B\) is</th><th>Meaning</th><th>Prove</th><th>Disprove</th></tr>
+    <tr class="step"><td><b>a function</b></td><td>each \(x \in A\) has exactly one image</td><td>the rule gives one value for every \(x \in A\)</td><td>one \(x\) with no image or two images</td></tr>
+    <tr class="step"><td><b>one-to-one</b></td><td>\(f(x_1) = f(x_2) \Rightarrow x_1 = x_2\)</td><td>start from \(f(x_1) = f(x_2)\), reach \(x_1 = x_2\)</td><td>two inputs with the same image</td></tr>
+    <tr class="step"><td><b>onto</b></td><td>every \(y \in B\) is some \(f(x)\)</td><td>solve \(f(x) = y\), check \(x \in A\)</td><td>one \(y\) never reached</td></tr>
+  </table>
+  <p class="tile answer step" style="margin-top:20px">One-to-one and onto is a <b>bijection</b>. Only a bijection has an inverse \(f^{-1} : B \to A\), where \(f^{-1}(y) = x \iff f(x) = y\).</p>
+</section>
+
+<!-- part 2: formulas on the real numbers -->
+<section class="slide" data-title="A function on the real numbers">
+  <h1>A <b>function</b> on \(\mathbb{R}\)</h1>
+  <div class="row" style="gap:44px; align-items:center">
+    <div class="col">
+      <p>First fix the domain and the codomain. Here both are the real numbers: \(f : \mathbb{R} \to \mathbb{R}\).</p>
+      <p class="step">Every real \(x\), from \(-\infty\) to \(\infty\), must give <b>exactly one</b> \(y\).</p>
+      <p class="step" data-act="gfn:vsweep">On the graph: every vertical line meets the curve <b>exactly once</b>.</p>
+      <p class="step small muted">The bar under the graph is magenta where a vertical line meets the curve once, and red where it does not.</p>
+    </div>
+    <svg class="g2" id="gfn" width="460" height="360"></svg>
+  </div>
+</section>
+
+<section class="slide" data-title="Division by zero">
+  <h1><b>Division</b> by zero</h1>
+  <div class="qline"><div class="q">\(f : \mathbb{R} \to \mathbb{R},\ f(x) = \dfrac{1}{x-5}\)</div>
+    <div class="vote" id="vq1"><button>Function</button><button class="right">Not a function</button></div></div>
+  <p class="step" data-vote="vq1" style="margin-top:12px">Put \(x = 5\): <span class="step">\(f(5) = \dfrac{1}{5-5}\)</span> <span class="step">\(= \dfrac{1}{0}\),</span> <span class="step red"><b>undefined</b>.</span></p>
+  <div class="row step" data-act="gr5:vsweep" style="gap:40px; align-items:center">
+    <svg class="mini" width="340" height="230" data-spec='{"a":5,"b":4,"la":["3","4","5","6","7"],"lb":["−1/2","−1","1","1/2"],"e":[[0,0],[1,1],[3,2],[4,3]],"badA":[2]}'></svg>
+    <svg class="g2" id="gr5" width="560" height="240"></svg>
+  </div>
+  <p class="step" style="margin-top:12px">\(5\) is in the domain \(\mathbb{R}\), but no arrow leaves it. So \(f\) is <b>not a function</b> on \(\mathbb{R}\).</p>
+  <p class="step tile answer">Remove \(5\) from the domain: \(f : \mathbb{R} - \{5\} \to \mathbb{R}\) <b>is a function</b>.</p>
+</section>
+
+<section class="slide" data-title="Square root of a negative number">
+  <h1><b>Square root</b> of a negative number</h1>
+  <div class="qline"><div class="q">\(f : \mathbb{R} \to \mathbb{R},\ f(x) = \sqrt{x+1}\)</div>
+    <div class="vote" id="vq2"><button>Function</button><button class="right">Not a function</button></div></div>
+  <p class="step" data-vote="vq2" style="margin-top:12px">Put \(x = -2\): \(f(-2) = \sqrt{-1}\), which is <b>not a real number</b>.</p>
+  <div class="row step" data-act="gsr:vsweep" style="gap:40px; align-items:center">
+    <svg class="mini" width="340" height="230" data-spec='{"a":5,"b":3,"la":["−3","−2","−1","0","3"],"lb":["0","1","2"],"e":[[2,0],[3,1],[4,2]],"badA":[0,1]}'></svg>
+    <svg class="g2" id="gsr" width="560" height="240"></svg>
+  </div>
+  <p class="step" style="margin-top:12px">Every \(x < -1\) has no image. So \(f\) is <b>not a function</b> on \(\mathbb{R}\).</p>
+  <p class="step tile answer">Shrink the domain to \(\{x \in \mathbb{R} \mid x \ge -1\}\), or to \(\mathbb{R}^+\) or \(\mathbb{Z}^+\): then \(f\) <b>is a function</b>.</p>
+</section>
+
+<section class="slide" data-title="A plus-minus sign">
+  <h1>A <b>\(\pm\)</b> sign</h1>
+  <div class="qline"><div class="q">\(g : \mathbb{R} \to \mathbb{R},\ g(x) = \pm\sqrt{x}\)</div>
+    <div class="vote" id="vq3"><button>Function</button><button class="right">Not a function</button></div></div>
+  <p class="step" data-vote="vq3" style="margin-top:12px">Put \(x = 4\): \(g(4) = 2\) and \(g(4) = -2\). <b>Two images.</b></p>
+  <div class="row step" data-act="gpm:vsweep" style="gap:40px; align-items:center">
+    <svg class="mini" width="340" height="230" data-spec='{"a":3,"b":5,"la":["0","1","4"],"lb":["−2","−1","0","1","2"],"e":[[0,2],[1,1],[1,3],[2,0],[2,4]],"badA":[1,2]}'></svg>
+    <svg class="g2" id="gpm" width="560" height="240"></svg>
+  </div>
+  <p class="step" style="margin-top:12px">\(1\) and \(4\) each send two arrows. So \(g\) is <b>not a function</b>.</p>
+</section>
+
+<section class="slide" data-title="A formula that is a function">
+  <h1>A formula that <b>is</b> a function</h1>
+  <div class="qline"><div class="q">\(f : \mathbb{R} \to \mathbb{R},\ f(x) = \dfrac{1}{x^2+1}\)</div>
+    <div class="vote" id="vq4"><button class="right">Function</button><button>Not a function</button></div></div>
+  <p class="step" data-vote="vq4" style="margin-top:12px">\(x^2 \ge 0\) for every real \(x\), so \(x^2 + 1 \ge 1\). The denominator is <b>never zero</b>.</p>
+  <div class="row step" data-act="gbe:vsweep" style="gap:40px; align-items:center">
+    <svg class="mini" width="340" height="230" data-spec='{"a":4,"b":3,"la":["−1","0","1","2"],"lb":["1/5","1/2","1"],"e":[[0,1],[1,2],[2,1],[3,0]]}'></svg>
+    <svg class="g2" id="gbe" width="560" height="240"></svg>
+  </div>
+  <p class="step" style="margin-top:12px">Every \(x\) sends exactly one arrow. So \(f\) <b>is a function</b>.</p>
+</section>
+
+<!-- part 3: inverting -->
+<section class="slide" data-title="Inverting a function">
+  <h1><b>Inverting</b> a function</h1>
+  <div class="row" style="gap:48px; align-items:center">
+    <svg class="inv" id="inv1" width="600" height="400" data-spec='{"a":["1","2","3"],"b":["a","b","c"],"e":[[0,1],[1,2],[2,0]]}'></svg>
+    <div class="col">
+      <p>\(f : A \to B\) sends each element of \(A\) to exactly one element of \(B\).</p>
+      <p class="step" data-act="inv1:flip">To <b>invert</b> \(f\), reverse every arrow.</p>
+      <p class="step" data-act="inv1:swap">An arrow always starts in the domain. So now \(B\) is the <b>domain</b> and \(A\) is the <b>codomain</b>.</p>
+      <p class="step tile answer">Each element of \(B\) sends exactly one arrow. So \(f^{-1} : B \to A\) is a function, and \(f\) is <b>invertible</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Not every function is invertible">
+  <h1>Not every function is <b>invertible</b></h1>
+  <div class="row" style="gap:48px">
+    <div class="col">
+      <span class="tag no">Not one-to-one</span>
+      <svg class="inv" id="inv2" width="520" height="320" data-spec='{"a":["1","2","3"],"b":["a","b"],"e":[[0,0],[1,0],[2,1]],"bad":["b0"]}'></svg>
+      <p class="step late" data-act="inv2:flip,swap">Reversed, <span class="el">a</span> sends two arrows. So \(f^{-1}\) is not a function.</p>
+    </div>
+    <div class="col">
+      <span class="tag no">Not onto</span>
+      <svg class="inv" id="inv3" width="520" height="320" data-spec='{"a":["1","2"],"b":["a","b","c"],"e":[[0,0],[1,1]],"bad":["b2"]}'></svg>
+      <p class="step late" data-act="inv3:flip,swap">Reversed, <span class="el">c</span> sends no arrow. So \(f^{-1}\) is not a function.</p>
+    </div>
+  </div>
+  <p class="step tile answer" style="margin-top:8px">So \(f\) is invertible exactly when it is <b>one-to-one and onto</b>, that is, a bijection.</p>
+</section>
+
+<section class="slide" data-title="Inverting on the graph">
+  <h1>Inverting on the <b>graph</b></h1>
+  <div class="row" style="gap:44px; align-items:center">
+    <div class="col">
+      <p>Take \(f : \mathbb{R} \to \mathbb{R}\), \(f(x) = \dfrac{x^3}{4}\).</p>
+      <p class="step" data-act="ginv:vsweep">Every vertical line meets its graph once, so \(f\) is a function.</p>
+      <p class="step" data-act="ginv:flip">To invert \(f\), <b>swap \(x\) and \(y\)</b>. The graph turns over the dashed line \(y = x\).</p>
+      <p class="step" data-act="ginv:hsweep">Every vertical line meets the new graph once, so \(f^{-1}\) is a function too.</p>
+      <p class="step tile answer">These vertical lines were horizontal before the swap. So \(f\) is invertible exactly when every <b>horizontal line</b> meets its graph once.</p>
+    </div>
+    <svg class="g2" id="ginv" width="420" height="420"></svg>
+  </div>
+</section>
+
+<section class="slide" data-title="Is a function on R invertible?">
+  <h1>Is a function on \(\mathbb{R}\) <b>invertible</b>?</h1>
+  <p>Write \(y = f(x)\) and solve for \(x\). This is the swap in algebra: we start from \(y\) and go back to \(x\).</p>
+  <table class="plain" style="margin-top:10px">
+    <tr><th>What solving gives</th><th>Verdict</th></tr>
+    <tr class="step"><td>exactly one \(x\) in the domain, for every \(y\) in the codomain</td><td><span class="tag yes">Invertible</span></td></tr>
+    <tr class="step"><td>two values of \(x\), for some \(y\)</td><td><span class="tag no">Not one-to-one</span></td></tr>
+    <tr class="step"><td>no \(x\) in the domain, for some \(y\)</td><td><span class="tag no">Not onto</span></td></tr>
+  </table>
+  <p class="step" style="margin-top:16px">"No \(x\)" happens when the formula for \(x\) is undefined at that \(y\), or when the \(x\) it gives is outside the domain.</p>
+</section>
+
+<section class="slide" data-title="A linear function">
+  <h1>A <b>linear</b> function</h1>
+  <p>\(f : \mathbb{R} \to \mathbb{R},\ f(x) = 2x + 3\)</p>
+  <div class="row" style="gap:40px; align-items:flex-start">
+    <div class="col" style="padding-top:8px">
+      <div class="derive tight">
+        <div class="drow step"><div>\(y = 2x + 3\)</div><div class="why">write \(y = f(x)\)</div></div>
+        <div class="drow step"><div>\(y - 3 = 2x\)</div><div class="why">subtract \(3\)</div></div>
+        <div class="drow step"><div>\(x = \dfrac{y-3}{2}\)</div><div class="why">divide by \(2\)</div></div>
+        <div class="drow step" data-act="glin:hsweep"><div>defined for <b>every</b> real \(y\)</div><div class="why">exactly one \(x\) for each \(y\)</div></div>
+      </div>
+    </div>
+    <svg class="g2" id="glin" width="360" height="360"></svg>
+  </div>
+  <p class="step tile answer" data-act="glin:flip" style="margin-top:10px">\(f\) is <b>invertible</b>, and \(f^{-1}(x) = \dfrac{x-3}{2}\).</p>
+</section>
+
+<section class="slide" data-title="A square function">
+  <h1>A <b>square</b> function</h1>
+  <p>\(f : \mathbb{R} \to \mathbb{R},\ f(x) = x^2\)</p>
+  <div class="row" style="gap:40px; align-items:flex-start">
+    <div class="col" style="padding-top:8px">
+      <div class="derive tight">
+        <div class="drow step"><div>\(y = x^2\)</div><div class="why">write \(y = f(x)\)</div></div>
+        <div class="drow step"><div>\(x = \pm\sqrt{y}\)</div><div class="why">take the square root</div></div>
+        <div class="drow step" data-act="gsq:hsweep"><div>\(y = 4\): \(x = 2\) or \(x = -2\)</div><div class="why">two values: <b>not one-to-one</b></div></div>
+        <div class="drow step" data-act="gsq:h=-1"><div>\(y = -1\): \(\sqrt{-1}\) is not real</div><div class="why">no \(x\): <b>not onto</b></div></div>
+      </div>
+    </div>
+    <svg class="g2" id="gsq" width="360" height="360"></svg>
+  </div>
+  <div class="row" style="gap:16px; margin-top:10px">
+    <p class="step tile warn col" data-act="gsq:flip" style="margin:0">\(f\) is <b>not invertible</b> on \(\mathbb{R}\).</p>
+    <p class="step tile answer col" style="margin:0">On \([0, \infty) \to [0, \infty)\) it is invertible: \(f^{-1}(x) = \sqrt{x}\).</p>
+  </div>
+</section>
+
+<section class="slide" data-title="A rational function">
+  <h1>A <b>rational</b> function</h1>
+  <p>\(f(x) = \frac{x+3}{x-2}\) on the domain \(\mathbb{R} - \{2\}\)</p>
+  <div class="row" style="gap:40px; align-items:flex-start">
+    <div class="col" style="padding-top:8px">
+      <div class="derive tight">
+        <div class="drow step"><div>\(y = \dfrac{x+3}{x-2}\)</div><div class="why">write \(y = f(x)\)</div></div>
+        <div class="drow step"><div>\(xy - 2y = x + 3\)</div><div class="why">multiply by \(x - 2\)</div></div>
+        <div class="drow step"><div>\(x(y - 1) = 2y + 3\)</div><div class="why">collect the \(x\) terms</div></div>
+        <div class="drow step"><div>\(x = \dfrac{2y+3}{y-1}\)</div><div class="why">divide by \(y - 1\)</div></div>
+        <div class="drow step" data-act="grat:hsweep"><div><b>undefined at \(y = 1\)</b></div><div class="why">no \(x\): remove \(1\) from the codomain</div></div>
+        <div class="drow step"><div>\(x = 2\) would give \(3 = -2\)</div><div class="why">impossible, so \(x\) is in the domain</div></div>
+      </div>
+    </div>
+    <svg class="g2" id="grat" width="360" height="360"></svg>
+  </div>
+  <p class="step tile answer" data-act="grat:flip grat:h=3" style="margin-top:10px">\(f : \mathbb{R} - \{2\} \to \mathbb{R} - \{1\}\) is <b>invertible</b>, and \(f^{-1}(x) = \dfrac{2x+3}{x-1}\).</p>
+</section>
+
+<!-- part 4: past mid-term problems -->
+<section class="slide" data-title="Problem 1: is it a function?">
+  <h1>Is it a <b>function</b>?</h1>
+  <p class="small muted">Summer 2025 mid-term, 4(a)</p>
+  <div class="qline"><div class="q">(i) \(f : \mathbb{R} \to \mathbb{R},\ f(x) = \dfrac{2x+3}{6x-2}\)</div>
+    <div class="vote" id="v1a"><button>Function</button><button class="right">Not a function</button></div></div>
+  <div class="tile answer step" data-vote="v1a" style="margin:12px 0"><p>Not a function. At \(x = \frac13\), \(6x - 2 = 0\), so \(\frac13\) has no image.</p></div>
+  <div class="qline"><div class="q">(ii) \(g : \mathbb{R} \to \mathbb{R},\ g(x) = \pm\sqrt{x}\)</div>
+    <div class="vote" id="v1b"><button>Function</button><button class="right">Not a function</button></div></div>
+  <div class="tile answer step" data-vote="v1b" style="margin-top:12px"><p>Not a function. \(g(4) = 2\) and \(g(4) = -2\): two images.</p></div>
+</section>
+
+<section class="slide" data-title="Problem 2: does the domain matter?">
+  <h1>Does the <b>domain</b> matter?</h1>
+  <p class="small muted">Fall 2025 mid-term, 4(a)</p>
+  <div class="qline"><div class="q">\(f : \mathbb{R} \to \mathbb{R},\ f(x) = \dfrac{1}{x}\)</div>
+    <div class="vote" id="v2"><button>Function</button><button class="right">Not a function</button></div></div>
+  <div class="tile answer step" data-vote="v2" style="margin:12px 0"><p>Not a function: \(f(0)\) is undefined.</p></div>
+  <div class="qline step"><div class="q">\(f : \mathbb{R} - \{0\} \to \mathbb{R}\), same rule</div>
+    <div class="vote" id="v2b"><button class="right">Function</button><button>Not a function</button></div></div>
+  <div class="tile answer step" data-vote="v2b" style="margin-top:12px"><p>Function: every \(x \neq 0\) has exactly one image \(\frac1x\).</p></div>
+</section>
+
+<section class="slide" data-title="Problem 3: is it invertible?">
+  <h1>Is it <b>invertible</b>?</h1>
+  <p class="small muted">Fall 2025 mid-term, 4(b): show \(f\) is invertible, find \(f^{-1}(x)\) and \(f^{-1}(2)\).</p>
+  <div class="row" style="gap:40px; align-items:center">
+    <svg class="g2" id="p3g" width="420" height="380"></svg>
+    <div class="col">
+      <p>\(f : \mathbb{R} - \{-2\} \to \mathbb{R} - \{3\}\), \(f(x) = \dfrac{3x-4}{x+2}\)</p>
+      <p class="step" data-act="p3g:vsweep">\(-2\) leaves the domain: there the denominator \(x + 2 = 0\).</p>
+      <p class="step" data-act="p3g:hsweep">\(3\) leaves the codomain: \(f(x) = 3\) gives \(3x - 4 = 3x + 6\), so \(-4 = 6\). It is never reached.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 3: one-to-one">
+  <h1>Proving <b>one-to-one</b></h1>
+  <div class="derive">
+    <div class="drow step"><div>\(\dfrac{3x_1-4}{x_1+2} = \dfrac{3x_2-4}{x_2+2}\)</div><div class="why">assume equal images</div></div>
+    <div class="drow step"><div>\((3x_1-4)(x_2+2) = (3x_2-4)(x_1+2)\)</div><div class="why">cross-multiply</div></div>
+    <div class="drow step"><div>\(3x_1x_2 + 6x_1 - 4x_2 - 8 = 3x_1x_2 + 6x_2 - 4x_1 - 8\)</div><div class="why">expand</div></div>
+    <div class="drow step"><div>\(10x_1 = 10x_2 \Rightarrow x_1 = x_2\)</div><div class="why">so \(f\) is one-to-one</div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 3: onto">
+  <h1>Proving <b>onto</b></h1>
+  <div class="derive">
+    <div class="drow step"><div>Take \(y \neq 3\). Solve \(y = \dfrac{3x-4}{x+2}\).</div><div class="why">any \(y\) in the codomain</div></div>
+    <div class="drow step"><div>\(xy + 2y = 3x - 4 \Rightarrow x(y-3) = -2y - 4\)</div><div class="why">collect \(x\)</div></div>
+    <div class="drow step"><div>\(x = \dfrac{2y+4}{3-y}\)</div><div class="why">allowed since \(y \neq 3\)</div></div>
+    <div class="drow step"><div>\(x = -2 \Rightarrow 2y + 4 = 2y - 6\), impossible</div><div class="why">so \(x\) is in the domain</div></div>
+    <div class="drow step"><div>\(f(x) = y\)</div><div class="why">onto; so \(f\) is a bijection</div></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 3: the inverse">
+  <h1>The <b>inverse</b> and its value</h1>
+  <p class="step" style="font-size:32px">$$f^{-1} : \mathbb{R} - \{3\} \to \mathbb{R} - \{-2\}, \qquad f^{-1}(x) = \frac{2x+4}{3-x}$$</p>
+  <p class="step">\(f^{-1}(2) = \dfrac{4+4}{3-2} = 8\)</p>
+  <p class="step tile answer">Check: \(f(8) = \dfrac{24-4}{8+2} = 2\).</p>
+</section>
+
+<section class="slide" data-title="Homework">
+  <h1><b>Homework</b></h1>
+  <p class="small muted">Spring 2025 mid-term, 4(b)</p>
+  <p>Is \(f\) invertible? If so, find \(f^{-1}\).</p>
+  <p style="font-size:32px">$$f : \mathbb{R} - \{-2\} \to \mathbb{R} - \{-1\}, \qquad f(x) = \frac{x+1}{x+2}$$</p>
+  <p class="step tile note">Hint: which \(y\) is never reached? Compute \(f(-\tfrac32)\).</p>
+</section>
+
+<section class="slide" data-title="Homework answer">
+  <h1>Homework <b>answer</b></h1>
+  <div class="derive">
+    <div class="drow step"><div>\(f(-\tfrac32) = -1\), outside the codomain</div><div class="why">not a function into it</div></div>
+    <div class="drow step"><div>\(f(x) = 1 \Rightarrow 1 = 2\): \(1\) is never reached</div><div class="why">not onto</div></div>
+    <div class="drow step"><div><b>As printed, not invertible.</b></div><div class="why">the expected answer</div></div>
+    <div class="drow step"><div>With codomain \(\mathbb{R} - \{1\}\): \(f^{-1}(x) = \dfrac{1-2x}{x-1}\)</div><div class="why">check: \(f^{-1}(2) = -3\), \(f(-3) = 2\)</div></div>
+  </div>
+</section>
+
+</div>
+
+<script defer src="../kit/review.js"></script>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const mk = svg => (t, at, p) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); (p || svg).append(e); return e; };
+const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// the next animation frame, or a timer if the browser holds frames back (a hidden tab);
+// animations measure real time, so they finish on time either way
+const nextFrame = fn => { let done = false;
+  const a = requestAnimationFrame(() => { if (done) return; done = true; clearTimeout(b); fn(performance.now()); });
+  const b = setTimeout(() => { if (done) return; done = true; cancelAnimationFrame(a); fn(performance.now()); }, 50);
+  return () => { done = true; cancelAnimationFrame(a); clearTimeout(b); }; };
+
+// ---------- small arrow diagrams ----------
+document.querySelectorAll('svg.mini').forEach(svg => {
+  const S = JSON.parse(svg.dataset.spec), el = mk(svg);
+  const W = S.la ? 340 : 300, H = 230; svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const ax = S.la ? 90 : 70, bx = 230, top = S.names ? 46 : 20, h = H - top - 10;
+  const ya = i => top + h * (i + 0.5) / S.a, yb = j => top + h * (j + 0.5) / S.b;
+  el('ellipse', { cx: ax, cy: top + h / 2, rx: 48, ry: h / 2, class: 'ov' });
+  el('ellipse', { cx: bx, cy: top + h / 2, rx: 48, ry: h / 2, class: 'ov' });
+  if (S.names) { const t1 = el('text', { x: ax, y: 24, 'text-anchor': 'middle', class: 'nm' }); t1.textContent = 'Domain A';
+    const t2 = el('text', { x: bx, y: 24, 'text-anchor': 'middle', class: 'nm' }); t2.textContent = 'Codomain B'; }
+  const g = el('g', S.step ? { class: 'step' } : {});
+  S.e.forEach(([i, j], k) => {
+    let s = [ax + 14, ya(i)], e = [bx - 15, yb(j)];
+    if (S.rev) { s = [bx - 14, yb(j)]; e = [ax + 15, ya(i)]; }
+    el('path', { d: `M${s[0]} ${s[1].toFixed(1)} L${e[0]} ${e[1].toFixed(1)}`, class: 'ar', pathLength: 1, style: `--d:${(k * .12).toFixed(2)}s` }, g);
+    const ang = Math.atan2(e[1] - s[1], e[0] - s[0]) * 180 / Math.PI;
+    el('path', { d: 'M0 0 L-12 -6 L-12 6 Z', class: 'hd', transform: `translate(${e[0]} ${e[1].toFixed(1)}) rotate(${ang.toFixed(1)})`,
+      style: `--d:${(k * .12 + .42).toFixed(2)}s` }, g);
+  });
+  const dot = (cx, cy, cls, bad, label, anchor, lx) => {
+    el('circle', { cx, cy, r: 11, class: cls });
+    if (bad) { el('circle', { cx, cy, r: 11, class: 'redo' }); el('circle', { cx, cy, r: 11, class: 'ring' }); }
+    const t = el('text', { x: lx, y: cy + 6, 'text-anchor': anchor, class: 'el' }); t.textContent = label;
+  };
+  const bA = S.badA || [], bB = S.badB || [];
+  for (let i = 0; i < S.a; i++) dot(ax, ya(i), 'd1', bA.includes(i), S.la ? S.la[i] : i + 1, 'end', ax - 20);
+  for (let j = 0; j < S.b; j++) dot(bx, yb(j), 'd2', bB.includes(j), S.lb ? S.lb[j] : 'abcde'[j], 'start', bx + 20);
+});
+
+// ---------- the arrow diagram to click ----------
+(function () {
+  const svg = document.getElementById('arrows'), el = mk(svg);
+  const A = ['1', '2', '3', '4'], Bfull = ['a', 'b', 'c', 'd', 'e'];
+  let nB = 4, arrows = [], sel = null, flipped = false, fresh = null;
+  const ax = 110, bx = 410;
+  const ay = i => 100 + i * 80, by = (i, n) => 220 - (n - 1) * 40 + i * 80;
+  const presets = {
+    two:  { n: 4, a: [[0,0],[0,1],[1,1],[2,2],[3,3]] },
+    none: { n: 4, a: [[0,0],[1,1],[2,2]] },
+    many: { n: 4, a: [[0,0],[1,0],[2,2],[3,3]] },
+    miss: { n: 5, a: [[0,0],[1,1],[2,2],[3,3]] },
+    bij:  { n: 4, a: [[0,1],[1,0],[2,3],[3,2]] },
+    clear:{ n: 4, a: [] } };
+  function draw() {
+    svg.innerHTML = '';
+    el('rect', { x: ax - 70, y: 44, width: 140, height: 380, class: 'oval' });
+    el('rect', { x: bx - 70, y: 44, width: 140, height: 380, class: 'oval' });
+    const t1 = el('text', { x: ax - 70, y: 30, class: 'setname' }); t1.textContent = flipped ? 'A, codomain' : 'A, domain';
+    const t2 = el('text', { x: bx - 70, y: 30, class: 'setname' }); t2.textContent = flipped ? 'B, domain' : 'B, codomain';
+    const st = status();
+    arrows.forEach(([i, j], k) => {
+      const pa = [ax + 20, ay(i)], pb = [bx - 20, by(j, nB)];
+      const [s, e] = flipped ? [pb, pa] : [pa, pb];
+      const ang = Math.atan2(e[1] - s[1], e[0] - s[0]), tip = [e[0] - Math.cos(ang) * 3, e[1] - Math.sin(ang) * 3];
+      const isNew = fresh === 'all' || fresh === k, cls = isNew ? ' fresh' : '', d = `--d:${fresh === 'all' ? (k * .07).toFixed(2) : 0}s`;
+      const p = el('path', { d: `M${s[0]} ${s[1]} L${tip[0].toFixed(1)} ${tip[1].toFixed(1)}`, class: 'arr' + cls, pathLength: 1, style: d });
+      el('path', { d: 'M0 0 L-14 -7 L-14 7 Z', class: 'ahd' + cls, style: d,
+        transform: `translate(${tip[0].toFixed(1)} ${tip[1].toFixed(1)}) rotate(${(ang * 180 / Math.PI).toFixed(1)})` });
+      p.addEventListener('click', () => { arrows.splice(k, 1); draw(); });
+    });
+    fresh = null;
+    A.forEach((name, i) => {
+      const g = el('g', { class: 'dot dom' + (sel === i ? ' sel' : '') + (st.badA.has(i) ? ' bad' : '') });
+      el('circle', { cx: ax, cy: ay(i), r: 17 }, g);
+      const t = el('text', { x: ax - 44, y: ay(i) + 8, 'text-anchor': 'middle', class: 'el' }, g); t.textContent = name;
+      g.addEventListener('click', () => { sel = sel === i ? null : i; draw(); });
+    });
+    for (let j = 0; j < nB; j++) {
+      const g = el('g', { class: 'dot cod' + (st.badB.has(j) ? ' bad' : '') });
+      el('circle', { cx: bx, cy: by(j, nB), r: 17 }, g);
+      const t = el('text', { x: bx + 44, y: by(j, nB) + 8, 'text-anchor': 'middle', class: 'el' }, g); t.textContent = Bfull[j];
+      g.addEventListener('click', () => {
+        if (sel === null) return;
+        const k = arrows.findIndex(([a, b]) => a === sel && b === j);
+        if (k >= 0) arrows.splice(k, 1); else { arrows.push([sel, j]); fresh = arrows.length - 1; }
+        sel = null; draw();
+      });
+    }
+    report(st);
+  }
+  function status() {
+    // as drawn the arrows go from A to B; reversed, the same arrows are read from B to A
+    const dom = flipped ? nB : 4, cod = flipped ? 4 : nB, wrap = a => a.map(x => '<span class="el">' + x + '</span>'), dn = wrap(flipped ? Bfull : A), cn = wrap(flipped ? A : Bfull);
+    const outOf = i => arrows.filter(([a, b]) => (flipped ? b : a) === i).map(([a, b]) => flipped ? a : b);
+    const into = j => arrows.filter(([a, b]) => (flipped ? a : b) === j).map(([a, b]) => flipped ? b : a);
+    const badA = new Set(), badB = new Set();
+    let fn = { ok: true, why: 'Every element has exactly one image.' },
+        inj = { ok: true, why: 'No two elements share an image.' },
+        sur = { ok: true, why: 'Every element of the codomain is reached.' };
+    for (let i = 0; i < dom; i++) { const o = outOf(i);
+      if (o.length !== 1 && fn.ok) fn = { ok: false, why: o.length ? dn[i] + ' has ' + o.length + ' images.' : dn[i] + ' has no image.' };
+      if (o.length !== 1) (flipped ? badB : badA).add(i); }
+    for (let j = 0; j < cod; j++) { const n = into(j);
+      if (n.length > 1 && inj.ok) inj = { ok: false, why: n.map(x => dn[x]).join(' and ') + ' have the same image, ' + cn[j] + '.' };
+      if (n.length === 0 && sur.ok) sur = { ok: false, why: 'Nothing is sent to ' + cn[j] + '.' }; }
+    return { fn, inj, sur, badA, badB };
+  }
+  function report(st) {
+    const tag = ok => `<span class="tag ${ok ? 'yes' : 'no'}">${ok ? 'Yes' : 'No'}</span>`;
+    const line = (name, r, gate) => `<div class="ck"><span>${name}</span>${tag(gate && r.ok)}<span class="why">${gate ? r.why : 'This question applies only to a function.'}</span></div>`;
+    const f = st.fn.ok, bij = f && st.inj.ok && st.sur.ok;
+    document.getElementById('checks').innerHTML =
+      line(flipped ? 'Function from B to A' : 'Function from A to B', st.fn, true) + line('One-to-one', st.inj, f) + line('Onto', st.sur, f) +
+      `<div class="ck"><span>Bijection</span>${tag(bij)}<span class="why">${bij ? 'Reverse the arrows: the result is again a function, the inverse.' : ''}</span></div>`;
+  }
+  document.getElementById('presets').addEventListener('click', e => {
+    const b = e.target.closest('button'); const p = b && presets[b.dataset.p]; if (!p) return;
+    nB = p.n; arrows = p.a.map(x => x.slice()); sel = null; flipped = false; fresh = 'all'; draw();
+  });
+  document.getElementById('flip').addEventListener('click', () => { flipped = !flipped; sel = null; fresh = 'all'; draw(); });
+  arrows = presets.two.a.map(x => x.slice()); draw();
+})();
+
+// ---------- inverting: the arrows turn round, then the domain and codomain swap ----------
+// A step with data-act="ID:flip" reverses the arrows of svg#ID; "ID:swap" moves the labels
+// Domain and Codomain across; "ID:flip,swap" does both, one after the other.
+const INV = {};
+document.querySelectorAll('svg.inv').forEach(svg => {
+  const S = JSON.parse(svg.dataset.spec), el = mk(svg);
+  const W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const XL = W * 0.25, XR = W * 0.75, top = 58, bot = H - 50, cy = (top + bot) / 2, ry = (bot - top) / 2, rx = Math.min(66, W * 0.12), r = 14;
+  const yOf = (k, i) => cy + (i - (k - 1) / 2) * (k > 1 ? Math.min(84, (2 * ry - 70) / (k - 1)) : 0);
+  el('ellipse', { cx: XL, cy, rx, ry, class: 'ov' });
+  el('ellipse', { cx: XR, cy, rx, ry, class: 'ov' });
+  const arrows = S.e.map(([i, j]) => {
+    const p = [XL, yOf(S.a.length, i)], q = [XR, yOf(S.b.length, j)];
+    return { p, q, line: el('line', { x1: p[0], y1: p[1], x2: q[0], y2: q[1], class: 'ar' }) };
+  });
+  arrows.forEach(a => { a.head = el('path', { d: 'M0 0 L-15 -7.5 L-15 7.5 Z', class: 'hd' }); });
+  const bad = {}, rings = {};
+  const dot = (key, x, y, cls, name, anchor, lx) => {
+    el('circle', { cx: x, cy: y, r, class: cls });
+    bad[key] = el('circle', { cx: x, cy: y, r, class: 'redo', opacity: 0 });
+    if ((S.bad || []).includes(key)) rings[key] = el('circle', { cx: x, cy: y, r, class: 'ring' });
+    const t = el('text', { x: lx, y: y + 7, 'text-anchor': anchor, class: 'el' }); t.textContent = name;
+  };
+  S.a.forEach((name, i) => dot('a' + i, XL, yOf(S.a.length, i), 'd1', name, 'end', XL - 26));
+  S.b.forEach((name, j) => dot('b' + j, XR, yOf(S.b.length, j), 'd2', name, 'start', XR + 26));
+  const dom = el('text', { class: 'role dom' }); dom.textContent = 'Domain';
+  const cod = el('text', { class: 'role' }); cod.textContent = 'Codomain';
+  const sa = el('text', { x: XL, y: H - 14, class: 'setl' }); sa.textContent = 'A';
+  const sb = el('text', { x: XR, y: H - 14, class: 'setl' }); sb.textContent = 'B';
+  const bar = el('g', {});
+  el('line', { x1: -56, y1: 0, x2: 44, y2: 0, class: 'bar' }, bar);
+  el('path', { d: 'M56 0 L41 -7.5 L41 7.5 Z', class: 'hd' }, bar);
+  const f1 = el('text', { x: W / 2, y: H - 34, class: 'fn' }); f1.textContent = 'f';
+  const f2 = el('text', { x: W / 2, y: H - 34, class: 'fn' });
+  f2.append(document.createTextNode('f'));
+  const sup = el('tspan', { dy: -12, 'font-size': 17 }, f2); sup.textContent = '−1';
+
+  const st = { f: 0, s: 0, tf: 0, ts: 0, run: false, last: 0 };
+  function draw() {
+    const f = ease(st.f), s = ease(st.s);
+    arrows.forEach(a => {
+      const dx = a.q[0] - a.p[0], dy = a.q[1] - a.p[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+      const qx = a.q[0] - ux * (r + 3), qy = a.q[1] - uy * (r + 3), px = a.p[0] + ux * (r + 3), py = a.p[1] + uy * (r + 3);
+      const x = qx + (px - qx) * f, y = qy + (py - qy) * f, ang = Math.atan2(uy, ux) * 180 / Math.PI + 180 * f;
+      a.head.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+    });
+    const lift = 20 * Math.sin(Math.PI * s);
+    dom.setAttribute('x', XL + (XR - XL) * s); dom.setAttribute('y', 30 - lift);
+    cod.setAttribute('x', XR + (XL - XR) * s); cod.setAttribute('y', 30 + lift);
+    Object.keys(bad).forEach(k => bad[k].setAttribute('opacity', (S.bad || []).includes(k) ? st.s : 0));
+    Object.keys(rings).forEach(k => { const on = st.s >= 1; if (on && !rings[k].classList.contains('pulse')) rings[k].classList.add('pulse'); if (!on) rings[k].classList.remove('pulse'); });
+    bar.setAttribute('transform', `translate(${W / 2} ${H - 22}) scale(${(1 - 2 * f).toFixed(3)} 1)`);
+    f1.setAttribute('opacity', 1 - f); f2.setAttribute('opacity', f);
+  }
+  function tick(now) {
+    const v = Math.min(1000, st.last ? now - st.last : 16) / 750; st.last = now;
+    let moving = true;
+    if (st.s > st.ts) st.s = Math.max(st.ts, st.s - v);          // going back: labels first,
+    else if (st.f > st.tf) st.f = Math.max(st.tf, st.f - v);     // then the arrows
+    else if (st.f < st.tf) st.f = Math.min(st.tf, st.f + v);     // going forward: arrows first,
+    else if (st.s < st.ts) st.s = Math.min(st.ts, st.s + v);     // then the labels
+    else moving = false;
+    draw();
+    if (moving) nextFrame(tick); else { st.run = false; st.last = 0; }
+  }
+  INV[svg.id] = { set(tf, ts, instant) {
+    st.tf = tf; st.ts = ts;
+    if (instant) { st.f = tf; st.s = ts; draw(); return; }
+    if (!st.run) { st.run = true; st.last = 0; nextFrame(tick); }
+  } };
+  draw();
+});
+
+// ---------- graphs: the vertical and horizontal line tests, and the swap of x and y ----------
+// data-act="ID:vsweep" sweeps a vertical line x = c across svg#ID and builds the bar under the
+// graph: magenta where the line meets the graph once, red where it meets it no times or twice.
+// "ID:hsweep" does the same with horizontal lines y = c, on a bar at the left edge.
+// "ID:flip" turns the picture over the line y = x, which swaps x and y; the horizontal lines
+// become vertical. "ID:v=2" or "ID:h=-1" moves a line to a value. A line can also be dragged.
+const GR = {};
+function makeGraph(svg, P) {
+  const el = mk(svg), W = +svg.getAttribute('width'), H = +svg.getAttribute('height');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const [x0, x1] = P.x, [y0, y1] = P.y, sx = x1 - x0, sy = y1 - y0;
+  const L = 40, T = 10, R = 12, B = 28;
+  let PW = P.pw || W - L - R, PH = H - T - B;
+  if (P.flip) PW = PH = Math.min(PW, PH);
+  const X = x => L + (x - x0) / sx * PW, Y = y => T + (y1 - y) / sy * PH;
+  const ex = 4 * sx / PW, ey = 4 * sy / PH;
+  const minus = s => String(s).replace(/-/g, '−');
+  const num = v => minus(String(+v.toFixed(1)));
+  const frac = v => { for (let d = 1; d <= 16; d++) { const n = Math.round(v * d); if (Math.abs(n - v * d) < 1e-9) return minus(d === 1 ? String(n) : (n < 0 ? '-' : '') + Math.abs(n) + '/' + d); } return null; };
+  const val = v => frac(v) ?? minus(v.toFixed(2));
+  const eq = (lhs, v) => frac(v) !== null ? `${lhs} = ${frac(v)}` : `${lhs} ≈ ${minus(v.toFixed(2))}`;
+  const name = P.name || 'f';
+  // each branch is sampled once, in data units, and broken where it jumps or is undefined
+  const polys = [];
+  (P.fs || []).forEach(f => { let cur = null, prev = null; const a = x0 - sx * .1, b = x1 + sx * .1, N = 700;
+    for (let i = 0; i <= N; i++) { const x = a + (b - a) * i / N, y = f(x);
+      if (!isFinite(y)) { cur = null; prev = null; continue; }
+      if (prev !== null && Math.abs(y - prev) > sy) cur = null;
+      if (!cur) { cur = []; polys.push(cur); }
+      cur.push([x, Math.max(y0 - sy, Math.min(y1 + sy, y))]); prev = y; } });
+  const solve = (o, c) => (o === 'v' ? P.at(c) : P.inv(c));
+  const segs = {};
+  ['v', 'h'].forEach(o => { if (!(o === 'v' ? P.at : P.inv)) return;
+    const lo = o === 'v' ? x0 : y0, hi = o === 'v' ? x1 : y1, N = 360, out = []; let s = null;
+    for (let i = 0; i <= N; i++) { const c = lo + (hi - lo) * i / N, ok = solve(o, c).length === 1;
+      if (!s || s.ok !== ok) { if (s) s.b = c; s = { a: c, b: c, ok }; out.push(s); } else s.b = c; }
+    segs[o] = out; });
+  const S = { t: 0, act: P.probe || 'v', c: { v: P.cv ?? 0, h: P.ch ?? 0 }, prog: { v: 0, h: 0 }, cur: { vs: false, hs: false, flip: false } };
+  const tr = (x, y) => { if (!S.t) return [x, y]; const m = (x + y) / 2, d = (x - y) / 2, k = Math.cos(Math.PI * S.t); return [m + d * k, m - d * k]; };
+  const pt = (x, y) => { const [a, b] = tr(x, y); return [X(a), Y(b)]; };
+  const cid = svg.id + '-clip';
+  const fname = (t, inv) => { t.textContent = name; if (inv) { const s = el('tspan', { dy: -9, 'font-size': 14 }, t); s.textContent = '−1'; } };
+
+  function draw() {
+    svg.innerHTML = '';
+    el('rect', { x: L, y: T, width: PW, height: PH }, el('clipPath', { id: cid }, el('defs', {})));
+    el('rect', { x: L, y: T, width: PW, height: PH, class: 'bg' });
+    const nice = s => [.25, .5, 1, 2, 5, 10].find(q => s / q <= 12) || 20;
+    const gx = nice(sx), gy = nice(sy);
+    for (let i = Math.ceil(x0 / gx - 1e-9); i * gx <= x1 + 1e-9; i++) { const v = i * gx;
+      el('line', { x1: X(v), y1: T, x2: X(v), y2: T + PH, class: 'grid' });
+      if (i % 2 === 0 && Math.abs(v) > 1e-9) { const t = el('text', { x: X(v), y: T + PH + 19, 'text-anchor': 'middle', class: 'tick' }); t.textContent = minus(String(+v.toFixed(2))); } }
+    for (let i = Math.ceil(y0 / gy - 1e-9); i * gy <= y1 + 1e-9; i++) { const v = i * gy;
+      el('line', { x1: L, y1: Y(v), x2: L + PW, y2: Y(v), class: 'grid' });
+      if (i % 2 === 0 && Math.abs(v) > 1e-9) { const t = el('text', { x: L - 7, y: Y(v) + 4, 'text-anchor': 'end', class: 'tick' }); t.textContent = minus(String(+v.toFixed(2))); } }
+    if (y0 <= 0 && y1 >= 0) el('line', { x1: L, y1: Y(0), x2: L + PW, y2: Y(0), class: 'axis' });
+    if (x0 <= 0 && x1 >= 0) el('line', { x1: X(0), y1: T, x2: X(0), y2: T + PH, class: 'axis' });
+    if (P.flip) { const a = Math.max(x0, y0), b = Math.min(x1, y1);
+      el('line', { x1: X(a), y1: Y(a), x2: X(b), y2: Y(b), class: 'mirror', style: `opacity:${(.5 + .5 * Math.sin(Math.PI * S.t)).toFixed(2)}` });
+      const t = el('text', { x: X(b) - 8, y: Y(b) + 22, 'text-anchor': 'end', class: 'mirt' }); t.textContent = 'y = x'; }
+
+    const g = el('g', { 'clip-path': `url(#${cid})` });
+    const seg = (xa, ya, xb, yb, cls, extra) => { const [a, b] = pt(xa, ya), [c, d] = pt(xb, yb);
+      return el('line', Object.assign({ x1: a.toFixed(1), y1: b.toFixed(1), x2: c.toFixed(1), y2: d.toFixed(1), class: cls }, extra || {}), g); };
+    if (S.t > 0) polys.forEach(p => el('path', { d: p.map(([x, y], i) => (i ? 'L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1)).join(''),
+      class: 'ghost', style: `opacity:${Math.min(1, S.t * 3).toFixed(2)}` }, g));
+    (P.vx || []).forEach(v => seg(v, y0 - sy, v, y1 + sy, 'asym'));
+    (P.hy || []).forEach(v => seg(x0 - sx, v, x1 + sx, v, 'asym'));
+    polys.forEach(p => el('path', { d: p.map(([x, y], i) => { const [a, b] = pt(x, y); return (i ? 'L' : 'M') + a.toFixed(1) + ' ' + b.toFixed(1); }).join(''), class: 'curve' }, g));
+    ['v', 'h'].forEach(o => { const pr = S.prog[o]; if (!pr || !segs[o]) return;
+      const lo = o === 'v' ? x0 : y0, hi = o === 'v' ? x1 : y1, lim = lo + (hi - lo) * pr;
+      segs[o].forEach(s => { if (s.a >= lim) return; const b = Math.min(s.b, lim);
+        if (o === 'v') seg(s.a, y0 + ey, b, y0 + ey, s.ok ? 'sok' : 'sbad'); else seg(x0 + ex, s.a, x0 + ex, b, s.ok ? 'sok' : 'sbad'); });
+      ((P.marks || {})[o] || []).forEach(([v, ok]) => { if (v > lim + 1e-9) return;
+        const [a, b] = o === 'v' ? pt(v, y0 + ey) : pt(x0 + ex, v); el('circle', { cx: a, cy: b, r: 5.5, class: 'mk' + (ok ? ' ok' : '') }, g); }); });
+    const o = S.act, c = S.c[o];
+    if (o === 'v' ? P.at : P.inv) {
+      if (o === 'v') seg(c, y0 - sy, c, y1 + sy, 'probe'); else seg(x0 - sx, c, x1 + sx, c, 'probe');
+      const sol = solve(o, c), n = sol.length;
+      sol.forEach(s => { const [a, b] = o === 'v' ? pt(c, s) : pt(s, c); el('circle', { cx: a, cy: b, r: 7, class: 'hit' + (n === 1 ? '' : ' bad') }, g); });
+      if (S.t === 0 || S.t === 1) {
+        const vert = (o === 'v') === (S.t === 0), [a, b] = o === 'v' ? pt(c, 0) : pt(0, c);
+        if (vert) el('rect', { x: a - 7, y: T + PH + 1, width: 14, height: 7, class: 'grip' });
+        else el('rect', { x: L + PW + 1, y: b - 7, width: 7, height: 14, class: 'grip' }); }
+      note(o, c, sol);
+    }
+    if (P.lab !== undefined) { const yl = P.fs[0](P.lab), [a, b] = pt(P.lab, yl);
+      if (S.t > 0) { const t2 = el('text', { x: X(P.lab) + 9, y: Y(yl) - 9, class: 'fl gh', style: `opacity:${Math.min(1, S.t * 3).toFixed(2)}` }); fname(t2, false); }
+      const t = el('text', { x: a + 9, y: b - 9, class: 'fl' }); fname(t, S.t >= .5); }
+    const lx = (a, b) => a + (b - a) * ease(S.t);
+    if (y0 <= 0 && y1 >= 0) { const [a, b] = pt(x1, 0); const t = el('text', { x: a + lx(-8, 12), y: b + lx(-10, 18), 'text-anchor': S.t < .5 ? 'end' : 'start', class: 'axn' }); t.textContent = 'x'; }
+    if (x0 <= 0 && x1 >= 0) { const [a, b] = pt(0, y1); const t = el('text', { x: a + lx(12, -8), y: b + lx(18, -10), 'text-anchor': S.t < .5 ? 'start' : 'end', class: 'axn' }); t.textContent = 'y'; }
+  }
+  function note(o, c, sol) {
+    const n = Math.min(sol.length, 2), fl = S.t >= .5, cs = num(c);
+    let a, b;
+    if (o === 'v' && !fl) { a = `x = ${cs}: ` + ['no value', 'one value', 'two values'][n];
+      b = n === 1 ? eq('y', sol[0]) : n === 2 ? `y = ${val(sol[0])} and ${val(sol[1])}` : `${name}(${cs}) is not defined`; }
+    else if (o === 'h' && !fl) { a = `y = ${cs}: ` + ['no x', 'one x', 'two values of x'][n];
+      b = n === 1 ? eq('x', sol[0]) : n === 2 ? `x = ${val(sol[0])} and ${val(sol[1])}` : 'this value is never reached'; }
+    else if (o === 'h') { a = `x = ${cs}: ` + ['no value', 'one value', 'two values'][n];
+      b = n === 1 ? eq(`${name}⁻¹(${cs})`, sol[0]) : n === 2 ? `${val(sol[0])} and ${val(sol[1])}` : `${name}⁻¹(${cs}) is not defined`; }
+    else { a = `y = ${cs}`; b = ''; }
+    const w = Math.max(a.length, b.length) * 7.9 + 20, h = b ? 50 : 30, pos = P.note || 'tl';
+    const bx = pos === 'out' ? L + PW + 22 : pos[1] === 'l' ? L + 8 : L + PW - 8 - w, by = pos === 'out' ? T + 4 : pos[0] === 't' ? T + 8 : T + PH - 16 - h;
+    el('rect', { x: bx, y: by, width: w, height: h, class: 'nbox' });
+    const t1 = el('text', { x: bx + 10, y: by + 20, class: 'nt b' + (n === 1 ? '' : ' red') }); t1.textContent = a;
+    if (b) { const t2 = el('text', { x: bx + 10, y: by + 40, class: 'nt' }); t2.textContent = b; }
+  }
+  const run = { p: 0, f: 0 };
+  const stop = k => { if (run[k]) run[k](); run[k] = 0; };
+  function animate(k, dur, fn, done) {
+    stop(k); let t0 = null;
+    const step = now => { if (t0 === null) t0 = now; const u = Math.min(1, (now - t0) / dur); fn(u); draw();
+      if (u < 1) run[k] = nextFrame(step); else { run[k] = 0; if (done) done(); } };
+    run[k] = nextFrame(step);
+  }
+  function glide(o, to) { const from = S.c[o]; S.act = o;
+    if (Math.abs(from - to) < 1e-9) { stop('p'); S.c[o] = to; draw(); return; }
+    animate('p', 600, u => { S.c[o] = u === 1 ? to : from + (to - from) * ease(u); }); }
+  function sweep(o, park) { const lo = o === 'v' ? x0 : y0, hi = o === 'v' ? x1 : y1; S.act = o;
+    animate('p', 2600, u => { S.prog[o] = Math.max(u, 1e-6); S.c[o] = lo + (hi - lo) * u; }, () => { S.prog[o] = 1; glide(o, park); }); }
+  function flipTo(to) { const from = S.t; animate('f', 1600, u => { S.t = u === 1 ? to : from + (to - from) * ease(u); }); }
+  GR[svg.id] = { apply(Tg, instant) {
+    const tv = Tg.c.v !== undefined ? Tg.c.v : (Tg.vs ? P.parkV : P.cv);
+    const th = Tg.c.h !== undefined ? Tg.c.h : (Tg.hs ? P.parkH : P.ch);
+    const act = Tg.act || P.probe || 'v', prev = S.cur;
+    S.cur = Tg;
+    if (instant) { stop('p'); stop('f'); S.prog.v = Tg.vs ? 1 : 0; S.prog.h = Tg.hs ? 1 : 0; S.t = Tg.flip ? 1 : 0;
+      S.c.v = tv ?? 0; S.c.h = th ?? 0; S.act = act; draw(); return; }
+    if (Tg.vs && !prev.vs) sweep('v', tv);
+    else if (Tg.hs && !prev.hs) sweep('h', th);
+    else { if (!Tg.vs) S.prog.v = 0; if (!Tg.hs) S.prog.h = 0;
+      if (act === 'v') S.c.h = th; else S.c.v = tv;
+      glide(act, act === 'v' ? tv : th); }
+    if (!!Tg.flip !== !!prev.flip) flipTo(Tg.flip ? 1 : 0);
+    draw();
+  } };
+  let drag = false;
+  const fromPointer = e => {
+    const q = svg.createSVGPoint(); q.x = e.clientX; q.y = e.clientY; const p = q.matrixTransform(svg.getScreenCTM().inverse());
+    const dx = x0 + (p.x - L) / PW * sx, dy = y1 - (p.y - T) / PH * sy, o = S.act, fl = S.t >= .5;
+    const c = o === 'v' ? (fl ? dy : dx) : (fl ? dx : dy), lo = o === 'v' ? x0 : y0, hi = o === 'v' ? x1 : y1, q2 = P.snap || .5;
+    S.c[o] = Math.max(lo, Math.min(hi, Math.round(c / q2) * q2)); draw(); };
+  svg.addEventListener('pointerdown', e => { if (!(S.act === 'v' ? P.at : P.inv)) return; drag = true; stop('p');
+    svg.setPointerCapture(e.pointerId); svg.classList.add('dragging'); fromPointer(e); });
+  svg.addEventListener('pointermove', e => { if (drag) fromPointer(e); });
+  const end = () => { drag = false; svg.classList.remove('dragging'); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  draw();
+}
+const GRAPHS = {
+  gfn:  { fs: [x => x * x / 2 - 2], at: c => [c * c / 2 - 2], x: [-5, 5], y: [-3, 7], probe: 'v', cv: -3, parkV: 2, lab: 3, note: 'br' },
+  gr5:  { fs: [x => 1 / (x - 5)], at: c => c === 5 ? [] : [1 / (c - 5)], x: [0, 10], y: [-4, 4], vx: [5], marks: { v: [[5, false]] },
+          probe: 'v', cv: 3, parkV: 5, lab: 7.5, pw: 298, note: 'out' },
+  gsr:  { fs: [x => x >= -1 ? Math.sqrt(x + 1) : NaN], at: c => c >= -1 ? [Math.sqrt(c + 1)] : [], x: [-4, 6], y: [-1, 3],
+          probe: 'v', cv: 3, parkV: -2, lab: 4, pw: 298, note: 'out' },
+  gpm:  { fs: [x => x >= 0 ? Math.sqrt(x) : NaN, x => x >= 0 ? -Math.sqrt(x) : NaN], at: c => c > 0 ? [Math.sqrt(c), -Math.sqrt(c)] : c === 0 ? [0] : [],
+          x: [-2, 8], y: [-3, 3], marks: { v: [[0, true]] }, probe: 'v', cv: 1, parkV: 4, lab: 6, name: 'g', pw: 298, note: 'out' },
+  gbe:  { fs: [x => 1 / (x * x + 1)], at: c => [1 / (c * c + 1)], x: [-5, 5], y: [-0.5, 1.5], probe: 'v', cv: -2, parkV: 1, lab: 1.5, pw: 298, note: 'out' },
+  ginv: { flip: true, fs: [x => x ** 3 / 4], at: c => [c ** 3 / 4], inv: c => [Math.cbrt(4 * c)], x: [-4, 4], y: [-4, 4],
+          probe: 'v', cv: -2, parkV: 2, ch: 2, parkH: -2, lab: 2.4 },
+  glin: { flip: true, fs: [x => 2 * x + 3], at: c => [2 * c + 3], inv: c => [(c - 3) / 2], x: [-8, 8], y: [-8, 8],
+          probe: 'h', ch: -1, parkH: 5, lab: 1.5 },
+  gsq:  { flip: true, fs: [x => x * x], at: c => [c * c], inv: c => c > 0 ? [Math.sqrt(c), -Math.sqrt(c)] : c === 0 ? [0] : [],
+          x: [-4, 8], y: [-4, 8], marks: { h: [[0, true]] }, probe: 'h', ch: 1, parkH: 4, lab: 2.2, note: 'bl' },
+  grat: { flip: true, fs: [x => (x + 3) / (x - 2)], at: c => c === 2 ? [] : [(c + 3) / (c - 2)], inv: c => c === 1 ? [] : [(2 * c + 3) / (c - 1)],
+          x: [-6, 10], y: [-6, 10], vx: [2], hy: [1], marks: { h: [[1, false]] }, probe: 'h', ch: 3, parkH: 1, lab: 5, note: 'br' },
+  p3g:  { fs: [x => (3 * x - 4) / (x + 2)], at: c => c === -2 ? [] : [(3 * c - 4) / (c + 2)], inv: c => c === 3 ? [] : [(2 * c + 4) / (3 - c)],
+          x: [-10, 10], y: [-10, 10], vx: [-2], hy: [3], marks: { v: [[-2, false]], h: [[3, false]] },
+          probe: 'v', cv: 1, parkV: -2, ch: 2, parkH: 3, lab: 6, note: 'br' } };
+Object.keys(GRAPHS).forEach(id => { const svg = document.getElementById(id); if (svg) makeGraph(svg, GRAPHS[id]); });
+
+// ---------- steps drive the animations ----------
+(function () {
+  function graphTarget(slide, id) {
+    const Tg = { vs: false, hs: false, flip: false, act: null, c: {} };
+    slide.querySelectorAll('.step.on[data-act]').forEach(st => st.dataset.act.split(' ').forEach(a => {
+      const i = a.indexOf(':'); if (i < 0 || a.slice(0, i) !== id) return;
+      const w = a.slice(i + 1);
+      if (w === 'vsweep') { Tg.vs = true; Tg.act = 'v'; delete Tg.c.v; }
+      else if (w === 'hsweep') { Tg.hs = true; Tg.act = 'h'; delete Tg.c.h; }
+      else if (w === 'flip') { Tg.flip = true; Tg.act = 'h'; }
+      else { const m = w.match(/^([vh])=(-?[\d.]+)$/); if (m) { Tg.c[m[1]] = +m[2]; Tg.act = m[1]; } }
+    }));
+    return Tg;
+  }
+  function sync(e) {
+    const step = e.target; if (!step.dataset || !step.dataset.act) return;
+    const slide = step.closest('.slide');
+    const instant = !slide.classList.contains('current') || document.body.classList.contains('narrow');
+    slide.querySelectorAll('svg.inv').forEach(svg => {
+      let tf = 0, ts = 0;
+      slide.querySelectorAll('.step.on[data-act]').forEach(x => x.dataset.act.split(' ').forEach(a => {
+        const [id, what] = a.split(':'); if (id !== svg.id) return;
+        if (what.includes('flip')) tf = 1; if (what.includes('swap')) ts = 1; }));
+      INV[svg.id].set(tf, ts, instant);
+    });
+    slide.querySelectorAll('svg.g2').forEach(svg => GR[svg.id].apply(graphTarget(slide, svg.id), instant));
+  }
+  const deck = document.getElementById('deck');
+  deck.addEventListener('reveal', sync); deck.addEventListener('hide', sync);
+})();
+</script>
+</body>
+</html>

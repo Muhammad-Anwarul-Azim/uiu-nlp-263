@@ -1,0 +1,152 @@
+/* Mid-term review decks of CSE 2213. Plain HTML, no build step.
+   Look: IBM Carbon with the magenta palette (instructor, 2026-11-30). IBM Plex Sans, square
+   corners, hairline rules, gray structure, magenta for emphasis and for correct answers, Carbon
+   red 60 only for something that breaks a rule. Paths are relative to review/NAME/index.html. */
+
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 300; src: url('../../theme/fonts/IBMPlexSans-Light.otf') format('opentype'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url('../../theme/fonts/IBMPlexSans-Regular.otf') format('opentype'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; font-style: italic; src: url('../../theme/fonts/IBMPlexSans-Italic.otf') format('opentype'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 600; src: url('../../theme/fonts/IBMPlexSans-SemiBold.otf') format('opentype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url('../../theme/fonts/IBMPlexMono-Regular.otf') format('opentype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 600; src: url('../../theme/fonts/IBMPlexMono-SemiBold.otf') format('opentype'); }
+
+:root {
+  /* Carbon magenta */
+  --m10: #fff0f7; --m20: #ffd6e8; --m30: #ffafd2; --m40: #ff7eb6; --m50: #ee5396;
+  --m60: #d02670; --m70: #9f1853; --m80: #740937; --m90: #510224; --m100: #2a0a18;
+  /* Carbon gray */
+  --g10: #f4f4f4; --g20: #e0e0e0; --g30: #c6c6c6; --g40: #a8a8a8; --g50: #8d8d8d;
+  --g60: #6f6f6f; --g70: #525252; --g80: #393939; --g90: #262626; --g100: #161616;
+  /* Carbon support: error */
+  --red: #da1e28; --red10: #fff1f1;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--g10); color: var(--g100);
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+body { overflow: hidden; }
+
+/* ---- the stage: 1280 x 720, scaled to the window ---- */
+#deck { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; transform-origin: 50% 50%; background: #fff; }
+.slide { position: absolute; inset: 0; padding: 40px 72px 56px; display: none; flex-direction: column;
+  font-size: 26px; line-height: 1.45; }
+.slide.current { display: flex; animation: enter .24s cubic-bezier(.2,0,.38,.9); }
+@keyframes enter { from { opacity: 0; } to { opacity: 1; } }
+
+/* the top line of every slide: what part of the deck this is */
+.eyebrow { display: flex; gap: 16px; align-items: baseline; margin-bottom: 10px; font-size: 18px; color: var(--g70); }
+.eyebrow b { font-weight: 600; color: var(--m60); }
+.slide h1 b { font-weight: 600; }
+.slide:not(.cover) > h1 { margin-bottom: auto !important; }
+.slide:not(.cover) > :last-child { margin-bottom: auto !important; }
+.slide:not(.cover) > h1 + * { margin-top: 14px; }
+.slide h1 { margin: 0 0 22px; font-size: 46px; line-height: 1.2; font-weight: 300; letter-spacing: 0; }
+.slide p { margin: 0 0 14px; max-width: 1080px; }
+.slide b, .slide strong { font-weight: 600; }
+.lead { font-size: 26px; }
+.small { font-size: 21px; line-height: 1.45; }
+.muted { color: var(--g70); }
+.mag { color: var(--m60); } .mag-dark { color: var(--m70); } .red { color: var(--red); }
+
+.row { display: flex; gap: 40px; align-items: flex-start; }
+.col { flex: 1; min-width: 0; }
+ol.steps, ul.plain { margin: 0 0 14px; padding-left: 1.3em; }
+ol.steps li, ul.plain li { margin-bottom: 10px; padding-left: 6px; }
+ol.steps li::marker { color: var(--m60); font-weight: 600; }
+
+/* ---- the cover: Gray 100 ---- */
+.slide.cover { background: var(--g100); color: #fff; justify-content: flex-end; padding-bottom: 96px; }
+.slide.cover::before { content: ''; position: absolute; left: 72px; top: 72px; width: 64px; height: 4px; background: var(--m50); }
+.slide.cover .eyebrow { color: var(--m40); font-size: 24px; }
+.slide.cover h1 { font-size: 104px; font-weight: 300; color: #fff; margin-bottom: 18px; }
+.slide.cover .sub { font-size: 24px; color: var(--g30); }
+.slide.cover svg { position: absolute; right: 72px; top: 72px; }
+
+/* ---- the steps: hidden until the space key ---- */
+.step { opacity: 0; transition: opacity .3s cubic-bezier(.2,0,.38,.9), transform .3s cubic-bezier(.2,0,.38,.9); }
+.step:not(g):not(tr):not(span) { transform: translateY(6px); }
+.step.on { opacity: 1; transform: none; }
+
+/* ---- tiles: square, flat ---- */
+.tile { background: var(--g10); padding: 20px 24px; }
+.tile > :last-child { margin-bottom: 0; }
+.tile.answer { background: var(--g10); border-left: 4px solid var(--m60); }
+.tile.note { background: var(--m10); border-left: 4px solid var(--m70); }
+.tile.warn { background: var(--red10); border-left: 4px solid var(--red); }
+.tile h3 { margin: 0 0 8px; font-size: 22px; font-weight: 600; }
+
+/* Carbon tags */
+.tag { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 15px;
+  font-size: 18px; font-weight: 400; white-space: nowrap; }
+.tag.yes { background: var(--m20); color: var(--m80); }
+.tag.no { background: #ffd7d9; color: #750e13; }
+
+/* a derivation: the working on the left, the reason on the right, a hairline between rows */
+.derive { display: flex; flex-direction: column; }
+.derive .drow { display: grid; grid-template-columns: 1fr 380px; column-gap: 32px; align-items: baseline;
+  padding: 10px 0; border-bottom: 1px solid var(--g20); }
+.derive .why { font-size: 20px; color: var(--g70); }
+
+/* a derivation in a narrow column; rows rise into place */
+.derive.tight .drow { grid-template-columns: 1fr 250px; padding: 4px 0; }
+/* a caption that waits for its animation to finish */
+.step.late.on { transition-delay: 1.5s; }
+
+/* tables: Carbon data table, compact */
+table.plain { border-collapse: collapse; font-size: 23px; width: 100%; }
+table.plain th { text-align: left; font-size: 18px; font-weight: 600; color: var(--g100); background: var(--g20);
+  padding: 10px 16px; }
+table.plain td { padding: 12px 16px; border-bottom: 1px solid var(--g20); vertical-align: top; }
+
+/* ---- class vote: Carbon tertiary buttons ---- */
+.vote { display: flex; gap: 12px; flex-wrap: wrap; }
+.vote button { font: inherit; font-size: 20px; height: 48px; padding: 0 20px; border: 1px solid var(--m60);
+  background: #fff; color: var(--m60); cursor: pointer; border-radius: 0; }
+.vote button:hover { background: var(--m10); }
+.vote button.picked { background: var(--m10); color: var(--m80); box-shadow: inset 0 0 0 2px var(--m60); }
+.vote.revealed button { border-color: var(--g30); color: var(--g50); background: #fff; box-shadow: none; }
+.vote.revealed button.right { background: var(--m60); border-color: var(--m60); color: #fff; }
+.vote.revealed button.right::before { content: '\2713\00a0'; }
+.vote.revealed button.picked:not(.right) { text-decoration: line-through; }
+
+/* ---- controls: Carbon ghost and primary buttons, inputs ---- */
+.ctl { font: inherit; font-size: 18px; height: 40px; padding: 0 16px; border: 1px solid var(--g30); border-radius: 0;
+  background: #fff; color: var(--g100); cursor: pointer; }
+.ctl:hover { background: var(--g10); }
+.ctl.primary { background: var(--m60); border-color: var(--m60); color: #fff; }
+.ctl.primary:hover { background: var(--m70); }
+.ctls { display: flex; gap: 8px; flex-wrap: wrap; }
+input.num { font: inherit; font-family: 'IBM Plex Mono', monospace; font-size: 20px; width: 72px; height: 40px; padding: 0 8px;
+  border: 0; border-bottom: 1px solid var(--g50); background: var(--g10); color: var(--g100); text-align: center; border-radius: 0; }
+input.num:focus { outline: 2px solid var(--m60); outline-offset: -2px; }
+
+/* ---- the frame: progress bar, slide number, overview ---- */
+#bar { position: fixed; left: 0; bottom: 0; height: 4px; background: var(--m60); transition: width .24s; z-index: 5; }
+#count { position: fixed; right: 16px; bottom: 12px; font-size: 13px; color: var(--g60); z-index: 5; font-family: 'IBM Plex Mono', monospace; }
+#hint { position: fixed; left: 16px; bottom: 12px; font-size: 13px; color: var(--g60); z-index: 5; }
+#overview { position: fixed; inset: 0; background: var(--g10); display: none; z-index: 10; padding: 40px 56px; overflow: auto; }
+#overview.open { display: block; }
+#overview h3 { margin: 0 0 24px; font-size: 20px; font-weight: 400; color: var(--g70); }
+#overview ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2px; }
+#overview li { background: #fff; padding: 16px; cursor: pointer; font-size: 17px; min-height: 92px; }
+#overview li:hover { background: var(--g20); }
+#overview li.here { box-shadow: inset 4px 0 0 var(--m60); }
+#overview li span { display: block; font-size: 13px; color: var(--g60); margin-bottom: 6px; }
+
+/* ---- a phone or a narrow window: one column, every step shown, the page scrolls ---- */
+body.narrow { overflow: auto; background: #fff; }
+body.narrow #deck { position: static; width: auto; height: auto; transform: none !important; }
+body.narrow .slide { position: relative; display: flex; padding: 28px 20px 36px; font-size: 17px; border-bottom: 1px solid var(--g20); animation: none; }
+body.narrow .slide h1 { font-size: 28px; }
+body.narrow .lead { font-size: 17px; }
+body.narrow .slide.cover { min-height: 60vh; padding-bottom: 40px; }
+body.narrow .slide.cover h1 { font-size: 52px; }
+body.narrow .slide.cover svg { display: none; }
+body.narrow .row { flex-direction: column; gap: 18px; }
+body.narrow .derive .drow { grid-template-columns: 1fr; }
+body.narrow .step { opacity: 1; transform: none; }
+body.narrow .wide-only { display: none; }
+body.narrow #bar, body.narrow #count, body.narrow #hint { display: none; }
+body.narrow svg { max-width: 100%; height: auto; }
+
+.katex { font-size: 1.08em; }
