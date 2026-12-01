@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantifiers and proofs: mid-term practice, CSE 2213</title>
+<link rel="stylesheet" href="../../theme/katex/katex.min.css">
+<link rel="stylesheet" href="../kit/review.css">
+<script defer src="../../theme/katex/katex.min.js"></script>
+<script defer src="../../theme/katex/contrib/auto-render.min.js"></script>
+<style>
+/* Questions 10, 11, 25, 26 and 27 of the mid-term practice sheet
+   (course/assessment/practice/). Each question has one slide; the next slide gives its answer,
+   one line per press of the space key. The working is done on the board. */
+
+/* the title and, under it, where the question comes from; the content is centered below them */
+.slide > header { margin-bottom: auto; }
+.slide > header h1 { margin: 0 0 6px; }
+.src { margin: 0 !important; font-size: 20px; color: var(--g70); }
+.slide > header + * { margin-top: 18px; }
+
+/* a question as set, in a large size */
+.q { font-size: 30px; line-height: 1.45; }
+.q p { max-width: 1120px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 48px; margin: 2px 0 18px; padding: 14px 24px; background: var(--g10); font-size: 28px; }
+.items { list-style: none; margin: 0; padding: 0; }
+.items li { display: grid; grid-template-columns: 64px 1fr; padding: 7px 0; border-bottom: 1px solid var(--g20); }
+.items li:first-child { border-top: 1px solid var(--g20); }
+.items .n { color: var(--m60); font-weight: 600; }
+.statement { font-size: 36px; line-height: 1.4; padding: 26px 32px; background: var(--g10); border-left: 4px solid var(--m60); max-width: 1100px; }
+
+/* an answer to a translation: the sentence on the left, the formula on the right */
+.legend.small { font-size: 22px; padding: 10px 20px; margin-bottom: 10px; }
+.pair { display: grid; grid-template-columns: 44px 450px 1fr; column-gap: 24px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--g20); }
+.pair .n { color: var(--m60); font-weight: 600; font-size: 22px; }
+.pair .s { font-size: 22px; line-height: 1.35; color: var(--g70); }
+.pair .f { font-size: 29px; }
+.pair .f .also { display: block; margin-top: 4px; font-size: 20px; color: var(--g70); }
+
+/* a proof: larger rows than the derivations of the functions deck */
+.derive.proof .drow { grid-template-columns: 1fr 290px; padding: 12px 0; font-size: 29px; }
+.derive.proof .why { font-size: 20px; }
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- cover -->
+<section class="slide cover" data-title="Quantifiers and proofs">
+  <div class="eyebrow">CSE 2213 Discrete Mathematics · Mid-term practice</div>
+  <h1>Quantifiers and proofs</h1>
+  <div class="sub">Practice sheet, questions 10, 11, 25, 26 and 27 · Section AM · Fall 2026</div>
+</section>
+
+<!-- question 10 -->
+<section class="slide" data-title="Question 10: soldiers">
+  <header><h1>Brave and calm <b>soldiers</b></h1>
+    <p class="src">Practice sheet, question 10 · Spring 2026 mid-term, 3(a) · 4 marks</p></header>
+  <div class="q">
+    <p>Consider the following predicates; the domain of the variables is all people in the world.</p>
+    <div class="legend"><span>\(P(x)\): \(x\) is a soldier.</span><span>\(Q(x)\): \(x\) is brave.</span><span>\(R(x)\): \(x\) is calm.</span></div>
+    <p>Express the following statements using these predicates, appropriate quantifiers and logical connectives.</p>
+    <ol class="items">
+      <li><span class="n">(i)</span><span>Every soldier is brave and calm.</span></li>
+      <li><span class="n">(ii)</span><span>There is a soldier who is not calm.</span></li>
+      <li><span class="n">(iii)</span><span>Not every brave man is a soldier.</span></li>
+      <li><span class="n">(iv)</span><span>No soldier is afraid.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-title="Question 10: answer">
+  <header><h1>The <b>answer</b></h1>
+    <p class="src">Practice sheet, question 10 · Spring 2026 mid-term, 3(a)</p></header>
+  <div class="legend small"><span>\(P(x)\): soldier</span><span>\(Q(x)\): brave</span><span>\(R(x)\): calm</span><span>domain: all people</span></div>
+  <div>
+    <div class="pair step"><span class="n">(i)</span><span class="s">Every soldier is brave and calm.</span>
+      <span class="f">\(\forall x\,\bigl(P(x) \to (Q(x) \wedge R(x))\bigr)\)</span></div>
+    <div class="pair step"><span class="n">(ii)</span><span class="s">There is a soldier who is not calm.</span>
+      <span class="f">\(\exists x\,\bigl(P(x) \wedge \neg R(x)\bigr)\)</span></div>
+    <div class="pair step"><span class="n">(iii)</span><span class="s">Not every brave man is a soldier.</span>
+      <span class="f">\(\neg\forall x\,\bigl(Q(x) \to P(x)\bigr)\)<span class="also">or \(\exists x\,\bigl(Q(x) \wedge \neg P(x)\bigr)\)</span></span></div>
+    <div class="pair step"><span class="n">(iv)</span><span class="s">No soldier is afraid.</span>
+      <span class="f">\(\forall x\,\bigl(P(x) \to Q(x)\bigr)\)<span class="also">afraid means not brave; or \(\neg\exists x\,\bigl(P(x) \wedge \neg Q(x)\bigr)\)</span></span></div>
+  </div>
+</section>
+
+<!-- question 11 -->
+<section class="slide" data-title="Question 11: detectives in London">
+  <header><h1><b>Detectives</b> in London</h1>
+    <p class="src">Practice sheet, question 11 · Spring 2025 mid-term, 2(a) · 4 marks</p></header>
+  <div class="q">
+    <p>Consider the following predicates.</p>
+    <div class="legend"><span>\(S(x)\): \(x\) is Sherlock Holmes.</span><span>\(D(x)\): \(x\) is a detective.</span>
+      <span>\(M(x)\): \(x\) loves solving mysteries.</span><span>\(F(x)\): \(x\) has many friends.</span></div>
+    <p>Express the following statements using the given predicates and quantifiers. The domain of the variables is the set of all people of London.</p>
+    <ol class="items">
+      <li><span class="n">(i)</span><span>All detectives in London love solving mysteries.</span></li>
+      <li><span class="n">(ii)</span><span>Anyone who has many friends must be a detective or love solving mysteries.</span></li>
+      <li><span class="n">(iii)</span><span>Some mystery lovers are not detectives.</span></li>
+      <li><span class="n">(iv)</span><span>People who are detectives and have many friends are not Sherlock Holmes.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="slide" data-title="Question 11: answer">
+  <header><h1>The <b>answer</b></h1>
+    <p class="src">Practice sheet, question 11 · Spring 2025 mid-term, 2(a)</p></header>
+  <div class="legend small"><span>\(S(x)\): Sherlock Holmes</span><span>\(D(x)\): detective</span><span>\(M(x)\): loves mysteries</span><span>\(F(x)\): many friends</span></div>
+  <div>
+    <div class="pair step"><span class="n">(i)</span><span class="s">All detectives in London love solving mysteries.</span>
+      <span class="f">\(\forall x\,\bigl(D(x) \to M(x)\bigr)\)</span></div>
+    <div class="pair step"><span class="n">(ii)</span><span class="s">Anyone who has many friends must be a detective or love solving mysteries.</span>
+      <span class="f">\(\forall x\,\bigl(F(x) \to (D(x) \vee M(x))\bigr)\)</span></div>
+    <div class="pair step"><span class="n">(iii)</span><span class="s">Some mystery lovers are not detectives.</span>
+      <span class="f">\(\exists x\,\bigl(M(x) \wedge \neg D(x)\bigr)\)</span></div>
+    <div class="pair step"><span class="n">(iv)</span><span class="s">People who are detectives and have many friends are not Sherlock Holmes.</span>
+      <span class="f">\(\forall x\,\bigl((D(x) \wedge F(x)) \to \neg S(x)\bigr)\)</span></div>
+  </div>
+</section>
+
+<!-- question 25 -->
+<section class="slide" data-title="Question 25: an even integer">
+  <header><h1>An <b>even</b> integer</h1>
+    <p class="src">Practice sheet, question 25 · Spring 2026 mid-term, 5(a) · 3 marks</p></header>
+  <div class="q">
+    <p>Prove the following statement using an appropriate proof technique:</p>
+    <p class="statement">If \(n\) is an integer and \(n\) is even, then \(10n^2 + 8n + 2\) is even.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Question 25: proof">
+  <header><h1>The <b>proof</b></h1>
+    <p class="src">Practice sheet, question 25 · Spring 2026 mid-term, 5(a)</p></header>
+  <div class="derive proof">
+    <div class="drow step"><div><b>Direct proof.</b> Let \(n\) be even: \(n = 2k\) for some integer \(k\).</div><div class="why">definition of even</div></div>
+    <div class="drow step"><div>\(10n^2 + 8n + 2 = 10(2k)^2 + 8(2k) + 2\)</div><div class="why">substitute \(n = 2k\)</div></div>
+    <div class="drow step"><div>\(\phantom{10n^2 + 8n + 2} = 40k^2 + 16k + 2\)</div><div class="why">expand</div></div>
+    <div class="drow step"><div>\(\phantom{10n^2 + 8n + 2} = 2\,(20k^2 + 8k + 1)\)</div><div class="why">take out the factor 2</div></div>
+    <div class="drow step"><div>\(20k^2 + 8k + 1\) is an integer, so \(10n^2 + 8n + 2\) is even. \(\blacksquare\)</div><div class="why">definition of even</div></div>
+  </div>
+</section>
+
+<!-- question 26 -->
+<section class="slide" data-title="Question 26: two odd integers">
+  <header><h1>Two <b>odd</b> integers</h1>
+    <p class="src">Practice sheet, question 26 · Fall 2025 mid-term, 5(a) · 3 marks</p></header>
+  <div class="q">
+    <p>Prove the following statement using an appropriate proof technique:</p>
+    <p class="statement">If \(a\) and \(b\) are two odd integers, then the sum of the squares of \(a\) and \(b\) is even.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Question 26: proof">
+  <header><h1>The <b>proof</b></h1>
+    <p class="src">Practice sheet, question 26 · Fall 2025 mid-term, 5(a)</p></header>
+  <div class="derive proof">
+    <div class="drow step"><div><b>Direct proof.</b> Let \(a = 2k + 1\) and \(b = 2m + 1\) for some integers \(k\) and \(m\).</div><div class="why">definition of odd; two letters</div></div>
+    <div class="drow step"><div>\(a^2 + b^2 = (4k^2 + 4k + 1) + (4m^2 + 4m + 1)\)</div><div class="why">square each</div></div>
+    <div class="drow step"><div>\(\phantom{a^2 + b^2} = 4k^2 + 4k + 4m^2 + 4m + 2\)</div><div class="why">add</div></div>
+    <div class="drow step"><div>\(\phantom{a^2 + b^2} = 2\,(2k^2 + 2k + 2m^2 + 2m + 1)\)</div><div class="why">take out the factor 2</div></div>
+    <div class="drow step"><div>The bracket is an integer, so \(a^2 + b^2\) is even. \(\blacksquare\)</div><div class="why">definition of even</div></div>
+  </div>
+</section>
+
+<!-- question 27 -->
+<section class="slide" data-title="Question 27: a product of odd numbers">
+  <header><h1>A <b>product</b> of odd numbers</h1>
+    <p class="src">Practice sheet, question 27 · Rosen, section 1.7, exercise 6</p></header>
+  <div class="q">
+    <p class="statement">Use a direct proof to show that the product of two odd numbers is odd.</p>
+  </div>
+</section>
+
+<section class="slide" data-title="Question 27: proof">
+  <header><h1>The <b>proof</b></h1>
+    <p class="src">Practice sheet, question 27 · Rosen, section 1.7, exercise 6</p></header>
+  <div class="derive proof">
+    <div class="drow step"><div><b>Direct proof.</b> Let \(m = 2k + 1\) and \(n = 2l + 1\) for some integers \(k\) and \(l\).</div><div class="why">definition of odd; two letters</div></div>
+    <div class="drow step"><div>\(mn = (2k + 1)(2l + 1)\)</div><div class="why">substitute</div></div>
+    <div class="drow step"><div>\(\phantom{mn} = 4kl + 2k + 2l + 1\)</div><div class="why">expand</div></div>
+    <div class="drow step"><div>\(\phantom{mn} = 2\,(2kl + k + l) + 1\)</div><div class="why">the form \(2 \times \text{integer} + 1\)</div></div>
+    <div class="drow step"><div>\(2kl + k + l\) is an integer, so \(mn\) is odd. \(\blacksquare\)</div><div class="why">definition of odd</div></div>
+  </div>
+</section>
+
+</div>
+
+<script defer src="../kit/review.js"></script>
+</body>
+</html>
