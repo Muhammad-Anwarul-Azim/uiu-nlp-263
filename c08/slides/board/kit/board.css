@@ -23,6 +23,7 @@
   text-wrap: pretty; transition: opacity .2s; }
 .reveal section.b7 .b7-cap.swap { opacity: 0; }
 .reveal section.b7 .b7-cap b { font-weight: var(--weight-semibold); }
+.reveal section.b7 .b7-cap .ex { font-family: 'CMU Serif', serif; font-weight: 700; font-size: 1.08em; }
 /* a Problem line is red and a Solved line green, the whole line in semibold */
 .reveal section.b7 .b7-cap.b7-bad, .reveal section.b7 .b7-cap.b7-bad .b7-problem { color: var(--support-error); font-weight: var(--weight-semibold); }
 .reveal section.b7 .b7-cap.b7-good, .reveal section.b7 .b7-cap.b7-good .b7-solved { color: var(--support-success); font-weight: var(--weight-semibold); }
@@ -84,3 +85,9 @@ html.print-pdf .reveal section.b7 .b7-pz { display: none; }
 .b7-stage .mat .heat .cell { stroke: var(--bg); stroke-width: 2; }
 .reveal .b7-stage .mat .heat.dark text { fill: var(--text-on-color); }
 .b7-stage .sq { fill: color-mix(in srgb, var(--k) 22%, var(--bg)); stroke: var(--k); stroke-width: 1.25; }
+/* ---------- c09-attn: a matrix is one rectangle; its colour says its shape (scenes/01-shared.js) ---------- */
+.b7-stage .blkr { fill: color-mix(in srgb, var(--k) 16%, var(--bg)); stroke: var(--k); stroke-width: 2; }
+.b7-stage .blkr.wts { fill: color-mix(in srgb, var(--k) 30%, var(--bg)); stroke-width: 3.5; }
+.b7-stage .blk .mat .cell { fill: none; stroke: color-mix(in srgb, var(--k) 45%, var(--bg)); }
+.b7-stage .mat.heat .masked .cell { fill: var(--layer-01); stroke: var(--bg); }
+.b7-stage .legend text, .b7-stage .legend .tex { fill: var(--dim); color: var(--dim); }

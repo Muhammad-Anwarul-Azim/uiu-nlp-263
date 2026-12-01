@@ -1,0 +1,28 @@
+/* The two analogy boards of the attention deck (scenes p1-buy1 and p1-buy2, board/scenes/19-buy.js): a student buys a
+   computer. Loaded after board/kit/board.css. Colours as the deck's key: her needs and her notebook blue (X, the
+   stream); the rules W_Q, W_K, W_V teal; her query list, the spec sheets, the details and the notes purple; the scores
+   and the shares orange; W_O ink. A match is green, a mismatch red. */
+/* people: quiet line figures */
+.reveal section[data-scene^="p1-buy"] .p1b-person { fill: none; stroke: var(--fg); stroke-width: 2; stroke-linecap: round; }
+.reveal section[data-scene^="p1-buy"] .p1b-person.p1b-dim { stroke: var(--dim); }
+/* a card or a sheet: tinted in its colour, hairline border */
+.reveal section[data-scene^="p1-buy"] .p1b-card { fill: color-mix(in srgb, var(--k) 7%, var(--bg)); stroke: var(--k); stroke-width: 1.5; }
+.reveal section[data-scene^="p1-buy"] .p1b-card.p1b-back { fill: color-mix(in srgb, var(--k) 14%, var(--bg)); }
+.reveal section[data-scene^="p1-buy"] .p1b-card.p1b-solid { fill: color-mix(in srgb, var(--k) 16%, var(--bg)); stroke-width: 2; }
+.reveal section[data-scene^="p1-buy"] .p1b-rule { fill: color-mix(in srgb, var(--k) 30%, var(--bg)); stroke: var(--k); stroke-width: 3; }
+.reveal section[data-scene^="p1-buy"] .p1b-band { fill: color-mix(in srgb, var(--k) 22%, var(--bg)); stroke: var(--k); stroke-width: 2; }
+.reveal section[data-scene^="p1-buy"] .p1b-hair { fill: none; stroke: color-mix(in srgb, var(--k) 45%, var(--bg)); stroke-width: 1; }
+.reveal section[data-scene^="p1-buy"] .p1b-ink { fill: color-mix(in srgb, var(--k) 55%, var(--bg)); stroke: none; }
+/* a name tag: a small tinted box with the symbol */
+.reveal section[data-scene^="p1-buy"] .p1b-tag { fill: color-mix(in srgb, var(--k) 16%, var(--bg)); stroke: var(--k); stroke-width: 2; }
+.reveal section[data-scene^="p1-buy"] .p1b-tag.p1b-wts { fill: color-mix(in srgb, var(--k) 30%, var(--bg)); stroke-width: 3; }
+/* a line of a spec sheet that matches her list, or does not */
+.reveal section[data-scene^="p1-buy"] .p1b-ok { fill: color-mix(in srgb, var(--green) 20%, var(--bg)); stroke: none; }
+.reveal section[data-scene^="p1-buy"] .p1b-bad { fill: color-mix(in srgb, var(--red) 18%, var(--bg)); stroke: none; }
+/* the score slot and the share bars */
+.reveal section[data-scene^="p1-buy"] .p1b-slot { fill: var(--bg); stroke: var(--orange); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.reveal section[data-scene^="p1-buy"] .p1b-slot.p1b-full { fill: color-mix(in srgb, var(--orange) 16%, var(--bg)); stroke-dasharray: none; stroke-width: 2; }
+.reveal section[data-scene^="p1-buy"] .p1b-share { fill: var(--orange); stroke: none; }
+.reveal section[data-scene^="p1-buy"] .p1b-track { fill: var(--track); stroke: none; }
+.reveal section[data-scene^="p1-buy"] .p1b-arrow { fill: none; stroke: var(--k); stroke-width: 2; }
+.reveal section[data-scene^="p1-buy"] .p1b-fade { transition: none; }

@@ -9,7 +9,7 @@
 <link href="c08_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.10.19">
 
-  <title>Class 8: One attention head</title>
+  <title>Attention</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -162,9 +162,9 @@
     <div class="slides">
 
 
-<section id="one-attention-head" class="slide level2 cover dark s00" data-background-color="#161616" data-section="Recap">
-<h2>One attention head</h2>
-<p class="lead">Class 8 of 24: Natural Language Processing</p>
+<section id="attention" class="slide level2 cover dark s00" data-background-color="#161616" data-section="Introduction">
+<h2>Attention</h2>
+<p class="lead">Natural Language Processing</p>
 <p class="s00-course"><span class="s00-code">CSE 4811 / DS 4213 (Fall 2026)</span></p>
 <div class="cover-foot s00-foot">
   <div>
@@ -186,128 +186,128 @@
 .reveal section.divider .lead { font-size: 30px; line-height: 40px; }
 </style>
 </section>
-<section id="inside-the-attention-box" class="slide level2 b7" data-scene="recap" data-section="Recap">
-<h2>Inside the attention box</h2>
+<section id="part-1-what-happens" class="slide level2 divider dark d1" data-background-color="#161616" data-section="What happens">
+<h2>Part 1: What happens</h2>
+<p class="lead">The moving parts of attention, with the sizes of GPT-3.</p>
 </section>
-<section id="part-1-the-head-from-outside" class="slide level2 divider dark d1" data-background-color="#161616" data-section="The head from outside">
-<h2>Part 1: The head from outside</h2>
-<p class="lead">What one head does to one row, before the head is opened.</p>
+<section id="recap" class="slide level2 b7" data-scene="p0-recap" data-section="What happens">
+<h2>Recap</h2>
 </section>
-<section id="what-does-a-head-do" class="slide level2 b7" data-scene="outside" data-section="The head from outside">
-<h2>What does a head do?</h2>
+<section id="inside-attention" class="slide level2 b7" data-scene="p1-heads">
+<h2>Inside attention</h2>
 </section>
-<section id="bengios-window" class="slide level2 b7" data-scene="window">
-<h2>Bengio’s window</h2>
+<section id="inside-one-head" class="slide level2 b7" data-scene="p1-qkv">
+<h2>Inside one head</h2>
 </section>
-<section id="part-2-the-head-opened" class="slide level2 divider dark d2" data-background-color="#161616" data-section="The head opened">
-<h2>Part 2: The head opened</h2>
-<p class="lead">Values, the attention pattern, and the way back to the stream.</p>
+<section id="buying-a-computer" class="slide level2 b7" data-scene="p1-buy1">
+<h2>Buying a computer</h2>
 </section>
-<section id="values" class="slide level2 b7" data-scene="values" data-section="The head opened">
-<h2>Values</h2>
-</section>
-<section id="the-attention-pattern" class="slide level2 b7" data-scene="pattern">
+<section id="the-attention-pattern" class="slide level2 b7" data-scene="p1-pattern">
 <h2>The attention pattern</h2>
 </section>
-<section id="the-output" class="slide level2 b7" data-scene="output">
-<h2>The output</h2>
+<section id="the-output-of-a-head" class="slide level2 b7" data-scene="p1-z">
+<h2>The output of a head</h2>
 </section>
-<section id="questions-on-the-head" class="slide level2 ps q1">
-<h2>Questions on the head</h2>
-<p class="ps-ans fragment up" data-fragment-index="1"><span class="ps-ans-l">False</span><span class="ps-ans-v">{A, B}</span></p>
-<ol class="ps-list">
-  <li class="ps-row is-false"><span class="ps-let fragment" data-fragment-index="2">A</span><div><p class="ps-st">Row 2 of the pattern <span class="math inline">A</span> holds three weights that add up to 1.</p><p class="ps-ex fragment up" data-fragment-index="2"><span class="ps-v">False.</span> The row of beat may use rows 1 and 2 only, so it holds two weights: 0.67 and 0.33.</p></div></li>
-  <li class="ps-row is-false"><span class="ps-let fragment" data-fragment-index="3">B</span><div><p class="ps-st"><span class="math inline">W_V</span> has one row for each token of the sentence.</p><p class="ps-ex fragment up" data-fragment-index="3"><span class="ps-v">False.</span> <span class="math inline">W_V</span> is 4 × 2: one row for each column of the stream, in every sentence.</p></div></li>
-  <li class="ps-row is-true"><span class="ps-let fragment" data-fragment-index="4">C</span><div><p class="ps-st">The head adds <span class="math inline">z_i W_O</span> to row <span class="math inline">i</span>, and the numbers already in the row stay.</p><p class="ps-ex fragment up" data-fragment-index="4"><span class="ps-v">True.</span> The row of India, <span class="mono">(1, 0, −1, 0)</span>, becomes <span class="mono">(1, 0, −1, 0.50)</span>.</p></div></li>
-  <li class="ps-row is-true"><span class="ps-let fragment" data-fragment-index="5">D</span><div><p class="ps-st">In a sentence of ten tokens, the same <span class="math inline">W_V</span> and <span class="math inline">W_O</span> serve row 10 as they serve row 3.</p><p class="ps-ex fragment up" data-fragment-index="5"><span class="ps-v">True.</span> The matrices of a head do not depend on the row or on the number of rows.</p></div></li>
-</ol>
-<style>
-/* the question slides (.ps), in the four-statement form of the class test practice: the set of false statements at
-   the right of the title; four rows, each a letter and a statement; at each later step one letter turns green (true)
-   or red (false), with one line of explanation. Type is larger than in the practice deck: nothing under 22 px,
-   the subscripts of the maths included. */
-.reveal section.ps .ps-ans { position: absolute; top: var(--pad-top); right: var(--pad-side); margin: 0; display: flex; align-items: baseline; gap: var(--spacing-04); line-height: 50px; }
-.reveal section.ps .ps-ans-l { font-size: 24px; color: var(--text-secondary); }
-.reveal section.ps .ps-ans-v { font-size: var(--size-title); font-weight: var(--weight-light); color: var(--interactive); white-space: nowrap; }
-.reveal section.ps .ps-list { list-style: none; margin: 0; padding: 0; width: 1152px; }
-.reveal section.ps .ps-row { display: grid; grid-template-columns: 44px 1fr; column-gap: var(--spacing-06); align-items: start; margin: 0; padding: 14px 0; border-bottom: var(--rule) solid var(--border-subtle); }
-.reveal section.ps .ps-row:first-child { border-top: var(--rule) solid var(--border-subtle); }
-.reveal section.ps .ps-let { display: flex; align-items: center; justify-content: center; width: 44px; height: 36px; font-size: 24px; font-weight: var(--weight-semibold); color: var(--text-primary); border: var(--rule) solid var(--border-strong); box-sizing: border-box; }
-.reveal .slides section.ps .fragment.ps-let { opacity: 1; visibility: inherit; transition: background-color var(--dur-moderate) var(--ease-productive), color var(--dur-moderate) var(--ease-productive), border-color var(--dur-moderate) var(--ease-productive); }
-.reveal .slides section.ps .is-true .fragment.ps-let.visible { background: var(--support-success); border-color: var(--support-success); color: var(--text-on-color); }
-.reveal .slides section.ps .is-false .fragment.ps-let.visible { background: var(--support-error); border-color: var(--support-error); color: var(--text-on-color); }
-.reveal section.ps .ps-st { margin: 0; font-size: 26px; line-height: 36px; color: var(--text-primary); text-wrap: pretty; }
-.reveal section.ps .ps-ex { margin: 4px 0 0; font-size: 26px; line-height: 36px; color: var(--text-secondary); text-wrap: pretty; }
-.reveal section.ps .ps-v { font-weight: var(--weight-semibold); }
-.reveal section.ps .is-true .ps-v { color: var(--support-success); }
-.reveal section.ps .is-false .ps-v { color: var(--support-error); }
-.reveal section.ps .mono { font-family: var(--mono); font-size: 0.94em; white-space: nowrap; }
-.reveal section.ps .katex { font-size: 1.22em; white-space: nowrap; }
-html.print-pdf .reveal .slides section.ps .is-true .fragment.ps-let { background: var(--support-success); border-color: var(--support-success); color: var(--text-on-color); }
-html.print-pdf .reveal .slides section.ps .is-false .fragment.ps-let { background: var(--support-error); border-color: var(--support-error); color: var(--text-on-color); }
-</style>
+<section id="joining-the-heads" class="slide level2 b7" data-scene="p1-join">
+<h2>Joining the heads</h2>
 </section>
-<section id="part-3-the-pattern-opened" class="slide level2 divider dark d3" data-background-color="#161616" data-section="The pattern opened">
-<h2>Part 3: The pattern opened</h2>
-<p class="lead">Queries, keys and scores; then a division, a mask and a softmax.</p>
+<section id="the-whole-box" class="slide level2 b7" data-scene="p1-whole">
+<h2>The whole box</h2>
 </section>
-<section id="queries-and-keys" class="slide level2 b7" data-scene="qk" data-section="The pattern opened">
-<h2>Queries and keys</h2>
+<section id="choosing-a-computer" class="slide level2 b7" data-scene="p1-buy2">
+<h2>Choosing a computer</h2>
 </section>
-<section id="why-divide-the-scores" class="slide level2 b7" data-scene="scale">
-<h2>Why divide the scores?</h2>
+<section id="part-2-why-it-works" class="slide level2 divider dark d2" data-background-color="#161616" data-section="Why it works">
+<h2>Part 2: Why it works</h2>
+<p class="lead">Why each part of a head is there.</p>
 </section>
-<section id="from-scores-to-weights" class="slide level2 b7" data-scene="softmax">
-<h2>From scores to weights</h2>
-</section>
-<section id="the-causal-mask" class="slide level2 b7" data-scene="mask">
-<h2>The causal mask</h2>
-</section>
-<section id="one-row-by-hand" class="slide level2 b7" data-scene="byhand">
-<h2>One row by hand</h2>
-</section>
-<section id="the-twin-sentence" class="slide level2 b7" data-scene="twin">
-<h2>The twin sentence</h2>
-</section>
-<section id="part-4-all-rows-at-once" class="slide level2 divider dark d4" data-background-color="#161616" data-section="All rows at once">
-<h2>Part 4: All rows at once</h2>
-<p class="lead">The same head, written with matrices.</p>
-</section>
-<section id="the-head-in-matrices" class="slide level2 b7" data-scene="matrix" data-section="All rows at once">
-<h2>The head in matrices</h2>
-</section>
-<section id="how-large-is-the-pattern" class="slide level2 b7" data-scene="count">
-<h2>How large is the pattern?</h2>
-</section>
-<section id="part-5-what-can-be-read-here" class="slide level2 divider dark d5" data-background-color="#161616" data-section="What can be read here">
-<h2>Part 5: What can be read here</h2>
-<p class="lead">The pattern of a real head, and the two questions that a head answers.</p>
-</section>
-<section id="a-real-head" class="slide level2 b7" data-scene="real" data-section="What can be read here">
-<h2>A real head</h2>
-</section>
-<section id="two-questions" class="slide level2 b7" data-scene="two">
-<h2>Two questions</h2>
-</section>
-<section id="what-about-word-order" class="slide level2 b7" data-scene="order">
-<h2>What about word order?</h2>
-</section>
-<section id="questions-on-the-pattern" class="slide level2 ps q2">
-<h2>Questions on the pattern</h2>
-<p class="ps-ans fragment up" data-fragment-index="1"><span class="ps-ans-l">False</span><span class="ps-ans-v">{B, D}</span></p>
-<ol class="ps-list">
-  <li class="ps-row is-true"><span class="ps-let fragment" data-fragment-index="2">A</span><div><p class="ps-st">In GPT-2 small, where <span class="math inline">d_{\text{head}} = 64</span>, every score is divided by 8.</p><p class="ps-ex fragment up" data-fragment-index="2"><span class="ps-v">True.</span> The scores are divided by <span class="math inline">\sqrt{d_{\text{head}}} = \sqrt{64} = 8</span>.</p></div></li>
-  <li class="ps-row is-false"><span class="ps-let fragment" data-fragment-index="3">B</span><div><p class="ps-st">The mask sets the scores above the diagonal to 0.</p><p class="ps-ex fragment up" data-fragment-index="3"><span class="ps-v">False.</span> It sets them to <span class="math inline">-\infty</span>. With a score of 0, the row of beat would still give India 0.25.</p></div></li>
-  <li class="ps-row is-true"><span class="ps-let fragment" data-fragment-index="4">C</span><div><p class="ps-st">At a window of 2,048 tokens, the pattern of one head has 4,194,304 cells.</p><p class="ps-ex fragment up" data-fragment-index="4"><span class="ps-v">True.</span> The pattern has <span class="math inline">n^2</span> cells, and 2,048 × 2,048 = 4,194,304.</p></div></li>
-  <li class="ps-row is-false"><span class="ps-let fragment" data-fragment-index="5">D</span><div><p class="ps-st">In the toy head, if rows 1 and 2 change places, the output <span class="math inline">z_3</span> of the row of India changes.</p><p class="ps-ex fragment up" data-fragment-index="5"><span class="ps-v">False.</span> The weights go with the rows, and the sum is the same: <span class="mono">(0, 0.50)</span>.</p></div></li>
+<section id="questions" class="slide level2 qs">
+<h2>Questions</h2>
+<ol type="1">
+<li>Why mix rows?</li>
+<li>What does <span class="math inline">AV</span> do?</li>
+<li>Where do the weights come from?</li>
+<li>Why softmax and the square root?</li>
+<li>Why the mask?</li>
+<li>How do we read a pattern?</li>
+<li>Why three weight matrices?</li>
+<li>Why many parallel heads?</li>
+<li>Why <span class="math inline">W_O</span> and the addition?</li>
 </ol>
 </section>
-<section id="what-we-learned" class="slide level2 b7" data-scene="summary" data-section="Summary">
+<section id="why-mix-rows" class="slide level2 b7" data-scene="p2-mix" data-section="Why it works">
+<h2>Why mix rows?</h2>
+</section>
+<section id="what-does-av-do" class="slide level2 b7" data-scene="p2-avg">
+<h2>What does <span class="math inline">AV</span> do?</h2>
+</section>
+<section id="where-do-the-weights-come-from" class="slide level2 b7" data-scene="p2-qk">
+<h2>Where do the weights come from?</h2>
+</section>
+<section id="why-softmax-and-the-square-root" class="slide level2 b7" data-scene="p2-soft">
+<h2>Why softmax and the square root?</h2>
+</section>
+<section id="why-the-mask" class="slide level2 b7" data-scene="p3-mask" data-section="Why it works">
+<h2>Why the mask?</h2>
+</section>
+<section id="how-do-we-read-a-pattern" class="slide level2 b7" data-scene="p3-viz">
+<h2>How do we read a pattern?</h2>
+</section>
+<section id="why-three-weight-matrices" class="slide level2 b7" data-scene="p3-three">
+<h2>Why three weight matrices?</h2>
+</section>
+<section id="why-many-parallel-heads" class="slide level2 b7" data-scene="p3-many">
+<h2>Why many parallel heads?</h2>
+</section>
+<section id="why-w_o-and-the-addition" class="slide level2 b7" data-scene="p3-wo">
+<h2>Why <span class="math inline">W_O</span> and the addition?</h2>
+</section>
+<section id="part-3-by-hand" class="slide level2 divider dark d3" data-background-color="#161616" data-section="By hand">
+<h2>Part 3: By hand</h2>
+<p class="lead">Two small heads, every number checked with pen and paper.</p>
+</section>
+<section id="example" class="slide level2 b7" data-scene="p4-x" data-section="By hand">
+<h2>Example</h2>
+</section>
+<section id="q-k-and-v-by-hand" class="slide level2 b7" data-scene="p4-qkv">
+<h2><span class="math inline">Q</span>, <span class="math inline">K</span> and <span class="math inline">V</span> by hand</h2>
+</section>
+<section id="the-row-of-cabinet" class="slide level2 b7" data-scene="p4-row">
+<h2>The row of <span class="ex">cabinet</span></h2>
+</section>
+<section id="the-second-head" class="slide level2 b7" data-scene="p4-head2">
+<h2>The second head</h2>
+</section>
+<section id="back-to-the-stream" class="slide level2 b7" data-scene="p4-out">
+<h2>Back to the stream</h2>
+</section>
+<section id="what-do-real-heads-look-at" class="slide level2 b7" data-scene="p4-real">
+<h2>What do real heads look at?</h2>
+</section>
+<section id="what-we-learned" class="slide level2 b7" data-scene="p4-sum">
 <h2>What we learned</h2>
 <!-- The board: loaded here, in the last board slide, so that every slide is in the page and Reveal.initialize
      has not run yet when board.js adds the fragments. GSAP and MathJax are kept in board/lib/ so that the boards
      run without internet (board/lib/LICENSES.md); D3 and the IBM Plex fonts come from the course theme. -->
+<style>
+/* example words and the like in CMU Serif, never in IBM Plex (instructor, 1 Dec 2026); faces from the archived theme */
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunrm.woff') format('woff'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunbx.woff') format('woff'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunti.woff') format('woff'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunbi.woff') format('woff'); font-weight: 700; font-style: italic; }
+.reveal .ex { font-family: 'CMU Serif', serif; font-weight: 700; }
+.reveal h2 .ex { font-weight: 700; }
+/* the questions of Part 2 */
+.reveal section.qs ol { margin: 8px 0 0 0; padding-left: 52px; }
+.reveal section.qs ol li { font-size: 30px; line-height: 44px; margin: 0 0 6px 0; color: var(--text-primary); }
+.reveal section.qs ol li::marker { color: var(--interactive); font-weight: 400; }
+</style>
+<!-- images that the boards load from their scripts, named here so that the website build copies them -->
+<link rel="preload" as="image" href="img/vaswani2017_fig3.png">
+<link rel="preload" as="image" href="img/vaswani2017_fig4.png">
 <link rel="stylesheet" href="board/kit/board.css">
+<link rel="stylesheet" href="board/recap.css">
+<link rel="stylesheet" href="board/buy.css">
 <script src="../../theme/d3/d3.min.js"></script>
 <script src="board/lib/gsap.min.js"></script>
 <script>
@@ -315,7 +315,7 @@ window.MathJax = {
   tex: {
     macros: {
       kb: ['\\class{k-blue}{#1}', 1], ko: ['\\class{k-orange}{#1}', 1], kt: ['\\class{k-teal}{#1}', 1],
-      kr: ['\\class{k-red}{#1}', 1], kg: ['\\class{k-green}{#1}', 1], kd: ['\\class{k-dim}{#1}', 1]
+      kp: ['\\class{k-purple}{#1}', 1], kr: ['\\class{k-red}{#1}', 1], kg: ['\\class{k-green}{#1}', 1], kd: ['\\class{k-dim}{#1}', 1]
     }
   },
   svg: { fontCache: 'none' },
@@ -332,18 +332,15 @@ window.MathJax = {
 <h4>Textbook</h4>
 <p>Jurafsky, D. and Martin, J. H. (2026). <em>Speech and Language Processing</em>, 3rd ed. draft of 19 August 2026. <span class="so">Chapter 7, sections 7.1 to 7.3, pp. 179–191.</span></p>
 <h4>Papers</h4>
-<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. and Polosukhin, I. (2017). <em>Attention is all you need.</em> <span class="so">31st Conference on Neural Information Processing Systems (NIPS 2017). Google Brain. Section 3.2.1.</span></p>
-<p>Elhage, N. et al. (2021). <em>A mathematical framework for transformer circuits.</em> <span class="so">Transformer Circuits Thread. Anthropic.</span></p>
+<p>Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł. and Polosukhin, I. (2017). <em>Attention is all you need.</em> <span class="so">31st Conference on Neural Information Processing Systems (NIPS 2017). Google Brain. Sections 3.2.1 and 3.2.2.</span></p>
 </div>
 <div>
-<h4>Models</h4>
+<h4>Models and circuits</h4>
 <p>Brown, T. B. et al. (2020). <em>Language models are few-shot learners.</em> <span class="so">Advances in Neural Information Processing Systems 33 (NeurIPS 2020). OpenAI. <span class="nb">GPT-3, Table 2.1.</span></span></p>
-<p>Radford, A., Wu, J., Child, R., Luan, D., Amodei, D. and Sutskever, I. (2019). <em>Language models are unsupervised multitask learners.</em> <span class="so">OpenAI report. GPT-2.</span></p>
-<p>Bengio, Y., Ducharme, R., Vincent, P. and Jauvin, C. (2003). <em>A neural probabilistic language model.</em> <span class="so">Journal of Machine Learning Research 3, 1137–1155. Université de Montréal.</span></p>
+<p>Elhage, N. et al. (2021). <em>A mathematical framework for transformer circuits.</em> <span class="so">Transformer Circuits Thread. Anthropic.</span></p>
 </div>
 </div>
 <style>
-/* references: two columns, at the smallest size the deck allows (22 px) */
 .reveal section.rf .rf-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--spacing-09); width: 1152px; }
 .reveal section.rf h4 { font-size: 22px; line-height: 30px; font-weight: var(--weight-semibold); color: var(--text-primary); margin: 18px 0 6px; }
 .reveal section.rf h4:first-child { margin-top: 0; }
@@ -354,7 +351,7 @@ window.MathJax = {
 </section>
 <section id="thank-you." class="slide level2 cover dark s99" data-background-color="#161616">
 <h2>Thank you.</h2>
-<!-- Quarto loads KaTeX only when the Markdown itself has maths; every formula of the question slides sits in raw HTML -->
+<!-- Quarto loads KaTeX only when the Markdown itself has maths -->
 <p><span style="display:none"><span class="math inline">p</span></span></p>
 
 </section>
@@ -760,6 +757,7 @@ window.MathJax = {
         }
       });
       </script>
+    <script src="../../theme/slidegrid.js"></script>
     
 
 </body></html>
