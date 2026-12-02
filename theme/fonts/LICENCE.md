@@ -11,6 +11,7 @@ https://github.com/IBM/plex
 | IBMPlexSans-Regular.otf | IBM Plex Sans (400): body text, labels |
 | IBMPlexSans-Italic.otf | IBM Plex Sans Italic |
 | IBMPlexSans-SemiBold.otf | IBM Plex Sans SemiBold (600): emphasis |
+| IBMPlexSans-Bold.otf | IBM Plex Sans Bold (700): example words in a sentence (added 2026-12-02; declared by the decks that use it) |
 | IBMPlexMono-Regular.otf | IBM Plex Mono (400): text quoted from the data, code |
 | IBMPlexMono-SemiBold.otf | IBM Plex Mono SemiBold (600) |
 

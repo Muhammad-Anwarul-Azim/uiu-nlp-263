@@ -1450,7 +1450,7 @@ scene({
           tl.add(show(s.lit[i], 0.35), t + 0.9);
         });
       } },
-    { cap: 'We open one head; the other 95 work in the same way, each with its own weights.',
+    { cap: 'We open one head; the other 95 work in the same way, each with its own weight matrices.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(fade([s.heads[1], s.heads[2], s.heads[3], s.dots, s.taps[1], s.taps[2], s.taps[3]], 0.3, 0.6), 0);
@@ -1560,7 +1560,7 @@ scene({
         tl.add(p1_flash(s.Q), 0); tl.add(p1_flash(s.K), 0);
         p1_grow(tl, s.S, DIM.n, DIM.n, 0.3, 1.0);
       } },
-    { cap: 'Row <span class="ex">cabinet</span>, column <span class="ex">keys</span>: the score $q_6 \\cdot k_3 = 4$ says how well the two match.',
+    { cap: 'The score $q_6 \\cdot k_3 = 4$ says how well the query of <span class="ex">cabinet</span> matches the key of <span class="ex">keys</span>.',
       run(c) {
         const s = c.s, tl = c.tl(), m = s.ex, T = D9.tokens.length;
         tl.add(show([...m.rows.map((r) => r.label), ...s.top], 0.4, { stagger: 0.04 }), 0);
@@ -1596,7 +1596,7 @@ scene({
           for (let j = i + 1; j < T; j++) { m.set(i, j, p1_INF); m.cell(i, j).rect.style('fill', p1_GREY); }
         }, null, 0.9 + i * 0.12);
       } },
-    { cap: 'Softmax turns each row into weights that sum to 1: this is the attention pattern $A$.',
+    { cap: 'Softmax turns each row into weights that add up to 1: this is the attention pattern $A$.',
       run(c) {
         const s = c.s, tl = c.tl(), n = D9.tokens.length, ch = DIM.n / n, t0 = 0.6, dt = 0.3, A = D9.heads[0].A, m = s.ex;
         tl.add(rise(s.ops[2], 0.4), 0);
@@ -1689,7 +1689,7 @@ scene({
     s.W = blk(root, 'dd', 1300, s.CY - 16 - DIM.d, { name: 'W_O', o: 0 });
     s.out = blk(root, 'nd', s.CX + DIM.d + 16, s.CY, { name: '\\text{MultiHead}(X)', nameSize: 30, o: 0, w: 0.5, h: 0.5 });
     s.out.name.style('opacity', 0);
-    s.x = blk(root, 'nd', 900, s.CY, { name: 'x', o: 0 });
+    s.x = blk(root, 'nd', 900, s.CY, { name: 'X', o: 0 });   // the stream: X, as in the recap
     s.plus = op(root, '+', 757, s.CY + DIM.n / 2, { o: 0 });
   },
   steps: [
@@ -1743,7 +1743,7 @@ scene({
         tl.add(p1_flash(s.C), 0); tl.add(p1_flash(s.W), 0);
         p1_grow(tl, s.out, DIM.d, DIM.n, 0.3, 1.0);
       } },
-    { cap: 'The output is added to the stream $x$, as in the block of class 7.',
+    { cap: 'The output is added back to the stream $X$.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(hide([s.C, s.W], 0.5), 0);
@@ -1776,14 +1776,14 @@ scene({
     s.join = p1_node(root, '[\\,Z_1 \\cdots Z_{' + p1_G.heads + '}\\,]', 840, Y, 200, 64, 'blue');
     s.outA = HY.map((y, i) => arrow(root, 702, y, 738, Y + (i ? 14 : -14), { k: 'blue', width: 2, o: 0 }));
     s.wo = p1_node(root, '\\times W_O', 1035, Y, 110, 64, 'fg');
-    s.add = p1_node(root, '+\\,x', 1185, Y, 110, 64, 'blue');
+    s.add = p1_node(root, '+\\,X', 1185, Y, 110, 64, 'blue');
     s.a3 = arrow(root, 940, Y, 978, Y, { k: 'blue', width: 2, o: 0 });
     s.a4 = arrow(root, 1090, Y, 1128, Y, { k: 'blue', width: 2, o: 0 });
-    s.eq1 = tex(root, '\\text{head}_i = \\text{softmax}\\!\\left(\\frac{\\kp{Q}\\kp{K}^\\top}{\\sqrt{d_{\\text{head}}}} + M\\right) \\kp{V}',
+    s.eq1 = tex(root, '\\kp{Z_i} = \\text{softmax}\\!\\left(\\frac{\\kp{Q}\\kp{K}^\\top}{\\sqrt{d_{\\text{head}}}} + M\\right) \\kp{V}',
       { x: 640, y: 420, size: 36, anchor: 'middle', va: 'middle', o: 0 });
     s.eq1b = tex(root, '\\kp{Q} = \\kb{X}\\kt{W_Q}, \\qquad \\kp{K} = \\kb{X}\\kt{W_K}, \\qquad \\kp{V} = \\kb{X}\\kt{W_V}',
       { x: 640, y: 498, size: 32, anchor: 'middle', va: 'middle', o: 0 });
-    s.eq2 = tex(root, `\\kb{\\text{MultiHead}(X)} = [\\text{head}_1, \\dots, \\text{head}_{${p1_G.heads}}]\\, W_O`,
+    s.eq2 = tex(root, `\\kb{\\text{MultiHead}(X)} = [\\kp{Z_1}, \\dots, \\kp{Z_{${p1_G.heads}}}]\\, W_O`,
       { x: 640, y: 556, size: 36, anchor: 'middle', va: 'middle', o: 0 });
   },
   steps: [
@@ -1796,7 +1796,7 @@ scene({
       } },
     { cap: 'Each head computes its own $Q$, $K$ and $V$, its pattern $A$ and its output $Z$.',
       run(c) { const s = c.s, tl = c.tl(); s.heads.forEach((h, i) => tl.add(write(h.in, 1.0), i * 0.15)); } },
-    { cap: 'The outputs are joined side by side, multiplied by $W_O$ and added to the stream $x$.',
+    { cap: 'The outputs are joined side by side, multiplied by $W_O$ and added to the stream $X$.',
       run(c) {
         const s = c.s, tl = c.tl();
         s.outA.forEach((a) => tl.add(a.grow(c, 0.4), 0));
@@ -1806,9 +1806,9 @@ scene({
         tl.add(s.a4.grow(c, 0.3), 1.35);
         tl.add(rise(s.add, 0.4), 1.55);
       } },
-    { cap: 'One head in one equation; each head has its own $W_Q$, $W_K$ and $W_V$.',
+    { cap: 'One equation gives the output of head $i$; each head has its own $W_Q$, $W_K$ and $W_V$.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(write(s.eq1, 1.4), 0); tl.add(write(s.eq1b, 1.0), 1.2); } },
-    { cap: `All of attention in one equation, with the ${p1_G.heads} heads of GPT-3.`,
+    { cap: `A second equation gives all of attention, with the ${p1_G.heads} heads of GPT-3.`,
       run(c) { const s = c.s, tl = c.tl(); tl.add(write(s.eq2, 1.2), 0); } },
   ],
 });
@@ -1846,309 +1846,341 @@ scene({
   ],
 });
 /* ============ Queries, keys and values: a student buys a computer ============
-   Two boards. p1-buy1 "Buying a computer" (after "Inside one head"): her needs (her row x_i), the senior's rule W_Q
-   and her list q; four listings, each a spec sheet in front (k_j, rule W_K) and its details behind (v_j, rule W_V).
-   p1-buy2 "Choosing a computer" (after "The whole box") opens where p1-buy1 ends (its init runs the steps of p1-buy1
-   at once) and completes the story: scores q . k_j, softmax shares, the mix of details z, other seniors (heads), W_O
-   into her notebook, the symbols, and every word as buyer and shop.
-   Colours as the deck's key: her needs and notebook blue; the rules teal; her list, spec sheets, details and notes
-   purple; scores and shares orange; W_O ink; a matching line green, a mismatch red.
-   The scores are sums over the six lines of a sheet: a match +1 (the RTX 5090: +2), a mismatch -1 (far over budget:
-   -3), anything else 0. They are 5, 2, 3, 0; the shares are their softmax, computed below. */
-const p1b_Y = 236, p1b_H = 262, p1b_W = 220;                 // the cards: top, height, width
-const p1b_RY = (i) => 296 + 34 * i;                          // the six lines of every list and sheet (centres)
-const p1b_CXJ = (j) => 300 + 240 * j;                        // left edge of listing j
-const p1b_QX = { near: 740, home: 40 }, p1b_QW = 230;        // her list: beside the senior, then at the left
-const p1b_NEEDS = ['"under 150,000 taka"', '"a good warranty"', '"room for my movies"', '"games"', '"data science projects"', '"a good display"'];
+   Two boards. p1-buy1 "Buying a computer" (after "Inside one head"): her needs in her own words (her row x_i); a
+   senior's rule W_Q turns each need into a specification (her list, her query q_i); four listings, each with a spec
+   sheet (its key k_j, written by one rule W_K for all) and the full details behind it (its value v_j, rule W_V); a
+   slot for the score of each listing. p1-buy2 "Choosing a computer" (after "The whole box") opens where p1-buy1 ends
+   (its init runs the steps of p1-buy1 at once): her list against each spec sheet line by line (the scores
+   q_i . k_j), softmax (the weights), her notes as a mix of the details (z_i), the notes of two other seniors (the other
+   heads), W_O and the addition to her row (her row of X + X'), the symbols, and every word of the deck's sentence as
+   buyer and shop.
+   The overview (board px): her side in the top row (her, her notebook x_i, the senior, W_Q, her list q_i); the score
+   slots in the middle (x 668); the listings in four rows on the right (the details v_j, and in front of them the spec
+   sheets k_j). A comparison is shown large on a stage at the left (x 64 to 650); the notes, the other seniors and W_O
+   use the lower left later. The first two builds show her needs, W_Q and her list large in the middle.
+   Colours as the deck's key: her needs, her notebook and the summary blue; the rules teal; her list, the spec sheets,
+   the details and the notes purple; scores and weights orange; W_O ink; a matching line green, a mismatch red.
+   Example words (her needs, the specifications, the kinds of computer, the tokens) in bold CMU Serif (course/style.md,
+   rule 0). The scores are sums of per-line terms: a match +1 (the GPU of the RTX 5090: +2), a mismatch -1 (far over
+   budget: -3), anything else 0. They are 5, 2, 3, 0; the weights are their softmax, computed below. */
+const p1b_NEEDS = ['“under 150,000 taka”', '“a good warranty”', '“room for my movies”', '“games”', '“data science projects”', '“a good display”'];
 const p1b_SPEC = ['under 150,000 taka', '3-year warranty', '2 TB SSD', 'GPU with 16 GB', '32 GB RAM', '27-inch QHD'];
 const p1b_LIST = [
-  { id: 'A', kind: 'desktop', lines: ['within budget', '3-year warranty', '2 TB SSD', 'RTX 5060 Ti 16 GB', '32 GB RAM', '24-inch FHD'], t: [1, 1, 1, 1, 1, 0], det: [0.74, 0.7, 4] },
-  { id: 'B', kind: 'desktop', lines: ['far over budget', '3-year warranty', '2 TB SSD', 'RTX 5090 32 GB', '64 GB RAM', 'no monitor'], t: [-3, 1, 1, 2, 1, 0], det: [0.98, 0.95, 5] },
-  { id: 'C', kind: 'laptop', lines: ['within budget', '1-year warranty', '2 TB SSD', '8 GB GPU', '16 GB RAM', '16-inch QHD'], t: [1, 0, 1, 0, 0, 1], det: [0.5, 0.55, 4] },
-  { id: 'D', kind: 'office PC', lines: ['within budget', '3-year warranty', '512 GB SSD', 'built-in graphics', '8 GB RAM', '22-inch FHD'], t: [1, 1, 0, -1, -1, 0], det: [0.2, 0.3, 3] },
+  { id: 'A', kind: 'desktop', lines: ['within budget', '3-year warranty', '2 TB SSD', 'RTX 5060 Ti 16 GB', '32 GB RAM', '24-inch FHD'], t: [1, 1, 1, 1, 1, 0], det: [0.74, 0.7, 0.8] },
+  { id: 'B', kind: 'desktop', lines: ['far over budget', '3-year warranty', '2 TB SSD', 'RTX 5090 32 GB', '64 GB RAM', 'no monitor'], t: [-3, 1, 1, 2, 1, 0], det: [0.98, 0.95, 1] },
+  { id: 'C', kind: 'laptop', lines: ['within budget', '1-year warranty', '2 TB SSD', '8 GB GPU', '16 GB RAM', '16-inch QHD'], t: [1, 0, 1, 0, 0, 1], det: [0.5, 0.55, 0.8] },
+  { id: 'D', kind: 'office PC', lines: ['within budget', '3-year warranty', '512 GB SSD', 'built-in graphics', '8 GB RAM', '22-inch FHD'], t: [1, 1, 0, -1, -1, 0], det: [0.2, 0.3, 0.6] },
 ];
 const p1b_SC = p1b_LIST.map((L) => L.t.reduce((a, b) => a + b, 0));                    // 5, 2, 3, 0
 const p1b_EX = p1b_SC.map((v) => Math.exp(v)), p1b_SUM = p1b_EX.reduce((a, b) => a + b, 0);
 const p1b_SH = p1b_EX.map((v) => v / p1b_SUM);                                          // 0.84, 0.04, 0.11, 0.01
+const p1b_MIX = [p1b_SH, [0.08, 0.06, 0.36, 0.5], [0.3, 0.58, 0.06, 0.06]];             // the notes of the three seniors
+
+/* ---------- layout ---------- */
+const p1b_HB = [236, 300], p1b_SB = [690, 124];                       // her head and the senior's, large view
+const p1b_NB0 = { x: 290, y: 176, w: 312, h: 300 };                   // her needs, large
+const p1b_RB = { x: 652, y: 196, w: 76, h: 260 };                     // the rule W_Q, large
+const p1b_QB = { x: 778, y: 176, w: 264, h: 300 };                    // her list, large
+const p1b_LY = (i) => 40 + 44 * i;                                    // the six lines of a large card
+const p1b_HO = [96, 146], p1b_SO = [298, 146];                        // her head and the senior's, overview
+const p1b_NBO = { x: 140, y: 124, w: 96, h: 96 };                     // her notebook
+const p1b_RO = { x: 334, y: 150, w: 76, h: 44 };                      // W_Q
+const p1b_QO = { x: 440, y: 124, w: 200, h: 96 };                     // her list, at home
+const p1b_QC = { x: 64, y: 296, w: 200, h: 96 };                      // her list, ready to compare
+const p1b_RY = (j) => 254 + 84 * j, p1b_RH = 72;                      // top of listing j; its height
+const p1b_KX = 1026, p1b_KW = 190, p1b_VX = 874, p1b_VW = 168;         // spec sheets (front), details (behind)
+const p1b_TK = { x: 1083, y: 190, w: 76, h: 44 }, p1b_TV = { x: 912, y: 190, w: 76, h: 44 };
+const p1b_SX = 668, p1b_SW = 60, p1b_SHW = 140;                       // score slots; the length of a weight of 1
+const p1b_STQ = { x: 64, y: 246, w: 244, h: 290 }, p1b_STK = { x: 318, y: 246, w: 260, h: 290 };   // the stage
+const p1b_SL = (i) => 84 + 36 * i;                                    // the six lines of a stage card
+const p1b_TX = 614, p1b_SUMB = { x: 584, y: 544 };                    // the terms of a comparison; its sum
+const p1b_ZX = (h) => 64 + 176 * h, p1b_ZY = 480, p1b_ZW = 160, p1b_ZH = 102;   // the notes of senior h
+const p1b_S2 = [[320, 410], [496, 410]];                              // the two other seniors
+const p1b_WO = { x: 150, y: 336, w: 76, h: 44 };                      // under her notebook
 const p1b_f2 = (v) => v.toFixed(2);
-const p1b_NB = { x: 92, y: 112, w: 48, h: 66 };              // her notebook, top left (home)
-const p1b_HER = { near: [104, 330], home: [60, 128] };       // her head
-const p1b_SEN = { near: [585, 172], home: [184, 128] };      // the senior's head
-const p1b_RULE = { x: 545, w: 80 };                           // his rule beside her needs
-const p1b_TAGQ = { x: 214, y: 112, w: 72, h: 44 };            // W_Q at home
-const p1b_TAGK = { x: 1080, y: 112, w: 72, h: 44 }, p1b_TAGV = { x: 1166, y: 112, w: 72, h: 44 };
-const p1b_NOTE = { x: 330, y: 118, w: 150, h: 44 };          // her notes; the other seniors' notes beside them
-const p1b_SEN2 = [[930, 128], [1022, 128]];
-const p1b_WO = { x: 800, y: 118, w: 72, h: 44 };
 
 /* a quiet line figure: head and shoulders, head centre at (x, y) */
-function p1b_person(parent, x, y, o = {}) {
-  const g = grp(parent, '', o.o == null ? 0 : o.o);
-  g.parts = [g.append('circle').attr('class', 'p1b-person').attr('cx', 0).attr('cy', 0).attr('r', 13),
-    g.append('path').attr('class', 'p1b-person').attr('d', 'M-24,48C-24,24 24,24 24,48')];
+function p1b_person(parent, x, y) {
+  const g = grp(parent, '', 0);
+  g.parts = [g.append('circle').attr('class', 'p1b-person').attr('cx', 0).attr('cy', 0).attr('r', 16),
+    g.append('path').attr('class', 'p1b-person').attr('d', 'M-30,58C-30,26 30,26 30,58')];
   gsap.set(g.node(), { x, y });
   return g;
 }
-/* a name tag: a tinted box with TeX in the middle; weights get the heavy border */
-function p1b_tag(parent, src, x, y, w, h, k, o = {}) {
-  const g = grp(parent, 'k-' + k, o.o == null ? 0 : o.o);
-  g.r = g.append('rect').attr('class', 'p1b-tag' + (o.wts ? ' p1b-wts' : '')).attr('x', 0).attr('y', 0).attr('width', w).attr('height', h);
-  g.t = tex(g, src, { x: w / 2, y: h / 2, size: o.size || 32, anchor: 'middle', va: 'middle', k: k === 'fg' ? null : k });
-  gsap.set(g.node(), { x, y });
+/* a card: a group at (b.x, b.y) holding a rect of b.w x b.h at its origin, in the colour role k */
+function p1b_card(parent, k, b, cls = 'p1b-card') {
+  const g = grp(parent, 'k-' + k, 0);
+  g.r = g.append('rect').attr('class', cls).attr('x', 0).attr('y', 0).attr('width', b.w).attr('height', b.h);
+  gsap.set(g.node(), { x: b.x, y: b.y });
   return g;
 }
-/* a card: rect at (0, 0) of its own group */
-const p1b_rect = (parent, w, h, cls, o) => {
-  const r = parent.append('rect').attr('class', cls).attr('x', 0).attr('y', 0).attr('width', w).attr('height', h);
-  if (o != null) r.style('opacity', o);
-  return r;
-};
-/* type the strings of the text elements one after another */
-function p1b_type(c, els, strs, dur) {
-  const L = strs.reduce((a, s) => a + s.length, 0);
-  return c.tween(dur, (t) => {
-    let k = Math.round(t * L);
-    els.forEach((e, i) => { const n = Math.max(0, Math.min(strs[i].length, k)); e.text(strs[i].slice(0, n)); k -= strs[i].length; });
-  }, { ease: 'none' });
+/* move a card to the box b and give it b's size */
+function p1b_to(tl, g, b, at, dur = 1, ease = 'power2.inOut') {
+  tl.to(g.node(), { x: b.x, y: b.y, duration: dur, ease }, at);
+  tl.to(g.r.node(), { attr: { width: b.w, height: b.h }, duration: dur, ease }, at);
 }
-/* a short flash of a rect's border */
-const p1b_flash = (r, w = 4.5) => gsap.to(N(r), { strokeWidth: w, duration: 0.28, yoyo: true, repeat: 1, ease: 'power1.inOut' });
+/* a rule (weights): a box with a heavy border and its symbol */
+function p1b_rule(parent, src, b, k) {
+  const g = grp(parent, 'k-' + k, 0);
+  g.r = g.append('rect').attr('class', 'p1b-wts').attr('x', b.x).attr('y', b.y).attr('width', b.w).attr('height', b.h);
+  g.t = tex(g, src, { x: b.x + b.w / 2, y: b.y + b.h / 2, size: 32, anchor: 'middle', va: 'middle', k: k === 'fg' ? null : k });
+  return g;
+}
+/* the lines of a card seen from afar */
+function p1b_lines(parent, x, y, ws, pitch) {
+  const g = grp(parent, '', 0);
+  ws.forEach((w, i) => g.append('rect').attr('class', 'p1b-ink').attr('x', x).attr('y', y + pitch * i).attr('width', w).attr('height', 4));
+  return g;
+}
+/* a word of the example, in bold CMU Serif */
+const p1b_ex = (parent, str, x, y, size, o = {}) => stext(parent, str, x, y, Object.assign({ size, anchor: 'start', k: 'fg' }, o)).classed('p1b-ex', true);
+/* a symbol inside a card, left-aligned and centred on y */
+const p1b_sym = (parent, src, x, y, k, o = 0) => tex(parent, src, { x, y, size: 32, anchor: 'start', va: 'middle', k, o });
 
-/* every element of the story, in its first state */
+/* every element of the first board, in its first state */
 function p1b_init(c) {
-  const s = c.s, root = c.root;
-  s.lay = { back: root.append('g'), mid: root.append('g'), top: root.append('g') };
-  const M = s.lay.mid;
-  /* her, her needs (blue) and her notebook */
-  s.her = p1b_person(M, ...p1b_HER.near);
-  s.needs = grp(M, 'k-blue', 0);
-  gsap.set(s.needs.node(), { x: 170, y: p1b_Y });
-  s.needsR = p1b_rect(s.needs, 260, p1b_H, 'p1b-card');
-  s.needsT = p1b_NEEDS.map((t, i) => stext(s.needs, '', 16, p1b_RY(i) - p1b_Y, { size: 22, anchor: 'start', k: 'blue' }));
-  s.nbLines = [0, 1, 2, 3].map((i) => s.needs.append('path').attr('class', 'p1b-ink').attr('d', '').style('opacity', 0));
-  /* the senior and his rule (teal) */
-  s.sen = p1b_person(M, ...p1b_SEN.near);
-  s.rule = grp(M, 'k-teal', 0);
-  gsap.set(s.rule.node(), { x: p1b_RULE.x, y: p1b_Y });
-  s.ruleR = p1b_rect(s.rule, p1b_RULE.w, p1b_H, 'p1b-rule');
-  s.tWQ = p1b_tag(M, 'W_Q', p1b_RULE.x + 4, p1b_Y + p1b_H / 2 - 22, p1b_TAGQ.w, p1b_TAGQ.h, 'teal', { wts: true });
-  /* her list q (purple) */
-  s.q = grp(M, 'k-purple', 0);
-  gsap.set(s.q.node(), { x: p1b_QX.near, y: p1b_Y });
-  s.qR = p1b_rect(s.q, p1b_QW, p1b_H, 'p1b-card');
-  s.qT = p1b_SPEC.map((t, i) => stext(s.q, t, 14, p1b_RY(i) - p1b_Y, { size: 22, anchor: 'start', k: 'purple', o: 0 }));
-  s.tq = tex(s.q, 'q', { x: 6, y: -14, size: 34, anchor: 'start', k: 'purple', o: 0 });
-  /* the travellers of build 2: a need goes through the rule and comes out as a specification */
-  s.trIn = p1b_NEEDS.map((t, i) => stext(s.lay.top, t, 186, p1b_RY(i), { size: 22, anchor: 'start', k: 'blue', o: 0 }));
-  s.trOut = p1b_SPEC.map((t, i) => stext(s.lay.top, t, p1b_RULE.x + p1b_RULE.w + 8, p1b_RY(i), { size: 22, anchor: 'start', k: 'purple', o: 0 }));
-  /* the four listings */
-  s.cards = p1b_LIST.map((L, j) => p1b_card(s, j, L));
-  /* the rules every shop follows: a band that sweeps the row, then a tag in the top right corner */
-  s.bandK = grp(M, 'k-teal', 0); p1b_rect(s.bandK, 30, p1b_H + 16, 'p1b-band'); gsap.set(s.bandK.node(), { x: 270, y: p1b_Y - 8 });
-  s.bandV = grp(M, 'k-teal', 0); p1b_rect(s.bandV, 30, p1b_H + 16, 'p1b-band'); gsap.set(s.bandV.node(), { x: 270, y: p1b_Y - 8 });
-  s.tWK = p1b_tag(M, 'W_K', p1b_TAGK.x, p1b_TAGK.y, p1b_TAGK.w, p1b_TAGK.h, 'teal', { wts: true });
-  s.tWV = p1b_tag(M, 'W_V', p1b_TAGV.x, p1b_TAGV.y, p1b_TAGV.w, p1b_TAGV.h, 'teal', { wts: true });
+  const s = c.s, R = c.root;
+  s.L = { back: R.append('g'), card: R.append('g'), vcol: R.append('g'), kcol: R.append('g'), stage: R.append('g'), chip: R.append('g'), rule: R.append('g'), top: R.append('g'), end: R.append('g') };
+  const L = s.L;
+  /* her and her needs (blue); the card of her needs becomes her notebook */
+  s.her = p1b_person(L.top, ...p1b_HB);
+  s.nb = p1b_card(L.card, 'blue', p1b_NB0);
+  s.nbB = p1b_NEEDS.map((t, i) => s.nb.append('rect').attr('class', 'p1b-band').attr('x', 2).attr('y', p1b_LY(i) - 17).attr('width', p1b_NB0.w - 4).attr('height', 34).style('opacity', 0));
+  s.nbT = p1b_NEEDS.map((t, i) => p1b_ex(s.nb, t, 16, p1b_LY(i), 24, { o: 0 }));
+  s.nbTag = p1b_sym(s.nb, 'x_i', 2, -22, 'blue');
+  s.nbL = p1b_lines(s.nb, 12, 44, [70, 56, 72, 44], 11);
+  s.nbNew = s.nb.append('rect').attr('class', 'p1b-ink').attr('x', 12).attr('y', 88).attr('width', 62).attr('height', 4).style('opacity', 0);
+  /* the senior and his rule W_Q (teal) */
+  s.sen = p1b_person(L.top, ...p1b_SB);
+  s.wq = p1b_rule(L.rule, 'W_Q', p1b_RB, 'teal');
+  /* her list q_i (purple): six specifications; seen from afar, six lines; on the stage, the six again */
+  s.q = p1b_card(L.card, 'purple', p1b_QB);
+  s.qB = p1b_SPEC.map((t, i) => s.q.append('rect').attr('class', 'p1b-band').attr('x', 2).attr('y', p1b_LY(i) - 17).attr('width', p1b_QB.w - 4).attr('height', 34).style('opacity', 0));
+  s.qT = p1b_SPEC.map((t, i) => p1b_ex(s.q, t, 16, p1b_LY(i), 24, { o: 0 }));
+  s.qTag = p1b_sym(s.q, 'q_i', 2, -22, 'purple');
+  s.qL = p1b_lines(s.q, 56, 22, [120, 104, 70, 112, 86, 96], 11);
+  s.qS = p1b_SPEC.map((t, i) => p1b_ex(s.q, t, 14, p1b_SL(i), 22, { o: 0 }));
+  /* the need that the senior is turning: a blue chip goes into W_Q, a purple one comes out */
+  s.chipB = p1b_NEEDS.map((t, i) => L.chip.append('rect').attr('class', 'p1b-chip k-blue').attr('x', 0).attr('y', p1b_NB0.y + p1b_LY(i) - 11).attr('width', 30).attr('height', 22).style('opacity', 0));
+  s.chipP = p1b_NEEDS.map((t, i) => L.chip.append('rect').attr('class', 'p1b-chip k-purple').attr('x', 0).attr('y', p1b_NB0.y + p1b_LY(i) - 11).attr('width', 30).attr('height', 22).style('opacity', 0));
+  /* the rules of the shops, over their columns */
+  s.tK = p1b_rule(L.rule, 'W_K', p1b_TK, 'teal');
+  s.tV = p1b_rule(L.rule, 'W_V', p1b_TV, 'teal');
+  /* the four listings: details behind (vcol), spec sheet in front (kcol); each starts as its rule's tag */
+  s.cards = p1b_LIST.map((Ls, j) => p1b_listing(s, Ls, j));
+  /* a slot for each score, and a line from her list (ready to compare) to each slot */
+  const fx = p1b_QC.x + p1b_QC.w, fy = p1b_QC.y + p1b_QC.h / 2;
+  s.fan = [0, 1, 2, 3].map((j) => L.back.append('path').attr('class', 'p1b-comb').style('opacity', 0)
+    .attr('d', `M${fx + 2},${fy}C${fx + 150},${fy} ${p1b_SX - 150},${p1b_RY(j) + 36} ${p1b_SX - 2},${p1b_RY(j) + 36}`));
+  s.slots = [0, 1, 2, 3].map((j) => L.back.append('rect').attr('class', 'p1b-slot').attr('x', p1b_SX).attr('y', p1b_RY(j) + 14).attr('width', p1b_SW).attr('height', 44).style('opacity', 0));
 }
-/* one listing: zg (for a closer look) > og (its place) > the sheet behind (details), the card (flips: front, back) */
-function p1b_card(s, j, L) {
-  const C = { j, L, x: p1b_CXJ(j) };
-  C.zg = s.lay.mid.append('g');
-  C.og = grp(C.zg, '', 0);
-  gsap.set(C.og.node(), { x: C.x, y: p1b_Y });
-  C.bk = grp(C.og, 'k-purple', 0);
-  p1b_rect(C.bk, p1b_W, p1b_H, 'p1b-card p1b-back');
-  C.fl = C.og.append('g');
-  C.front = grp(C.fl, 'k-purple');
-  C.frontR = p1b_rect(C.front, p1b_W, p1b_H, 'p1b-card');
-  C.tint = L.t.map((v, i) => (v ? C.front.append('rect').attr('class', v > 0 ? 'p1b-ok' : 'p1b-bad').attr('x', 1).attr('y', p1b_RY(i) - p1b_Y - 16)
-    .attr('width', p1b_W - 2).attr('height', 32).style('opacity', 0) : null));
-  C.head = stext(C.front, L.id, 14, 24, { size: 24, anchor: 'start', weight: 600, k: 'fg' });
-  C.kind = stext(C.front, L.kind, 40, 24, { size: 22, anchor: 'start', k: 'dim' });
-  C.lines = L.lines.map((t, i) => stext(C.front, t, 14, p1b_RY(i) - p1b_Y, { size: 22, anchor: 'start', k: 'fg', o: 0 }));
-  C.slot = C.front.append('rect').attr('class', 'p1b-slot').attr('x', p1b_W - 50).attr('y', 6).attr('width', 44).attr('height', 34).style('opacity', 0);
-  C.score = stext(C.front, '0', p1b_W - 28, 24, { size: 24, mono: true, k: 'orange', o: 0 });
-  C.back = grp(C.fl, 'k-purple', 0);
-  p1b_rect(C.back, p1b_W, p1b_H, 'p1b-card p1b-back');
-  C.backT = [stext(C.back, L.id + ' in detail', 14, 24, { size: 22, anchor: 'start', k: 'fg' })];
-  ['performance', 'test results', 'reviews'].forEach((t, r) => {
-    const y = 72 + 66 * r;
-    C.backT.push(stext(C.back, t, 14, y, { size: 22, anchor: 'start', k: 'purple', o: 0 }));
-    if (r < 2) {
-      C.backT.push(C.back.append('rect').attr('class', 'p1b-track').attr('x', 14).attr('y', y + 18).attr('width', p1b_W - 28).attr('height', 10).style('opacity', 0));
-      C.backT.push(C.back.append('rect').attr('class', 'p1b-ink').attr('x', 14).attr('y', y + 18).attr('width', (p1b_W - 28) * L.det[r]).attr('height', 10).style('opacity', 0));
-    } else {
-      const g = grp(C.back, '', 0);
-      for (let k = 0; k < 5; k++) g.append('rect').attr('class', k < L.det[2] ? 'p1b-ink' : 'p1b-hair').attr('x', 14 + 26 * k).attr('y', y + 16).attr('width', 18).attr('height', 18);
-      C.backT.push(g);
-    }
-  });
-  C.tk = tex(C.og, 'k_' + (j + 1), { x: 2, y: -16, size: 34, anchor: 'start', k: 'purple', o: 0 });
-  C.tv = tex(C.og, 'v_' + (j + 1), { x: p1b_W + 10, y: -16, size: 34, anchor: 'end', k: 'purple', o: 0 });
+/* one listing j: C.v (details, v_j), C.k (spec sheet, k_j) and what its comparison shows */
+function p1b_listing(s, Ls, j) {
+  const C = { L: Ls, j, y: p1b_RY(j) };
+  C.v = p1b_card(s.L.vcol, 'purple', p1b_TV, 'p1b-card p1b-back');
+  C.vTag = p1b_sym(C.v, 'v_' + (j + 1), 12, 36, 'purple');
+  C.vBars = grp(C.v, '', 0);
+  Ls.det.forEach((d, r) => C.vBars.append('rect').attr('class', 'p1b-ink').attr('x', 50).attr('y', 20 + 13 * r).attr('width', Math.round(92 * d)).attr('height', 6));
+  C.k = p1b_card(s.L.kcol, 'purple', p1b_TK);
+  C.kTag = p1b_sym(C.k, 'k_' + (j + 1), 12, 36, 'purple');
+  C.kName = grp(C.k, '', 0);
+  stext(C.kName, Ls.id, 50, 36, { size: 24, anchor: 'start', weight: 600, k: 'fg' });
+  p1b_ex(C.kName, Ls.kind, 72, 36, 22);
+  /* on the stage: the six lines, a tint for each match or mismatch, the terms and their sum */
+  C.kS = grp(s.L.stage, '', 0);
+  gsap.set(C.kS.node(), { x: p1b_STK.x, y: p1b_STK.y });
+  C.tint = Ls.t.map((v, i) => (v ? C.kS.append('rect').attr('class', v > 0 ? 'p1b-ok' : 'p1b-bad').attr('x', 1).attr('y', p1b_SL(i) - 17).attr('width', p1b_STK.w - 2).attr('height', 34).style('opacity', 0) : null));
+  C.kLines = Ls.lines.map((t, i) => p1b_ex(C.kS, t, 14, p1b_SL(i), 22));
+  C.terms = grp(s.L.top, '', 1);
+  C.termT = Ls.t.map((v, i) => stext(C.terms, (v > 0 ? '+' : v < 0 ? MINUS : '') + Math.abs(v), p1b_TX, p1b_STK.y + p1b_SL(i),
+    { size: 24, mono: true, weight: 600, k: v > 0 ? 'green' : v < 0 ? 'red' : 'dim', o: 0 }));
+  C.sum = grp(s.L.back, 'k-orange', 0);
+  C.sum.r = C.sum.append('rect').attr('class', 'p1b-score').attr('x', 0).attr('y', 0).attr('width', p1b_SW).attr('height', 44);
+  C.sum.bar = C.sum.append('rect').attr('class', 'p1b-share').attr('x', 0).attr('y', 0).attr('width', p1b_SW).attr('height', 44).style('opacity', 0);
+  C.sum.t = stext(C.sum, '0', p1b_SW / 2, 22, { size: 26, mono: true, k: 'orange' });
+  const w = Math.max(3, p1b_SH[j] * p1b_SHW);
+  C.sum.w = stext(C.sum, p1b_f2(p1b_SH[j]), w + 10, 22, { size: 24, mono: true, anchor: 'start', k: 'orange', o: 0 });
+  gsap.set(C.sum.node(), { x: p1b_SUMB.x, y: p1b_SUMB.y });
   return C;
 }
-/* turn a card over: to its back (true) or to its front (false) */
-function p1b_flip(tl, C, toBack, at) {
-  const fl = C.fl.node(), o = { svgOrigin: `${p1b_W / 2} ${p1b_H / 2}` };
-  tl.to(fl, Object.assign({ scaleX: 0, duration: 0.32, ease: 'power2.in' }, o), at);
-  tl.set(N(C.front), { opacity: toBack ? 0 : 1 }, at + 0.32);
-  tl.set(N(C.back), { opacity: toBack ? 1 : 0 }, at + 0.32);
-  tl.to(fl, Object.assign({ scaleX: 1, duration: 0.32, ease: 'power2.out' }, o), at + 0.32);
+/* move a card to (x, y) on a bent path: x and y have their own eases, so that one leads and the card goes round what
+   it would otherwise cross; resize a card */
+function p1b_path(tl, g, x, y, at, dur, ex, ey) {
+  tl.to(g.node(), { x, duration: dur, ease: ex }, at);
+  tl.to(g.node(), { y, duration: dur, ease: ey }, at);
 }
-/* a band of teal sweeps the row of cards; fn(j) runs when it reaches card j */
-function p1b_sweep(c, tl, band, at, dur, fn) {
-  tl.set(N(band), { opacity: 1, x: 270 }, at);
-  tl.to(band.node(), { x: 1250, duration: dur, ease: 'none' }, at);
-  p1b_LIST.forEach((L, j) => fn(j, at + (dur * (p1b_CXJ(j) + 40 - 270)) / 980));
+const p1b_size = (tl, g, w, h, at, dur) => tl.to(g.r.node(), { attr: { width: w, height: h }, duration: dur, ease: 'power2.inOut' }, at);
+/* her list grows into the stage from its place beside the slots (on), or shrinks and goes home to the top row,
+   right first and then up, round W_Q */
+function p1b_qStage(tl, s, on, at) {
+  const e = 'power2.inOut';
+  if (on) {
+    tl.add(hide(s.qL, 0.25), at);
+    p1b_to(tl, s.q, p1b_STQ, at, 0.9);
+    tl.to(s.qTag.node(), { x: 12, y: 36, duration: 0.9, ease: e }, at);
+    tl.add(show(s.qS, 0.4, { stagger: 0.04 }), at + 0.75);
+  } else {
+    tl.add(hide(s.qS, 0.25), at);
+    p1b_size(tl, s.q, p1b_QO.w, p1b_QO.h, at + 0.15, 0.45);
+    tl.to(s.qTag.node(), { x: 12, y: 48, duration: 0.45, ease: e }, at + 0.15);
+    p1b_path(tl, s.q, p1b_QO.x, p1b_QO.y, at + 0.5, 0.9, 'power2.out', 'power2.in');
+    tl.add(show(s.qL, 0.4), at + 1.3);
+  }
 }
-/* the band becomes the tag in the top right corner */
-function p1b_dock(tl, band, tag, at, T) {
-  tl.to(band.node(), { x: T.x, y: T.y, duration: 0.7, ease: 'power2.inOut' }, at);
-  tl.to(band.select('rect').node(), { attr: { width: p1b_TAGK.w, height: p1b_TAGK.h }, duration: 0.7, ease: 'power2.inOut' }, at);
-  tl.set(N(band), { opacity: 0 }, at + 0.7);
-  tl.set(N(tag), { opacity: 1 }, at + 0.7);
+/* the spec sheet of listing j comes along its own row to the stage and grows beside her list; line by line, a term;
+   the terms add up to its score. Returns the time at which the score is complete. */
+function p1b_cmp(c, tl, j, at, pace, dur = 0.8) {
+  const s = c.s, C = s.cards[j], t0 = at + dur + 0.3;
+  p1b_path(tl, C.k, p1b_STK.x, p1b_STK.y, at, dur, 'power2.inOut', 'power2.in');
+  p1b_size(tl, C.k, p1b_STK.w, p1b_STK.h, at + dur - 0.2, 0.5);
+  tl.add(show(C.kS, 0.35), t0 - 0.2);
+  tl.add(rise(C.sum, 0.35), t0 - 0.1);
+  let run = 0;
+  C.L.t.forEach((v, i) => {
+    const a = t0 + 0.25 + pace * i, from = run;
+    run += v;
+    if (C.tint[i]) tl.to(C.tint[i].node(), { opacity: 1, duration: 0.25 }, a);
+    tl.add(rise(C.termT[i], 0.3), a);
+    const to = run;
+    if (v) tl.add(c.tween(Math.min(0.3, pace), (t) => C.sum.t.text(fmtv(Math.round(from + (to - from) * t))), { ease: 'none' }), a);
+  });
+  return t0 + 0.25 + pace * 6;
+}
+/* the score of listing j goes to its slot */
+function p1b_score(tl, s, j, at) {
+  const C = s.cards[j];
+  tl.to(C.sum.node(), { x: p1b_SX, y: C.y + 14, duration: 0.8, ease: 'power2.inOut' }, at);
+  tl.to(s.slots[j].node(), { opacity: 0, duration: 0.2 }, at + 0.6);
+}
+/* its spec sheet shrinks on the stage, drops to its own row and goes back along it */
+function p1b_ret(tl, s, j, at) {
+  const C = s.cards[j];
+  tl.add(hide([C.kS, C.terms], 0.3), at);
+  p1b_size(tl, C.k, p1b_KW, p1b_RH, at + 0.15, 0.4);
+  p1b_path(tl, C.k, p1b_KX, C.y, at + 0.45, 0.85, 'power2.inOut', 'power2.out');
 }
 
 /* the steps of the first board; the second board runs them at once in its init */
 const p1b_STEPS1 = [
-  { cap: 'A data science student writes down what she needs from a new computer.',
+  { cap: 'A data science student writes what she wants in her own words: this is her row $x_i$.',
     run(c) {
       const s = c.s, tl = c.tl();
       tl.set(N(s.her), { opacity: 1 }, 0);
       tl.add(draw(s.her.parts, 0.8), 0);
-      tl.add(rise(s.needs, 0.5), 0.5);
-      tl.add(p1b_type(c, s.needsT, p1b_NEEDS, 2.6), 1.0);
+      tl.add(rise(s.nb, 0.6), 0.4);
+      s.nbT.forEach((t, i) => tl.add(rise(t, 0.5), 0.9 + 0.25 * i));
+      tl.add(show(s.nbTag, 0.5), 2.5);
     } },
-  { cap: 'A senior turns each need into a specification; this list is her query $q$, and his rule is $W_Q$.',
+  { cap: 'A senior turns each need into a specification by his rule $W_Q$: this list is her query $q_i$.',
     run(c) {
-      const s = c.s, tl = c.tl(), xr = p1b_RULE.x, x1 = p1b_RULE.x + p1b_RULE.w;
+      const s = c.s, tl = c.tl();
       tl.set(N(s.sen), { opacity: 1 }, 0);
       tl.add(draw(s.sen.parts, 0.7), 0);
-      tl.add(rise(s.rule, 0.5), 0.3);
-      tl.add(show(s.q, 0.5), 0.6);
+      tl.add(rise(s.wq, 0.5), 0.3);
+      tl.add(rise(s.q, 0.5), 0.5);
       p1b_NEEDS.forEach((t, i) => {
-        const a = 1.0 + i * 0.32, inn = s.trIn[i].node(), out = s.trOut[i].node();
-        tl.set(inn, { opacity: 1, x: 0 }, a);
-        tl.to(inn, { x: xr - 186, duration: 0.9, ease: 'power1.in' }, a);
-        tl.to(inn, { opacity: 0, duration: 0.25 }, a + 0.7);
-        tl.set(out, { opacity: 0, x: -30 }, a + 0.85);
-        tl.to(out, { opacity: 1, x: 0, duration: 0.3 }, a + 0.85);
-        tl.to(out, { x: p1b_QX.near + 14 - x1 - 8, duration: 0.7, ease: 'power2.out' }, a + 1.1);
-        tl.set(out, { opacity: 0 }, a + 1.8);
-        tl.set(s.qT[i].node(), { opacity: 1 }, a + 1.8);
+        const a = 1.1 + 0.3 * i, cb = s.chipB[i].node(), cp = s.chipP[i].node();
+        tl.to(s.nbB[i].node(), { opacity: 1, duration: 0.25 }, a);
+        tl.set(cb, { opacity: 1, x: p1b_NB0.x + p1b_NB0.w + 2 }, a);
+        tl.to(cb, { x: p1b_RB.x + 14, duration: 0.45, ease: 'power1.in' }, a);
+        tl.set(cb, { opacity: 0 }, a + 0.45);
+        tl.set(cp, { opacity: 1, x: p1b_RB.x + p1b_RB.w - 44 }, a + 0.45);
+        tl.to(cp, { x: p1b_QB.x + 8, duration: 0.5, ease: 'power1.out' }, a + 0.45);
+        tl.to(cp, { opacity: 0, duration: 0.25 }, a + 0.9);
+        tl.to(s.qB[i].node(), { opacity: 1, duration: 0.2 }, a + 0.85);
+        tl.add(rise(s.qT[i], 0.4), a + 0.85);
+        tl.to([s.nbB[i].node(), s.qB[i].node()], { opacity: 0, duration: 0.45 }, a + 1.0);
       });
-      tl.add(show(s.tq, 0.4), 3.6);
-      tl.add(rise(s.tWQ, 0.4), 3.75);
+      tl.add(show(s.qTag, 0.5), 3.6);
     } },
-  { cap: 'Each listing shows a spec sheet, its key $k_j$; all shops write it by one rule, $W_K$.',
+  { cap: 'Every listing shows a short spec sheet, its key $k_j$, written by one rule $W_K$ for all.',
     run(c) {
-      const s = c.s, tl = c.tl(), NB = p1b_NB;
-      /* her needs go into her notebook; she, the senior and his rule step to the top left; her list to the left */
-      tl.add(hide(s.needsT, 0.3), 0);
-      tl.to(s.needs.node(), { x: NB.x, y: NB.y, duration: 1.0, ease: 'power2.inOut' }, 0.2);
-      tl.to(s.needsR.node(), { attr: { width: NB.w, height: NB.h }, duration: 1.0, ease: 'power2.inOut' }, 0.2);
-      s.nbLines.forEach((l, i) => { l.attr('d', `M8,${14 + 13 * i}h${i === 3 ? 20 : 32}v3h-${i === 3 ? 20 : 32}z`); tl.to(l.node(), { opacity: 1, duration: 0.3 }, 1.1 + i * 0.05); });
-      tl.to(s.her.node(), { x: p1b_HER.home[0], y: p1b_HER.home[1], duration: 1.0, ease: 'power2.inOut' }, 0.2);
-      tl.to(s.sen.node(), { x: p1b_SEN.home[0], y: p1b_SEN.home[1], duration: 1.0, ease: 'power2.inOut' }, 0.25);
-      tl.to(s.rule.node(), { x: p1b_TAGQ.x, y: p1b_TAGQ.y, duration: 1.0, ease: 'power2.inOut' }, 0.25);
-      tl.to(s.ruleR.node(), { attr: { width: p1b_TAGQ.w, height: p1b_TAGQ.h }, duration: 1.0, ease: 'power2.inOut' }, 0.25);
-      tl.to(s.tWQ.node(), { x: p1b_TAGQ.x, y: p1b_TAGQ.y, duration: 1.0, ease: 'power2.inOut' }, 0.25);
-      tl.set(N(s.rule), { opacity: 0 }, 1.25);
-      tl.to(s.q.node(), { x: p1b_QX.home, duration: 1.2, ease: 'power2.inOut' }, 0.35);
-      /* the four listings, then the rule writes their spec sheets */
-      s.cards.forEach((C, i) => tl.add(rise(C.og, 0.45), 1.35 + i * 0.1));
-      p1b_sweep(c, tl, s.bandK, 1.9, 2.2, (j, at) => {
-        tl.add(show(s.cards[j].lines, 0.3, { stagger: 0.04 }), at);
-        tl.add(show(s.cards[j].tk, 0.35), at + 0.2);
-      });
-      tl.set(s.bandK.node(), { x: 1250 - 30 }, 4.1);
-      p1b_dock(tl, s.bandK, s.tWK, 4.15, p1b_TAGK);
-    } },
-  { cap: 'Behind each spec sheet are the full details, the value $v_j$, made by the rule $W_V$.',
-    run(c) {
-      const s = c.s, tl = c.tl();
-      s.cards.forEach((C, j) => p1b_flip(tl, C, true, j * 0.15));
-      p1b_sweep(c, tl, s.bandV, 0.9, 2.2, (j, at) => { tl.add(show(s.cards[j].backT, 0.3, { stagger: 0.05 }), at); });
-      tl.set(s.bandV.node(), { x: 1250 - 30 }, 3.1);
-      p1b_dock(tl, s.bandV, s.tWV, 3.15, p1b_TAGV);
+      const s = c.s, tl = c.tl(), d = 1.1, e = 'power2.inOut';
+      /* her side becomes the top row: her needs go into her notebook, the rule and her list beside it */
+      tl.add(hide([...s.nbT, ...s.qT], 0.3), 0);
+      tl.to(s.her.node(), { x: p1b_HO[0], y: p1b_HO[1], duration: d, ease: e }, 0.2);
+      p1b_to(tl, s.nb, p1b_NBO, 0.2, d);
+      tl.to(s.nbTag.node(), { x: 10, y: 22, duration: d, ease: e }, 0.2);
+      tl.to(s.sen.node(), { x: p1b_SO[0], y: p1b_SO[1], duration: d, ease: e }, 0.25);
+      tl.to(s.wq.r.node(), { attr: { x: p1b_RO.x, y: p1b_RO.y, width: p1b_RO.w, height: p1b_RO.h }, duration: d, ease: e }, 0.25);
+      tl.to(s.wq.t.node(), { x: p1b_RO.x + p1b_RO.w / 2, y: p1b_RO.y + p1b_RO.h / 2, duration: d, ease: e }, 0.25);
+      p1b_to(tl, s.q, p1b_QO, 0.3, d);
+      tl.to(s.qTag.node(), { x: 12, y: 48, duration: d, ease: e }, 0.3);
+      tl.add(show([s.nbL, s.qL], 0.4), 1.25);
+      /* one rule writes the four spec sheets */
+      tl.add(rise(s.tK, 0.45), 1.5);
       s.cards.forEach((C, j) => {
-        const a = 4.2 + j * 0.15;
-        p1b_flip(tl, C, false, a);
-        tl.set(N(C.bk), { opacity: 1, x: 0, y: 0 }, a + 0.64);
-        tl.to(C.bk.node(), { x: 10, y: -10, duration: 0.5, ease: 'power2.out' }, a + 0.64);
-        tl.add(show(C.tv, 0.35), a + 0.9);
+        const a = 1.95 + 0.3 * (3 - j);
+        tl.set(N(C.k), { opacity: 1 }, a);
+        p1b_to(tl, C.k, { x: p1b_KX, y: C.y, w: p1b_KW, h: p1b_RH }, a, 0.9);
+        tl.add(show([C.kTag, C.kName], 0.4), a + 0.75);
       });
     } },
-  { cap: 'She will compare her list with the spec sheets, but she will learn from the details.',
+  { cap: 'Behind each spec sheet are the listing\'s full details, its value $v_j$, by the rule $W_V$.',
     run(c) {
       const s = c.s, tl = c.tl();
-      tl.add(p1b_flash([s.qR, ...s.cards.map((C) => C.frontR)]), 0.1);
-      tl.add(p1b_flash([s.needsR, ...s.cards.map((C) => C.bk.select('rect'))]), 1.3);
+      tl.add(rise(s.tV, 0.45), 0);
+      s.cards.forEach((C, j) => {
+        const a = 0.45 + 0.3 * (3 - j);
+        tl.set(N(C.v), { opacity: 1 }, a);
+        p1b_to(tl, C.v, { x: p1b_VX, y: C.y, w: p1b_VW, h: p1b_RH }, a, 0.9);
+        tl.add(show([C.vTag, C.vBars], 0.4), a + 0.75);
+      });
     } },
-  { cap: 'So, which listing should she read most closely?',
+  { cap: 'She compares her list with each spec sheet to decide how closely to read its details.',
     run(c) {
       const s = c.s, tl = c.tl();
-      s.cards.forEach((C, j) => tl.add(show(C.slot, 0.4), 0.1 + j * 0.12));
+      p1b_path(tl, s.q, p1b_QC.x, p1b_QC.y, 0, 1.1, 'power2.inOut', 'power3.out');
+      s.fan.forEach((f, j) => tl.add(draw(f, 0.8), 1.0 + 0.15 * j));
+      s.slots.forEach((r, j) => tl.add(rise(r, 0.45), 1.5 + 0.15 * j));
     } },
 ];
 scene({ id: 'p1-buy1', init(c) { p1b_init(c); }, steps: p1b_STEPS1 });
+
 /* ============ Choosing a computer ============ */
-const p1b_MIX = [p1b_SH, [0.2, 0.62, 0.12, 0.06], [0.46, 0.06, 0.1, 0.38]];   // her notes; the notes of two other seniors
+/* what only the second board shows: the notes, the other seniors, W_O and the summary, the tokens */
 function p1b_init2(c) {
-  const s = c.s, T = s.lay.top, M = s.lay.mid;
-  /* her list, folded into a column of six cells that travels along the row */
-  s.strip = grp(T, 'k-purple', 0);
-  s.stripC = p1b_SPEC.map((t, i) => s.strip.append('rect').attr('class', 'p1b-card p1b-solid').attr('x', 0).attr('y', p1b_RY(i) - 16).attr('width', 16).attr('height', 32));
-  gsap.set(s.strip.node(), { x: 278, y: 0 });
-  /* the terms of the RTX 5090 card */
-  const B = s.cards[1];
-  s.termG = stext(B.front, '+2', p1b_W - 4, p1b_RY(3) - p1b_Y, { size: 24, mono: true, anchor: 'end', k: 'green', weight: 600, o: 0 });
-  s.termR = stext(B.front, MINUS + '3', p1b_W - 4, p1b_RY(0) - p1b_Y, { size: 24, mono: true, anchor: 'end', k: 'red', weight: 600, o: 0 });
-  /* the shares under the cards */
-  s.tracks = s.cards.map((C) => M.append('rect').attr('class', 'p1b-track').attr('x', C.x).attr('y', 516).attr('width', p1b_W).attr('height', 18).style('opacity', 0));
-  s.bars = s.cards.map((C) => T.append('rect').attr('class', 'p1b-share').attr('x', C.x + p1b_W - 50).attr('y', p1b_Y + 6).attr('width', 44).attr('height', 34).style('opacity', 0));
-  s.shareT = s.cards.map((C, j) => stext(M, p1b_f2(p1b_SH[j]), C.x, 562, { size: 24, mono: true, anchor: 'start', k: 'orange', o: 0 }));
-  /* her notes and the notes of two other seniors: a bar each, made of the details of the four listings */
-  s.notes = p1b_MIX.map((mix, h) => {
-    const g = grp(M, 'k-purple', 0);
-    gsap.set(g.node(), { x: p1b_NOTE.x + h * p1b_NOTE.w, y: p1b_NOTE.y });
-    g.r = p1b_rect(g, p1b_NOTE.w, p1b_NOTE.h, 'p1b-card');
+  const s = c.s, L = s.L;
+  /* the notes of the three seniors: a symbol over a bar made of four pieces, one per listing */
+  s.z = p1b_MIX.map((mix, h) => {
+    const at = h ? { x: p1b_S2[h - 1][0] - 20, y: p1b_S2[h - 1][1] + 62, w: 40, h: 28 } : { x: p1b_ZX(0), y: p1b_ZY, w: p1b_ZW, h: p1b_ZH };
+    const Z = p1b_card(L.card, 'purple', at);
+    Z.tag = p1b_sym(Z, h ? `z_i^{(${h + 1})}` : 'z_i', 10, 26, 'purple');
+    Z.tag1 = h ? null : p1b_sym(Z, 'z_i^{(1)}', 10, 26, 'purple');
+    Z.track = Z.append('rect').attr('class', 'p1b-track').attr('x', 10).attr('y', 52).attr('width', p1b_ZW - 20).attr('height', 40).style('opacity', 0);
     let x = 0;
-    g.seg = mix.map((a) => { const r = g.append('rect').attr('class', 'p1b-ink').attr('x', x).attr('y', 0).attr('width', a * p1b_NOTE.w).attr('height', p1b_NOTE.h).style('opacity', 0); r.x0 = x; x += a * p1b_NOTE.w; return r; });
-    g.sep = mix.slice(0, -1).reduce((acc, a, k) => { const xx = acc.x + a * p1b_NOTE.w; acc.l.push(g.append('path').attr('class', 'p1b-hair').attr('d', `M${xx},0V${p1b_NOTE.h}`)); acc.x = xx; return acc; }, { x: 0, l: [] }).l;
-    g.sym = tex(g, `z_i^{(${h + 1})}`, { x: p1b_NOTE.w / 2, y: p1b_NOTE.h / 2, size: 32, anchor: 'middle', va: 'middle', k: 'purple', o: 0 });
+    Z.seg = mix.map((a) => {
+      const w = Math.max(1.5, a * (p1b_ZW - 20)), r = Z.append('rect').attr('class', 'p1b-seg').attr('x', 10 + x).attr('y', 52).attr('width', w).attr('height', 40).style('opacity', 0);
+      r.x0 = x; r.w = w; x += a * (p1b_ZW - 20);
+      return r;
+    });
+    return Z;
+  });
+  /* a copy of the details of each listing, on its way into her notes */
+  s.cp = s.cards.map(() => L.top.append('rect').attr('class', 'p1b-card p1b-back k-purple').attr('x', 0).attr('y', 0).attr('width', 10).attr('height', 10).style('opacity', 0));
+  s.sen2 = p1b_S2.map(([x, y]) => p1b_person(L.top, x, y));
+  /* W_O, the joined notes on their way into it, and the summary x'_i on its way into her notebook */
+  s.wo = p1b_rule(L.rule, 'W_O', p1b_WO, 'fg');
+  const ox = p1b_WO.x + p1b_WO.w / 2;
+  s.aIn = arrow(L.back, ox, p1b_ZY - 2, ox, p1b_WO.y + p1b_WO.h + 4, { k: 'dim', width: 2, o: 0 });
+  s.aOut = arrow(L.back, ox, p1b_WO.y - 2, ox, p1b_NBO.y + p1b_NBO.h + 4, { k: 'dim', width: 2, o: 0 });
+  s.zc = L.top.append('rect').attr('class', 'p1b-copy k-purple').attr('x', 0).attr('y', 0).attr('width', 10).attr('height', 10).style('opacity', 0);
+  s.sm = p1b_card(L.top, 'blue', { x: p1b_WO.x + 18, y: p1b_WO.y - 26, w: 40, h: 28 }, 'p1b-card p1b-solid');
+  s.sm.tag = tex(s.sm, "x'_i", { x: p1b_NBO.w / 2, y: p1b_NBO.h / 2, size: 32, anchor: 'middle', va: 'middle', k: 'blue', o: 0 });
+  /* the close: the six words of the deck's sentence, each with a query, a key and a value */
+  s.toks = grp(L.end, '', 0);
+  s.tokG = D9.tokens.map((t, i) => {
+    const cx = 160 + 192 * i, g = { box: grp(s.toks, '', 0), tags: [] };
+    g.box.append('rect').attr('class', 'box').attr('x', cx - 86).attr('y', 266).attr('width', 172).attr('height', 58);
+    p1b_ex(g.box, t, cx, 295, 30, { anchor: 'middle' });
+    ['q', 'k', 'v'].forEach((n, m) => {
+      const tg = grp(s.toks, 'k-purple', 0);
+      tg.append('rect').attr('class', 'p1b-card').attr('x', cx - 78 + 54 * m).attr('y', 344).attr('width', 48).attr('height', 48);
+      tex(tg, `${n}_${i + 1}`, { x: cx - 54 + 54 * m, y: 368, size: 34, anchor: 'middle', va: 'middle', k: 'purple' });
+      g.tags.push(tg);
+    });
     return g;
   });
-  s.copies = s.cards.map(() => T.append('rect').attr('class', 'p1b-card p1b-back k-purple').style('opacity', 0));
-  s.sens = p1b_SEN2.map(([x, y]) => {
-    const p = p1b_person(M, x, y);
-    p.rule = p.append('rect').attr('class', 'p1b-rule k-teal').attr('x', 30).attr('y', 8).attr('width', 24).attr('height', 34).style('opacity', 0);
-    return p;
-  });
-  /* W_O, the summary and her notebook */
-  s.tWO = p1b_tag(M, 'W_O', p1b_WO.x, p1b_WO.y, p1b_WO.w, p1b_WO.h, 'fg', { wts: true });
-  s.sumCopy = T.append('rect').attr('class', 'p1b-card k-purple').style('opacity', 0);
-  s.sumChip = grp(T, 'k-blue', 0);
-  p1b_rect(s.sumChip, 30, 20, 'p1b-card p1b-solid');
-  s.nbNew = s.needs.append('path').attr('class', 'p1b-ink').attr('d', `M8,${14 + 13 * 4}h32v-4h-32z`).style('opacity', 0);
-  s.nbNew.attr('d', 'M8,58h32v3h-32z');
-  /* the symbols */
-  s.symQ = tex(s.q, 'q_i', { x: p1b_QW / 2, y: p1b_H / 2, size: 44, anchor: 'middle', va: 'middle', k: 'purple', o: 0 });
-  s.symK = s.cards.map((C, j) => tex(C.front, 'k_' + (j + 1), { x: p1b_W / 2, y: p1b_H / 2 + 10, size: 44, anchor: 'middle', va: 'middle', k: 'purple', o: 0 }));
-  s.symX = tex(s.needs, 'x_i', { x: p1b_NB.w / 2, y: p1b_NB.h / 2, size: 32, anchor: 'middle', va: 'middle', k: 'blue', o: 0 });
-  /* the close: every word of the sentence has a query, a key and a value */
-  s.words = grp(T, '', 0);
-  const toks = D9.tokens, wx = (i) => 120 + 208 * i;
-  toks.forEach((t, i) => {
-    const g = grp(s.words, '', 0);
-    g.append('rect').attr('class', 'box').attr('x', -88).attr('y', -26).attr('width', 176).attr('height', 52);
-    stext(g, t, 0, 0, { size: 26, mono: true });
-    ['q', 'k', 'v'].forEach((n, k) => {
-      const tg = p1b_tag(g, n, -75 + 52 * k, 44, 46, 44, 'purple', { o: 1, size: 30 });
-      tg.attr('class', 'k-purple');
-    });
-    gsap.set(g.node(), { x: wx(i), y: 330 });
-  });
-  s.wordG = s.words.selectAll(':scope > g').nodes();
 }
 scene({
   id: 'p1-buy2',
@@ -2158,115 +2190,117 @@ scene({
     p1b_init2(c);
   },
   steps: [
-    { cap: 'She compares her list with each spec sheet, line by line; the scores $q \\cdot k_j$ are one row of $S$.',
+    { cap: 'She compares her list with A\'s spec sheet line by line: each match adds to the score.',
       run(c) {
         const s = c.s, tl = c.tl();
-        tl.add(rise(s.stripC, 0.35, { stagger: 0.05 }), 0);
-        tl.set(N(s.strip), { opacity: 1 }, 0);
-        s.cards.forEach((C, j) => {
-          const a = 0.6 + j * 1.45;
-          tl.to(s.strip.node(), { x: C.x - 18, duration: j ? 0.55 : 0.4, ease: 'power2.inOut' }, a);
-          C.tint.forEach((r, i) => { if (r) tl.to(r.node(), { opacity: 1, duration: 0.25 }, a + 0.5 + i * 0.09); });
-          tl.call(() => C.slot.classed('p1b-full', true), null, a + 0.5);
-          tl.set(N(C.score), { opacity: 1 }, a + 0.5);
-          let run = 0;
-          C.L.t.forEach((v, i) => {
-            const from = run; run += v;
-            if (v) tl.add(c.tween(0.2, (t) => C.score.text(fmtv(Math.round(from + (run - from) * t))), { ease: 'none' }), a + 0.5 + i * 0.09);
-          });
-          tl.call(() => C.score.text(fmtv(p1b_SC[j])), null, a + 1.2);
-        });
-        tl.add(hide(s.strip, 0.4), 6.6);
+        tl.add(hide(s.fan, 0.4), 0);
+        p1b_qStage(tl, s, true, 0);
+        const e = p1b_cmp(c, tl, 0, 0.3, 0.36);
+        p1b_score(tl, s, 0, e + 0.3);
       } },
-    { cap: 'The <span class="ex">RTX 5090</span> matches her GPU line well, but it is far over her budget.',
+    { cap: 'The <span class="ex">RTX 5090</span> matches her GPU line strongly, but it is far over her budget.',
       run(c) {
-        const s = c.s, tl = c.tl(), B = s.cards[1];
-        tl.add(fade([s.q, ...s.cards.filter((C, j) => j !== 1).map((C) => C.og)], 0.3, 0.5), 0);
-        tl.to(B.zg.node(), { scale: 1.16, svgOrigin: `${B.x + p1b_W / 2} ${p1b_Y + p1b_H / 2}`, duration: 0.9, ease: 'power2.inOut' }, 0.1);
-        tl.add(rise(s.termG, 0.4), 1.1);
-        tl.add(indicate(B.lines[3], { scale: 1.08 }), 1.1);
-        tl.add(rise(s.termR, 0.4), 1.8);
-        tl.add(indicate(B.lines[0], { scale: 1.08 }), 1.8);
-        tl.add(indicate(B.score, { scale: 1.3 }), 2.4);
+        const s = c.s, tl = c.tl();
+        p1b_ret(tl, s, 0, 0);
+        const e = p1b_cmp(c, tl, 1, 0.7, 0.45);
+        p1b_score(tl, s, 1, e + 0.3);
       } },
-    { cap: 'Softmax turns the scores into shares that add up to 1; this is one row of $A$.',
+    { cap: 'Every listing gets a score this way: the four scores $q_i \\cdot k_j$ are her row of $QK^\\top$.',
       run(c) {
-        const s = c.s, tl = c.tl(), B = s.cards[1];
-        tl.add(hide([s.termG, s.termR], 0.3), 0);
-        tl.to(B.zg.node(), { scale: 1, svgOrigin: `${B.x + p1b_W / 2} ${p1b_Y + p1b_H / 2}`, duration: 0.8, ease: 'power2.inOut' }, 0);
-        tl.add(fade([s.q, ...s.cards.map((C) => C.og)], 1, 0.5), 0.2);
-        tl.add(show(s.tracks, 0.4, { stagger: 0.06 }), 0.6);
+        const s = c.s, tl = c.tl();
+        p1b_ret(tl, s, 1, 0);
+        let e = p1b_cmp(c, tl, 2, 0.7, 0.16, 0.8);
+        p1b_score(tl, s, 2, e + 0.15);
+        p1b_ret(tl, s, 2, e + 0.35);
+        e = p1b_cmp(c, tl, 3, e + 1.1, 0.16, 0.8);
+        p1b_score(tl, s, 3, e + 0.15);
+        p1b_ret(tl, s, 3, e + 0.35);
+        p1b_qStage(tl, s, false, e + 0.5);
+      } },
+    { cap: 'Softmax turns the scores into weights that add up to 1: they are her row of $A$.',
+      run(c) {
+        const s = c.s, tl = c.tl();
         s.cards.forEach((C, j) => {
-          const a = 1.0 + j * 0.22, b = s.bars[j].node();
-          tl.set(b, { opacity: 1 }, a);
-          tl.to(b, { attr: { x: C.x, y: 516, width: Math.max(2, p1b_SH[j] * p1b_W), height: 18 }, duration: 1.0, ease: 'power2.inOut' }, a);
-          tl.add(rise(s.shareT[j], 0.4), a + 0.9);
+          const a = 0.2 + 0.22 * j, w = Math.max(3, p1b_SH[j] * p1b_SHW), m = { y: 10, width: w, height: 24 };
+          tl.to(C.sum.t.node(), { opacity: 0, duration: 0.3 }, a);
+          tl.to(C.sum.r.node(), { attr: m, duration: 0.9, ease: 'power2.inOut' }, a);
+          tl.to(C.sum.bar.node(), { attr: m, duration: 0.9, ease: 'power2.inOut' }, a);
+          tl.to(C.sum.bar.node(), { opacity: 1, duration: 0.5 }, a + 0.3);
+          tl.to(C.sum.r.node(), { opacity: 0, duration: 0.3 }, a + 0.7);
+          tl.add(rise(C.sum.w, 0.4), a + 0.8);
         });
       } },
-    { cap: 'She reads each listing\'s details by its share; her notes are $z_i = \\sum_j a_{ij} v_j$.',
+    { cap: 'She reads the details of each listing by its weight, so her notes are $z_i = \\sum_j a_{ij} v_j$.',
       run(c) {
-        const s = c.s, tl = c.tl(), Z = s.notes[0];
-        tl.add(rise(Z, 0.45), 0);
+        const s = c.s, tl = c.tl(), Z = s.z[0];
+        tl.add(rise(Z, 0.5), 0);
+        tl.add(show([Z.track, Z.tag], 0.4), 0.3);
         s.cards.forEach((C, j) => {
-          const a = 0.5 + j * 0.4, cp = s.copies[j].node(), sg = Z.seg[j];
-          tl.set(cp, { opacity: 0.85, attr: { x: C.x + 10, y: p1b_Y - 10, width: p1b_W, height: p1b_H } }, a);
-          tl.to(cp, { attr: { x: p1b_NOTE.x + sg.x0, y: p1b_NOTE.y, width: Math.max(1.5, p1b_SH[j] * p1b_NOTE.w), height: p1b_NOTE.h }, duration: 1.1, ease: 'power2.inOut' }, a);
-          tl.set(sg.node(), { opacity: 1 }, a + 1.1);
-          tl.set(cp, { opacity: 0 }, a + 1.1);
+          const a = 0.6 + 0.45 * j, cp = s.cp[j].node(), sg = Z.seg[j];
+          tl.set(cp, { opacity: 1, attr: { x: p1b_VX, y: C.y, width: p1b_VW, height: p1b_RH } }, a);
+          tl.to(cp, { attr: { x: p1b_SX, y: C.y + 52, width: sg.w, height: 14 }, duration: 0.75, ease: 'power2.inOut' }, a);
+          tl.to(cp, { attr: { x: p1b_ZX(0) + 10 + sg.x0, y: p1b_ZY + 52, width: sg.w, height: 40 }, duration: 0.8, ease: 'power2.inOut' }, a + 0.8);
+          tl.set(sg.node(), { opacity: 1 }, a + 1.6);
+          tl.set(cp, { opacity: 0 }, a + 1.6);
         });
       } },
     { cap: 'Other seniors, with rules of their own, give her their notes: these are the other heads.',
       run(c) {
         const s = c.s, tl = c.tl();
-        s.sens.forEach((p, h) => {
-          const a = h * 0.9, Z = s.notes[h + 1];
+        tl.add(hide(s.z[0].tag, 0.3), 0);
+        tl.add(show(s.z[0].tag1, 0.4), 0.3);
+        s.sen2.forEach((p, h) => {
+          const a = 0.3 + 1.1 * h, Z = s.z[h + 1];
           tl.set(N(p), { opacity: 1 }, a);
-          tl.add(draw(p.parts, 0.6), a);
-          tl.add(show(p.rule, 0.4), a + 0.4);
-          tl.set(N(Z), { opacity: 1, x: p1b_SEN2[h][0] - 60 - p1b_NOTE.w }, a + 0.7);
-          tl.set(N(Z.seg), { opacity: 1 }, a + 0.7);
-          tl.fromTo(Z.node(), { opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, a + 0.7);
-          tl.to(Z.node(), { x: p1b_NOTE.x + (h + 1) * p1b_NOTE.w, duration: 1.0, ease: 'power2.inOut' }, a + 1.0);
+          tl.add(draw(p.parts, 0.7), a);
+          tl.set(N(Z), { opacity: 1 }, a + 0.6);
+          p1b_to(tl, Z, { x: p1b_ZX(h + 1), y: p1b_ZY, w: p1b_ZW, h: p1b_ZH }, a + 0.6, 0.9);
+          tl.add(show([Z.tag, Z.track, ...Z.seg], 0.4), a + 1.4);
         });
       } },
-    { cap: 'She sums up all the notes in her notebook ($W_O$) and adds them to what she had: $x_i + x_i\'$.',
+    { cap: 'The joined notes go through $W_O$ and are added to what she had, as in $X + X\'$.',
       run(c) {
-        const s = c.s, tl = c.tl(), cp = s.sumCopy.node(), ch = s.sumChip.node(), NB = p1b_NB;
-        tl.add(rise(s.tWO, 0.4), 0);
-        tl.add(p1b_flash(s.notes.map((z) => z.r)), 0.4);
-        tl.set(cp, { opacity: 0.8, attr: { x: p1b_NOTE.x, y: p1b_NOTE.y, width: 3 * p1b_NOTE.w, height: p1b_NOTE.h } }, 0.9);
-        tl.to(cp, { attr: { x: p1b_WO.x + 8, y: p1b_WO.y + 8, width: p1b_WO.w - 16, height: p1b_WO.h - 16 }, duration: 0.9, ease: 'power2.in' }, 0.9);
-        tl.set(cp, { opacity: 0 }, 1.8);
-        tl.set(ch, { opacity: 1, x: p1b_WO.x + 21, y: p1b_WO.y + 12 }, 1.85);
-        tl.to(ch, { y: 104 - 10, duration: 0.4, ease: 'power1.inOut' }, 1.85);
-        tl.to(ch, { x: NB.x + 9, duration: 1.2, ease: 'power2.inOut' }, 2.2);
-        tl.to(ch, { y: NB.y + 44, duration: 0.45, ease: 'power1.inOut' }, 3.3);
-        tl.set(ch, { opacity: 0 }, 3.75);
-        tl.set(s.nbNew.node(), { opacity: 1 }, 3.75);
-        tl.add(p1b_flash(s.needsR), 3.75);
-      } },
-    { cap: 'In symbols: her needs are $x_i$, her list $q_i$, the spec sheets $k_j$, the details $v_j$, her notes $z_i$.',
-      run(c) {
-        const s = c.s, tl = c.tl();
-        tl.add(hide([...s.qT, s.tq], 0.4), 0);
-        tl.add(show(s.symQ, 0.5), 0.35);
-        s.cards.forEach((C, j) => {
-          const a = 0.3 + j * 0.15;
-          tl.add(hide([...C.lines, ...C.tint.filter(Boolean), C.head, C.kind, C.tk], 0.4), a);
-          tl.add(show(s.symK[j], 0.5), a + 0.35);
+        const s = c.s, tl = c.tl(), zc = s.zc.node(), W = p1b_WO;
+        /* the notes join; their seniors step along with them */
+        [1, 2].forEach((h) => {
+          const dx = p1b_ZX(0) + h * p1b_ZW - p1b_ZX(h);
+          tl.to(s.z[h].node(), { x: p1b_ZX(0) + h * p1b_ZW, duration: 0.8, ease: 'power2.inOut' }, 0);
+          tl.to(s.sen2[h - 1].node(), { x: p1b_S2[h - 1][0] + dx, duration: 0.8, ease: 'power2.inOut' }, 0);
         });
-        tl.add(hide([s.termG, s.termR], 0.3), 0);
-        s.notes.forEach((z, h) => { tl.add(fade(z.seg, 0.25, 0.4), 1.0 + h * 0.12); tl.add(show(z.sym, 0.4), 1.3 + h * 0.12); });
-        tl.add(hide([...s.nbLines, s.nbNew], 0.4), 1.4);
-        tl.add(show(s.symX, 0.5), 1.6);
+        tl.add(rise(s.wo, 0.45), 0.7);
+        tl.add(s.aIn.grow(c, 0.4), 0.9);
+        tl.add(s.aOut.grow(c, 0.5), 2.0);
+        /* a copy of the joined notes goes into W_O */
+        tl.set(zc, { opacity: 1, attr: { x: p1b_ZX(0), y: p1b_ZY, width: 3 * p1b_ZW, height: p1b_ZH } }, 1.2);
+        tl.to(zc, { attr: { x: W.x + 6, y: W.y + 6, width: W.w - 12, height: W.h - 12 }, duration: 0.9, ease: 'power2.in' }, 1.2);
+        tl.set(zc, { opacity: 0 }, 2.1);
+        /* the summary comes out of W_O and is added to her notebook */
+        tl.set(N(s.sm), { opacity: 1 }, 2.1);
+        p1b_to(tl, s.sm, p1b_NBO, 2.1, 1.1);
+        tl.add(show(s.sm.tag, 0.35), 2.5);
+        tl.add(hide(s.sm, 0.45), 3.4);
+        tl.add(show(s.nbNew, 0.4), 3.4);
       } },
-    { cap: 'In a transformer, every word is both a buyer and a shop: it has a query, a key and a value.',
+    { cap: 'In symbols: her needs are $x_i$, her list $q_i$, the spec sheets $k_j$ and the details $v_j$.',
       run(c) {
-        const s = c.s, tl = c.tl();
-        tl.add(fade([s.lay.mid, s.lay.back, ...s.bars], 0.1, 0.7), 0);
-        tl.add(hide([s.symX], 0.4), 0);
-        tl.set(N(s.words), { opacity: 1 }, 0.5);
-        tl.add(rise(s.wordG, 0.5, { stagger: 0.12 }), 0.6);
+        const s = c.s, tl = c.tl(), d = 0.9, e = 'power2.inOut';
+        tl.add(hide([s.her, s.sen, ...s.sen2], 0.5), 0);
+        tl.add(hide([s.nbL, s.nbNew, s.qL, ...s.cards.flatMap((C) => [C.kName, C.vBars]), ...s.z.flatMap((Z) => [Z.track, ...Z.seg])], 0.4), 0.1);
+        const mid = (g, cx, cy) => tl.to(g.node(), { x: cx - g.w / 2, y: cy, duration: d, ease: e }, 0.5);
+        mid(s.nbTag, p1b_NBO.w / 2, p1b_NBO.h / 2);
+        mid(s.qTag, p1b_QO.w / 2, p1b_QO.h / 2);
+        s.cards.forEach((C) => { mid(C.kTag, p1b_KW / 2, p1b_RH / 2); mid(C.vTag, (p1b_KX - p1b_VX) / 2, p1b_RH / 2); });
+        s.z.forEach((Z) => mid(Z.tag1 || Z.tag, p1b_ZW / 2, p1b_ZH / 2));
+      } },
+    { cap: 'Every word is both a buyer and a shop: it has a query, a key and a value.',
+      run(c) {
+        const s = c.s, tl = c.tl(), L = s.L;
+        tl.to(N([L.back, L.card, L.vcol, L.kcol, L.stage, L.chip, L.rule, L.top]), { y: -36, opacity: 0, duration: 0.8, ease: 'power2.in' }, 0);
+        tl.set(N(s.toks), { opacity: 1 }, 0.5);
+        s.tokG.forEach((g, i) => {
+          tl.add(rise(g.box, 0.5), 0.6 + 0.15 * i);
+          tl.add(rise(g.tags, 0.45, { stagger: 0.08 }), 1.0 + 0.15 * i);
+        });
       } },
   ],
 });
@@ -2322,7 +2356,7 @@ scene({
         tl.add(show(s.pred, 0.4), 1.0);
         tl.add(s.arrow.grow(c, 0.6), 1.0);
       } },
-    { cap: 'Alone, like a bigram model (class 7), the row of <span class="ex">cabinet</span> suggests <span class="ex">is</span> as the next word.',
+    { cap: 'Alone, like a bigram model, the row of <span class="ex">cabinet</span> suggests <span class="ex">is</span> as the next word.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(fade(s.box.slice(0, 5), 0.25, 0.6), 0.1);
@@ -2496,7 +2530,7 @@ scene({
         tl.add(show(s.kLab, 0.4), 0.1);
         tl.add(rise(s.col.map((g) => g.key), 0.45, { stagger: 0.15 }), 0.3);
       } },
-    { cap: 'The score $q_6 \\cdot k_j$ is large when the query and the key match, as with word vectors in class 5.',
+    { cap: 'The score $q_6 \\cdot k_j$ is large when the query and the key match, as with word vectors.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(show(s.sLab, 0.4), 0.1);
@@ -2541,7 +2575,7 @@ scene({
     s.val = p2_small.slice();
   },
   steps: [
-    { cap: 'Softmax turns any scores into positive weights that add up to 1, as in class 2.',
+    { cap: 'Softmax turns any scores into positive weights that add up to 1.',
       run(c) {
         const s = c.s, tl = c.tl(), w = p2_softmax(p2_small);
         tl.add(write(s.f, 0.9), 0.1);
@@ -2551,7 +2585,7 @@ scene({
         tl.add(show(s.bars.map((b) => b.g), 0.3), 1.4);
         s.bars.forEach((b, j) => tl.add(b.to(c, w[j], 0.7), 1.6 + j * 0.1));
       } },
-    { cap: `With $d_{\\text{head}} = ${p2_dh}$, a score adds ${p2_dh} products, so trained scores can be large.`,
+    { cap: `With $d_{\\text{head}} = ${p2_dh}$, a score is a sum of ${p2_dh} products, so it can be large.`,
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(write(s.dot, 1.0), 0.1);
@@ -2571,7 +2605,7 @@ scene({
         tl.add(c.tween(1.0, (t) => s.sc.forEach((g, j) => g.txt.text(p2_f1(t < 1 ? p2_big[j] + (p2_small[j] - p2_big[j]) * t : p2_small[j])))), 0.6);
         s.bars.forEach((b, j) => tl.add(b.to(c, w[j], 0.9), 1.6));
       } },
-    { cap: 'Vaswani et al. (2017, NeurIPS, section 3.2.1) give this reason for dividing by $\\sqrt{d_{\\text{head}}}$.',
+    { cap: 'Vaswani et al. (NIPS 2017, section 3.2.1) give this reason for dividing by $\\sqrt{d_{\\text{head}}}$.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(write(s.fin, 1.0), 0.1);
@@ -2660,7 +2694,7 @@ scene({
         tl.add(rise(s.p0.all(), 0.35, { stagger: 0.06 }), 0.8);
         tl.call(() => { for (let j = p3_r + 1; j < D9.n; j++) s.p0.hi(0, j, 'red'); }, null, 1.5);
       } },
-    { cap: `Problem: a score of 0 still gets weight: row 2 gives ${fmtv(p3_w0[2])} to each later row.`,
+    { cap: `Problem: a score of 0 still gets weight, and row 2 gives ${fmtv(p3_w0[2])} to each later row.`,
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(show(s.l0[1], 0.4), 0.1);
@@ -2701,7 +2735,7 @@ scene({
         : line9(root, h.xL + 14, p3_vy(i), h.xR - 14, p3_vy(j), { k: 'orange', width: 1.5 + 9 * w, o: 0 }))));
       o.L = D9.tokens.map((t, i) => stext(root, t, h.xL, p3_vy(i), { size: 24, mono: true, anchor: 'end', o: 0 }));
       o.R = D9.tokens.map((t, i) => stext(root, t, h.xR, p3_vy(i), { size: 24, mono: true, anchor: 'start', o: 0 }));
-      o.title = head9(root, 'head ' + (k + 1), (h.xL + h.xR) / 2, 140, { o: 0 });
+      o.title = head9(root, 'Head ' + (k + 1), (h.xL + h.xR) / 2, 140, { o: 0 });
       return o;
     });
     /* the weight of the row of cabinet on the row it reads most, after that row's word on the right */
@@ -2730,7 +2764,7 @@ scene({
         tl.call(() => { setK(s.h[1].L[n - 1], 'blue'); setK(s.h[1].R[s.j[1]], 'orange'); }, null, 0.4);
         tl.add(show(s.num[1], 0.4), 0.8);
       } },
-    { cap: `The row of <span class="ex">to</span> has a zero query, so its weight spreads evenly: ${fmtv(D9.heads[0].A[3][0])} on each row.`,
+    { cap: `The row of <span class="ex">to</span> has a zero query, so its weight spreads evenly: ${fmtv(D9.heads[0].A[3][0])} on each of rows 1 to 4.`,
       run(c) {
         const s = c.s, tl = c.tl(), n = D9.n;
         tl.add(hide(s.num, 0.3), 0);
@@ -2782,7 +2816,7 @@ scene({
     ...[0, 1, 2].map((g) => ({
       cap: [
         '$W_Q$ decides what a row looks for: here the query reads the word column.',
-        '$W_K$ decides which feature the queries are compared with: here the plural column.',
+        '$W_K$ decides what a row offers: here the key reads the plural column.',
         '$W_V$ decides what a found row passes on: here the value carries the plural column.',
       ][g],
       run(c) {
@@ -2801,9 +2835,9 @@ scene({
    width 2 each find one fact. Then the cost: d_head = d / h, so h heads hold as many weights as one wide head. */
 const p3_my = (i) => 214 + 56 * i;
 const p3_mg = [
-  { x: 250, w: D9.onehead.row6, t: 'one head of width ' + D9.onehead.dh },
-  { x: 590, w: D9.heads[0].A[D9.n - 1], t: 'head 1 of width ' + D9.dh },
-  { x: 930, w: D9.heads[1].A[D9.n - 1], t: 'head 2 of width ' + D9.dh },
+  { x: 250, w: D9.onehead.row6, t: 'One head of width ' + D9.onehead.dh },
+  { x: 590, w: D9.heads[0].A[D9.n - 1], t: 'Head 1 of width ' + D9.dh },
+  { x: 930, w: D9.heads[1].A[D9.n - 1], t: 'Head 2 of width ' + D9.dh },
 ];
 const p3_big = (v) => v.toLocaleString('en-US');
 const p3_lbl = (bar) => bar.g.select('text');
@@ -2815,7 +2849,7 @@ scene({
     s.g = p3_mg.map((g) => ({ t: head9(root, g.t, g.x + 100, 160, { o: 0 }),
       bars: g.w.map((v, i) => wbar(root, g.x, p3_my(i), { w: 200, h: 26, k: 'orange', size: 24, o: 0 })) }));
     s.quote = stext(root, '“With a single attention head, averaging inhibits this.”', 640, 540, { size: 26, o: 0 });
-    s.src = stext(root, 'Vaswani et al. (2017), NeurIPS, section 3.2.2', 640, 574, { size: 22, k: 'dim', o: 0 });
+    s.src = stext(root, 'Vaswani et al. (2017), NIPS 2017, section 3.2.2', 640, 574, { size: 22, k: 'dim', o: 0 });
     /* the cost: one W_Q of full width, cut into h strips of width d_head */
     s.legend = keyLegend(root, ['dd', 'dh'], null, 53, { o: 0 });
     s.full = blk(root, 'dd', 200, 200, { name: 'W_Q', o: 0 });
@@ -2824,7 +2858,7 @@ scene({
       { x: 640, y: 345, size: 38, anchor: 'start', o: 0 });
   },
   steps: [
-    { cap: 'The row of <span class="ex">cabinet</span> needs two facts from two rows: <span class="ex">keys</span> is plural, <span class="ex">Yesterday</span> is past.',
+    { cap: 'The row of <span class="ex">cabinet</span> needs two facts from two rows: <span class="ex">keys</span> is plural, and <span class="ex">Yesterday</span> is past.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(rise(s.toks, 0.4, { stagger: 0.08 }), 0);
@@ -2838,7 +2872,7 @@ scene({
         g.bars.forEach((b, i) => tl.add(b.to(c, p3_mg[0].w[i], 0.8), 0.4 + 0.1 * i));
         tl.call(() => setK([p3_lbl(g.bars[0]), p3_lbl(g.bars[2])], 'red'), null, 1.6);
       } },
-    { cap: `Solved: two heads, each with its own $W_Q$, $W_K$, $W_V$, give ${fmtv(p3_mg[1].w[2])} to each fact.`,
+    { cap: `Solved: two heads, each with its own $W_Q$, $W_K$ and $W_V$, give ${fmtv(p3_mg[1].w[2])} to each fact.`,
       run(c) {
         const s = c.s, tl = c.tl();
         [1, 2].forEach((k, kk) => {
@@ -2848,7 +2882,7 @@ scene({
         });
         tl.call(() => setK([p3_lbl(s.g[1].bars[2]), p3_lbl(s.g[2].bars[0])], 'green'), null, 2.2);
       } },
-    { cap: 'Vaswani et al. (2017) gave this reason for many heads in the first transformer paper.',
+    { cap: 'The first transformer paper gives this reason for using many heads.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(show(s.quote, 0.6), 0.1); tl.add(show(s.src, 0.5), 0.6); } },
     { cap: 'One head of full width has one large $W_Q$; $h$ heads cut it into $h$ strips.',
       run(c) {
@@ -2867,7 +2901,7 @@ scene({
 });
 /* ============ Part 3: why W_O and the addition ============ */
 /* Shapes only. The outputs Z_1 ... Z_h are joined side by side and multiplied by W_O; cut into h strips of rows, W_O
-   turns the product into a sum of one term per head, and the sum is added to the stream x. */
+   turns the product into a sum of one term per head, and the sum is added to the stream X. */
 const p3_ox = (k) => 80 + DIM.h * k, p3_oy = 216, p3_sx = 740;
 scene({
   id: 'p3-wo',
@@ -2887,9 +2921,9 @@ scene({
       { name: nm, nameSize: 32, o: 0 }));
     s.sum = blk(root, 'nd', p3_sx, p3_oy, { name: '\\sum_{i} Z_i W_O^{(i)}', nameSize: 32, o: 0 });
     s.sum2 = blk(root, 'nd', p3_sx, p3_oy, { name: '\\sum_{i} Z_i W_O^{(i)}', nameSize: 32, o: 0 });
-    s.x = blk(root, 'nd', p3_sx, 440, { name: 'x', o: 0 });
+    s.x = blk(root, 'nd', p3_sx, 440, { name: 'X', o: 0 });   // the stream: X, as in the recap
     s.plus = op(root, '+', p3_sx + DIM.d / 2, 394, { o: 0 });
-    s.new = tex(root, 'x \\leftarrow x + \\sum_{i} Z_i W_O^{(i)}', { x: 700, y: 506, size: 34, anchor: 'end', va: 'middle', o: 0 });
+    s.new = tex(root, 'X \\leftarrow X + \\sum_{i} Z_i W_O^{(i)}', { x: 700, y: 506, size: 34, anchor: 'end', va: 'middle', o: 0 });
   },
   steps: [
     { cap: 'The $h$ heads give $Z_1, \\dots, Z_h$; joined side by side, they make one matrix.',
@@ -2931,7 +2965,7 @@ scene({
         tl.add(show(s.sum.g, 0.4), 3.8);
         tl.add(hide(s.P.map((b) => b.g), 0.3), 4.1);
       } },
-    { cap: 'Each head writes its own term into the stream: the sum is added to $x$, not put in its place.',
+    { cap: 'Each head writes its own term into the stream: the sum is added to $X$, not put in its place.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(rise(s.x.g, 0.5), 0.1);
@@ -2982,11 +3016,11 @@ scene({
         tl.add(show(s.X.g, 0.5), 0);
         s.tok.forEach((t, i) => tl.add(rise([t, ...s.X.grid.rowCells(i)], 0.4), 0.5 + i * 0.22));
       } },
-    { cap: 'We name the columns so that we can read them; a real model learns such directions by itself.',
+    { cap: 'We name the columns so that we can read them; a real model learns its own directions.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(rise(s.cols, 0.45, { stagger: 0.15 }), 0.1); } },
     { cap: 'The row of <span class="ex">keys</span> says plural, and the row of <span class="ex">Yesterday</span> says time and past.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(draw(s.f1[0], 0.6), 0.1); tl.add(draw(s.f1[1], 0.6), 0.8); } },
-    { cap: 'The row of <span class="ex">cabinet</span> says only word; to predict <span class="ex">were</span> it needs plural and past.',
+    { cap: 'The row of <span class="ex">cabinet</span> says only word; to predict <span class="ex">were</span>, it needs plural and past.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(fade(s.f1, 0.25, 0.4), 0); tl.add(draw(s.f2, 0.6), 0.2);
@@ -3040,7 +3074,7 @@ scene({
         p4_fly(c, tl, p4_H1.K[2][0], [last.px + last.w / 2, 265], p4_cc(K, 2, 0), 2.6);
         tl.add(draw(s.fCell[0], 0.4), 3.3); tl.add(show(K.grid.cell(2, 0).g, 0.3), 3.4);
       } },
-    { cap: `The second column gives ${fmtv(p4_H1.K[2][1])} as well, so the key of keys is $${p4_vec(p4_H1.K[2])}$.`,
+    { cap: `The second column gives ${fmtv(p4_H1.K[2][1])} as well, so the key of <span class="ex">keys</span> is $${p4_vec(p4_H1.K[2])}$.`,
       run(c) {
         const s = c.s, tl = c.tl(), K = s.P[1], last = s.sum[1][s.sum[1].length - 1];
         tl.add(hide([s.sum[0], s.fCol[0], s.fCell[0]], 0.3), 0);
@@ -3061,7 +3095,7 @@ scene({
         const s = c.s, tl = c.tl();
         [0, 2].forEach((p, k) => s.P[p].grid.rows.forEach((r, i) => tl.add(show(r.cells.map((q) => q.g), 0.3), 0.2 + k * 1.2 + i * 0.15)));
       } },
-    { cap: `Row <span class="ex">cabinet</span> asks with $q_6 = ${p4_vec(p4_H1.Q[5])}$; row <span class="ex">keys</span> has $k_3 = ${p4_vec(p4_H1.K[2])}$ and $v_3 = ${p4_vec(p4_H1.V[2])}$.`,
+    { cap: `For <span class="ex">cabinet</span>, $q_6 = ${p4_vec(p4_H1.Q[5])}$; for <span class="ex">keys</span>, $k_3 = ${p4_vec(p4_H1.K[2])}$ and $v_3 = ${p4_vec(p4_H1.V[2])}$.`,
       run(c) { const s = c.s, tl = c.tl(); s.fBr.forEach((f, i) => tl.add(draw(f, 0.5), 0.1 + i * 0.4)); } },
   ],
 });
@@ -3091,7 +3125,7 @@ scene({
       { x: L.x0 - 152, y: L.yZ, size: 32, o: 0 });
   },
   steps: [
-    { cap: 'Row <span class="ex">cabinet</span> is the last row, so the mask hides none of its cells.',
+    { cap: 'The row of <span class="ex">cabinet</span> is the last row, so the mask hides none of its cells.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(rise(s.tok, 0.4, { stagger: 0.08 }), 0); tl.add(show(s.KT.g, 0.6), 0.5); tl.add(show(s.q.g, 0.6), 1.0);
@@ -3136,12 +3170,12 @@ scene({
     s.f6 = s.m.map((m) => p4_fr(m, 5, 0, 5, 5));
   },
   steps: [
-    { cap: 'Head 2 has its own weights: its keys read the time column, and its values the past column.',
+    { cap: 'In head 2, the keys read the time column, and the values read the past column.',
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(rise(s.rl, 0.4, { stagger: 0.08 }), 0); s.W.forEach((b, i) => tl.add(show(b.g, 0.6), 0.4 + i * 0.35));
       } },
-    { cap: `In the row of <span class="ex">cabinet</span> the weight ${fmtv(p4_H2.A[5][0])} now falls on <span class="ex">Yesterday</span>, so $z_6 = ${p4_vec(p4_H2.Z[5])}$.`,
+    { cap: `In the row of <span class="ex">cabinet</span>, the weight ${fmtv(p4_H2.A[5][0])} now falls on <span class="ex">Yesterday</span>, so $z_6 = ${p4_vec(p4_H2.Z[5])}$.`,
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(rise(s.tok, 0.4, { stagger: 0.06 }), 0); tl.add(show([s.a.g, s.aN], 0.4), 0.4);
@@ -3152,9 +3186,9 @@ scene({
         const s = c.s, tl = c.tl();
         tl.add(hide(s.part1, 0.4), 0); s.m.forEach((m, i) => tl.add(show(m.g, 0.6), 0.5 + i * 0.5)); tl.add(show(s.mn, 0.4), 1.6);
       } },
-    { cap: 'The empty upper triangle is the mask: each row sees only itself and the rows before it.',
+    { cap: 'The empty upper triangle is the mask: each row reads only itself and the rows before it.',
       run(c) { const s = c.s, tl = c.tl(); s.mask.forEach((p, i) => tl.add(draw(p, 1.0), 0.1 + i * 0.3)); } },
-    { cap: `Row 6 puts ${fmtv(p4_H1.A[5][2])} on <span class="ex">keys</span> in head 1, and ${fmtv(p4_H2.A[5][0])} on <span class="ex">Yesterday</span> in head 2.`,
+    { cap: `The row of <span class="ex">cabinet</span> puts ${fmtv(p4_H1.A[5][2])} on <span class="ex">keys</span> in head 1, and ${fmtv(p4_H2.A[5][0])} on <span class="ex">Yesterday</span> in head 2.`,
       run(c) { const s = c.s, tl = c.tl(); tl.add(fade(s.mask, 0.3, 0.3), 0); s.f6.forEach((f, i) => tl.add(draw(f, 0.6), 0.2 + i * 0.3)); } },
   ],
 });
@@ -3203,7 +3237,7 @@ scene({
         tl.add(draw(s.fj, 0.4), 0); tl.add(show(s.o.g, 0.4), 0.2);
         s.fc.forEach((f, j) => { const t = 0.6 + j * 0.8; tl.add(draw(f, 0.35), t); tl.add(show(s.o.grid.cell(0, j).g, 0.3), t + 0.35); tl.add(hide(f, 0.25), t + 0.6); });
       } },
-    { cap: `Added to $x_6 = ${p4_vec(D9.X[5])}$, the row of cabinet becomes $${p4_vec(D9.H[5])}$.`,
+    { cap: `Added to $x_6 = ${p4_vec(D9.X[5])}$, the row of <span class="ex">cabinet</span> becomes $${p4_vec(D9.H[5])}$.`,
       run(c) {
         const s = c.s, tl = c.tl();
         tl.add(hide(s.fj, 0.3), 0);
@@ -3214,7 +3248,7 @@ scene({
       } },
     { cap: 'The row of <span class="ex">cabinet</span> now carries plural and past, the two facts that <span class="ex">were</span> needs.',
       run(c) { const s = c.s, tl = c.tl(); s.fh.forEach((f, i) => tl.add(draw(f, 0.5), 0.1 + i * 0.4)); } },
-    { cap: 'Later blocks and the unembedding turn this row into the prediction of the next word.',
+    { cap: 'Later blocks, then $W_U$ and softmax, turn this row into a prediction of the next word.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(s.ar.grow(c, 0.6), 0.1); tl.add(show(s.next, 0.4), 0.6); } },
   ],
 });
@@ -3239,17 +3273,17 @@ scene({
     s.ar = [A(178, 204), A(410, 434), A(563, 594), A(672, 704), A(782, 814), A(958, 992), A(1028, 1054)];
     s.stream = [path9(root, [[106, 269], [106, 330], [1010, 330]], { k: 'dim', width: 2.5, o: 0 }), arrow(root, 1010, 330, 1010, 256, { k: 'dim', o: 0 })];
     s.seq = [s.X.g, s.ar[0], s.Wq.map((b) => b.g), s.ar[1], s.q.map((b) => b.g), s.ar[2], s.A.g, s.ar[3], s.Z.map((b) => b.g), s.ar[4], s.WO.g, s.ar[5], s.plus, s.stream, s.ar[6], s.H.g];
-    const hx = 60, bx = 270, ys = [398, 458, 516, 572];
+    const hx = 60, bx = 270, ys = [394, 452, 510, 566];
     s.lh = ['One head', 'The mask', 'Many heads', 'Writing back'].map((t, i) => stext(root, t, hx, ys[i], { size: 26, anchor: 'start', k: 'dim', o: 0 }));
     s.lb = [
-      tex(root, 'Z = \\mathrm{softmax}\\big(\\mathrm{mask}(Q K^{\\top} / \\sqrt{d_{\\text{head}}})\\big)\\, V', { x: bx, y: ys[0], size: 30, anchor: 'start', va: 'middle', o: 0 }),
-      stext(root, 'Row i reads only rows 1 to i, so it never sees the word it must predict.', bx, ys[1], { size: 26, anchor: 'start', o: 0 }),
+      tex(root, 'Z = \\mathrm{softmax}\\big(Q K^{\\top} / \\sqrt{d_{\\text{head}}} + M\\big)\\, V', { x: bx, y: ys[0], size: 32, anchor: 'start', va: 'middle', o: 0 }),
+      stext(root, 'Each row reads only itself and the rows before it, never the next word.', bx, ys[1], { size: 26, anchor: 'start', o: 0 }),
       stext(root, 'Each head looks for its own fact, such as plural or time.', bx, ys[2], { size: 26, anchor: 'start', o: 0 }),
-      tex(root, 'H = X + \\big[\\,Z^{(1)}\\ \\ Z^{(2)}\\,\\big]\\, W_O', { x: bx, y: ys[3], size: 30, anchor: 'start', va: 'middle', o: 0 }),
+      tex(root, 'H = X + \\big[\\,Z^{(1)}\\ \\ Z^{(2)}\\,\\big]\\, W_O', { x: bx, y: ys[3], size: 32, anchor: 'start', va: 'middle', o: 0 }),
     ];
   },
   steps: [
-    { cap: 'The whole attention layer once more, from $X$ back to the stream.',
+    { cap: 'This is the whole attention layer once more, from $X$ back to the stream.',
       run(c) {
         const s = c.s, tl = c.tl();
         s.seq.forEach((e, i) => tl.add(show(e, 0.4), i * 0.18));
@@ -3260,7 +3294,7 @@ scene({
       run(c) { const s = c.s, tl = c.tl(); tl.add(show([s.lh[1], s.lb[1]], 0.5), 0.1); } },
     { cap: `One head of width 4 would split the weight of <span class="ex">cabinet</span>: ${fmtv(D9.onehead.row6[2])} on <span class="ex">keys</span>, ${fmtv(D9.onehead.row6[0])} on <span class="ex">Yesterday</span>.`,
       run(c) { const s = c.s, tl = c.tl(); tl.add(show([s.lh[2], s.lb[2]], 0.5), 0.1); } },
-    { cap: 'The stream keeps what $x_6$ had and gains plural and past, which the next word needs.',
+    { cap: 'The row of <span class="ex">cabinet</span> keeps what it had and gains plural and past for the next word.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(show([s.lh[3], s.lb[3]], 0.5), 0.1); } },
   ],
 });
@@ -3300,7 +3334,7 @@ scene({
     s.a4 = stext(root, 'Vaswani et al. (2017), NIPS 2017, Figure 4', 1236, 66, { size: 22, k: 'dim', anchor: 'end', o: 0 });
   },
   steps: [
-    { cap: 'Each colour is one head of layer 5; many of them link <span class="ex">making</span> to <span class="ex">more difficult</span>.',
+    { cap: 'Each color is one head of layer 5; many of them link <span class="ex">making</span> to <span class="ex">more difficult</span>.',
       run(c) { const s = c.s, tl = c.tl(); tl.add(show(s.f3, 0.7), 0); tl.add(show(s.a3, 0.4), 0.4); } },
     { cap: 'This is a translation model, so its encoder has no mask: words also look at later words.',
       run(c) { const tl = c.tl(); tl.add(indicate(c.s.f3, { scale: 1.01, duration: 0.25 }), 0); } },

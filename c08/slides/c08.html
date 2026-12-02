@@ -199,9 +199,6 @@
 <section id="inside-one-head" class="slide level2 b7" data-scene="p1-qkv">
 <h2>Inside one head</h2>
 </section>
-<section id="buying-a-computer" class="slide level2 b7" data-scene="p1-buy1">
-<h2>Buying a computer</h2>
-</section>
 <section id="the-attention-pattern" class="slide level2 b7" data-scene="p1-pattern">
 <h2>The attention pattern</h2>
 </section>
@@ -214,9 +211,6 @@
 <section id="the-whole-box" class="slide level2 b7" data-scene="p1-whole">
 <h2>The whole box</h2>
 </section>
-<section id="choosing-a-computer" class="slide level2 b7" data-scene="p1-buy2">
-<h2>Choosing a computer</h2>
-</section>
 <section id="part-2-why-it-works" class="slide level2 divider dark d2" data-background-color="#161616" data-section="Why it works">
 <h2>Part 2: Why it works</h2>
 <p class="lead">Why each part of a head is there.</p>
@@ -226,7 +220,7 @@
 <ol type="1">
 <li>Why mix rows?</li>
 <li>What does <span class="math inline">AV</span> do?</li>
-<li>Where do the weights come from?</li>
+<li>Where do the attention weights come from?</li>
 <li>Why softmax and the square root?</li>
 <li>Why the mask?</li>
 <li>How do we read a pattern?</li>
@@ -241,8 +235,8 @@
 <section id="what-does-av-do" class="slide level2 b7" data-scene="p2-avg">
 <h2>What does <span class="math inline">AV</span> do?</h2>
 </section>
-<section id="where-do-the-weights-come-from" class="slide level2 b7" data-scene="p2-qk">
-<h2>Where do the weights come from?</h2>
+<section id="where-do-the-attention-weights-come-from" class="slide level2 b7" data-scene="p2-qk">
+<h2>Where do the attention weights come from?</h2>
 </section>
 <section id="why-softmax-and-the-square-root" class="slide level2 b7" data-scene="p2-soft">
 <h2>Why softmax and the square root?</h2>
@@ -290,13 +284,9 @@
      has not run yet when board.js adds the fragments. GSAP and MathJax are kept in board/lib/ so that the boards
      run without internet (board/lib/LICENSES.md); D3 and the IBM Plex fonts come from the course theme. -->
 <style>
-/* example words and the like in CMU Serif, never in IBM Plex (instructor, 1 Dec 2026); faces from the archived theme */
-@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunrm.woff') format('woff'); font-weight: 400; font-style: normal; }
-@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunbx.woff') format('woff'); font-weight: 700; font-style: normal; }
-@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunti.woff') format('woff'); font-weight: 400; font-style: italic; }
-@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunbi.woff') format('woff'); font-weight: 700; font-style: italic; }
-.reveal .ex { font-family: 'CMU Serif', serif; font-weight: 700; }
-.reveal h2 .ex { font-weight: 700; }
+/* example words in bold IBM Plex Sans, the face of the sentence (instructor, 2 Dec 2026; CMU Serif before) */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-style: normal; font-display: block; src: local("IBM Plex Sans Bold"), local("IBMPlexSans-Bold"), url("../../theme/fonts/IBMPlexSans-Bold.otf") format("opentype"); }
+.reveal .ex { font-family: var(--sans); font-weight: 700; }
 /* the questions of Part 2 */
 .reveal section.qs ol { margin: 8px 0 0 0; padding-left: 52px; }
 .reveal section.qs ol li { font-size: 30px; line-height: 44px; margin: 0 0 6px 0; color: var(--text-primary); }
@@ -307,7 +297,6 @@
 <link rel="preload" as="image" href="img/vaswani2017_fig4.png">
 <link rel="stylesheet" href="board/kit/board.css">
 <link rel="stylesheet" href="board/recap.css">
-<link rel="stylesheet" href="board/buy.css">
 <script src="../../theme/d3/d3.min.js"></script>
 <script src="board/lib/gsap.min.js"></script>
 <script>
