@@ -1,0 +1,42 @@
+/* The recap board of the attention deck (scene p0-recap, board/scenes/05-recap.js). Loaded after board/kit/board.css.
+   Every colour is a token of the board (kit/board.css) or of the theme. Lines keep their width at every scale of the
+   camera (p0-ns). */
+.reveal section[data-scene="p0-recap"] .p0-ns { vector-effect: non-scaling-stroke; }
+/* the residual stream and the wires of a block: blue, as the n x d matrices they carry */
+.reveal section[data-scene="p0-recap"] .p0-stream { fill: none; stroke: var(--blue); stroke-width: 3; }
+.reveal section[data-scene="p0-recap"] .p0-stream.p0-thick { stroke-width: 6; }
+.reveal section[data-scene="p0-recap"] .p0-wire { fill: none; stroke: var(--blue); stroke-width: 2; }
+.reveal section[data-scene="p0-recap"] .p0-wire.p0-thin { stroke-width: 1.5; }
+.reveal section[data-scene="p0-recap"] .p0-wire.p0-grey { stroke: var(--dim); }
+.reveal section[data-scene="p0-recap"] .p0-head { fill: var(--blue); stroke: none; }
+.reveal section[data-scene="p0-recap"] .p0-head.p0-greyhead { fill: var(--dim); }
+.reveal section[data-scene="p0-recap"] .p0-junc { fill: var(--bg); stroke: var(--blue); stroke-width: 2; }
+/* W_E and W_U: weights (heavy border) in grey, the colour of no other matrix of the deck; the scores they give */
+.reveal section[data-scene="p0-recap"] .p0-vw { fill: color-mix(in srgb, var(--dim) 18%, var(--bg)); stroke: var(--dim); stroke-width: 3.5; }
+.reveal section[data-scene="p0-recap"] .p0-vwchip { fill: color-mix(in srgb, var(--dim) 18%, var(--bg)); stroke: var(--dim); stroke-width: 2; }
+/* a token of the sentence, cut out */
+.reveal section[data-scene="p0-recap"] .p0-tokbox { fill: none; stroke: var(--border-strong); stroke-width: 1.5; }
+/* a row of W_E that a token picks */
+.reveal section[data-scene="p0-recap"] .p0-strip { fill: var(--blue); stroke: none; }
+.reveal section[data-scene="p0-recap"] .p0-row { stroke-width: 1.5; }
+/* the 96 blocks; block 1 opens into its frame */
+.reveal section[data-scene="p0-recap"] .p0-slab { fill: var(--layer-01); stroke: var(--border-strong); stroke-width: 1; }
+.reveal section[data-scene="p0-recap"] .p0-lit { fill: var(--blue); stroke: none; }
+.reveal section[data-scene="p0-recap"] .p0-lightbox { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+/* a lit row inside a matrix, and the border drawn over it */
+.reveal section[data-scene="p0-recap"] .p0-hot { fill: color-mix(in srgb, var(--blue) 42%, var(--bg)); stroke: none; }
+.reveal section[data-scene="p0-recap"] .p0-edgeline { fill: none; stroke: var(--blue); stroke-width: 2; }
+/* attention: a row reads earlier rows (orange, as the attention pattern in the deck) */
+.reveal section[data-scene="p0-recap"] .p0-arc { fill: none; stroke: var(--orange); stroke-width: 1.5; opacity: 0.55; }
+.reveal section[data-scene="p0-recap"] .p0-arc.p0-arcon { stroke-width: 2.5; opacity: 1; }
+.reveal section[data-scene="p0-recap"] .p0-dot { fill: var(--orange); stroke: none; }
+/* the MLP: one small network that every row goes through */
+.reveal section[data-scene="p0-recap"] .p0-edge { fill: none; stroke: var(--mark-quiet); stroke-width: 1; }
+.reveal section[data-scene="p0-recap"] .p0-edge.p0-edgeon { stroke: var(--blue); stroke-width: 1.25; }
+.reveal section[data-scene="p0-recap"] .p0-node { fill: var(--bg); stroke: var(--dim); stroke-width: 1.5; }
+.reveal section[data-scene="p0-recap"] .p0-ghost { fill: none; stroke: var(--border-strong); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.reveal section[data-scene="p0-recap"] .p0-fill { fill: color-mix(in srgb, var(--blue) 16%, var(--bg)); stroke: none; }
+/* the probabilities of a row: bars on a base line; the chosen token in ink */
+.reveal section[data-scene="p0-recap"] .p0-bar { fill: var(--border-strong); stroke: none; }
+.reveal section[data-scene="p0-recap"] .p0-bar.p0-barpk { fill: var(--fg); }
+.reveal section[data-scene="p0-recap"] .p0-base { fill: none; stroke: var(--border-strong); stroke-width: 1; }

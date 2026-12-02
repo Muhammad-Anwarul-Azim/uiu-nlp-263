@@ -1,0 +1,93 @@
+/* The boards of the deck "One attention head", inside Carbon slides. Started from c05/slides/board/kit/board.css
+   (2026-11-23) and redrawn in the Carbon look of the course theme: IBM Plex Sans for words, IBM Plex Mono for tokens
+   and numbers, square corners, thin lines. The maths is MathJax, drawn as SVG paths. Every colour is a token of
+   theme/tokens.scss. The roles:
+     ink            Gray 100    text-primary
+     labels         Gray 70     text-secondary
+     the row that looks, its query and its weights    Blue 60    interactive
+     keys           Orange 70   topic-4
+     values and what the head writes                  Teal 50    topic-6 (darkened for text)
+     a problem      Red 60      support-error          a fix   Green 50   support-success
+   The slide is 1280 x 720: title 48 to 98, board 0 to 656 (1:1, the footer band left free), the line of the build
+   612 to 648, the theme's footer below. */
+.reveal section.b7 {
+  --bg: var(--background); --fg: var(--text-primary); --dim: var(--text-secondary); --faint: var(--mark-quiet); --line: var(--border-strong);
+  --blue: var(--interactive); --orange: var(--topic-4); --red: var(--support-error); --green: var(--support-success);
+  --teal: color-mix(in srgb, var(--topic-6) 72%, var(--text-primary)); --tealmark: var(--topic-6); --purple: var(--topic-1);
+}
+.reveal section.b7 > h2 { position: relative; z-index: 1; }
+.reveal section.b7 .b7-stage { position: absolute; left: 0; top: 0; width: 1280px; height: 656px; max-width: none; max-height: none; margin: 0; display: block;
+  overflow: visible; user-select: none; -webkit-user-select: none; }
+.reveal section.b7 .b7-cap { position: absolute; left: var(--pad-side); right: var(--pad-side); bottom: calc(var(--pad-bottom) + var(--spacing-03)); margin: 0;
+  min-height: 36px; font-family: var(--sans); font-weight: var(--weight-regular); font-size: 28px; line-height: 36px; color: var(--text-primary);
+  text-wrap: pretty; transition: opacity .2s; }
+.reveal section.b7 .b7-cap.swap { opacity: 0; }
+.reveal section.b7 .b7-cap b { font-weight: var(--weight-semibold); }
+.reveal section.b7 .b7-cap .ex { font-family: var(--sans); font-weight: 700; }
+/* a Problem line is red and a Solved line green, the whole line in semibold */
+.reveal section.b7 .b7-cap.b7-bad, .reveal section.b7 .b7-cap.b7-bad .b7-problem { color: var(--support-error); font-weight: var(--weight-semibold); }
+.reveal section.b7 .b7-cap.b7-good, .reveal section.b7 .b7-cap.b7-good .b7-solved { color: var(--support-success); font-weight: var(--weight-semibold); }
+/* maths in the line is a little larger than its words, so that a subscript is not under 22 px */
+.reveal section.b7 .b7-cap mjx-container, .reveal section.b7 .b7-ask mjx-container { display: inline-block; margin: 0 .06em; font-size: 114%; }
+.reveal section.b7 .b7-cap mjx-container svg path { stroke-width: 3; }
+.reveal section.b7 .b7-ask mjx-container { font-size: 100%; }
+.reveal section.b7 .b7-pz { position: absolute; right: 104px; bottom: 22px; font-family: var(--mono); font-size: var(--size-caption); line-height: 18px;
+  color: var(--text-helper); letter-spacing: 0.16px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+html.b7-paused .reveal section.b7.present .b7-pz { opacity: 1; }
+html.print-pdf .reveal section.b7 .b7-pz { display: none; }
+.reveal section.b7 .b7-f { display: none; }
+
+/* the question card: the question alone, large, in the middle of the slide */
+.reveal section.b7 > h2, .reveal section.b7 .b7-stage { transition: opacity .35s; }
+.reveal section.b7 .b7-ask { position: absolute; left: 0; right: 0; top: 0; bottom: 64px; display: flex; align-items: center; justify-content: center; padding: 0 150px;
+  box-sizing: border-box; opacity: 0; pointer-events: none; transition: opacity .35s;
+  font-family: var(--sans); font-weight: var(--weight-light); font-size: 54px; line-height: 68px; color: var(--text-primary); text-align: center; text-wrap: balance; }
+.reveal section.b7.b7-asking .b7-ask { opacity: 1; }
+.reveal section.b7.b7-asking > h2, .reveal section.b7.b7-asking .b7-stage, .reveal section.b7.b7-asking .b7-cap { opacity: 0; }
+.reveal section.b7.b7-instant, .reveal section.b7.b7-instant * { transition: none !important; }
+
+/* ---------- board vocabulary ---------- */
+.b7-stage .k-fg, .b7-cap .k-fg { --k: var(--fg); } .b7-stage .k-dim, .b7-cap .k-dim { --k: var(--dim); }
+.b7-stage .k-faint { --k: var(--faint); } .b7-stage .k-line { --k: var(--line); }
+.b7-stage .k-blue, .b7-cap .k-blue { --k: var(--blue); } .b7-stage .k-orange, .b7-cap .k-orange { --k: var(--orange); }
+.b7-stage .k-teal, .b7-cap .k-teal { --k: var(--teal); } .b7-stage .k-purple { --k: var(--purple); }
+.b7-stage .k-red, .b7-cap .k-red { --k: var(--red); } .b7-stage .k-green, .b7-cap .k-green { --k: var(--green); }
+.b7-stage .k-white { --k: var(--text-on-color); }
+.b7-stage :is(.k-fg, .k-dim, .k-faint, .k-line, .k-blue, .k-orange, .k-teal, .k-purple, .k-red, .k-green, .k-white),
+.b7-cap :is(.k-fg, .k-dim, .k-blue, .k-orange, .k-teal, .k-red, .k-green) { color: var(--k); fill: var(--k); stroke: var(--k); }
+.reveal .b7-stage text { white-space: pre; stroke: none; fill: var(--k, var(--fg)); font-family: var(--sans); font-weight: var(--weight-regular); }
+.reveal .b7-stage text.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.reveal .b7-stage text.bn { font-family: var(--bangla); }
+.b7-stage .tex { color: var(--k, var(--fg)); }
+.b7-stage .tex path, .b7-stage .tex rect { stroke-width: 5; }
+/* a grid of cells: hairlines in the role's colour, the numbers in ink; a lit cell is tinted */
+.b7-stage .mat .cell { fill: color-mix(in srgb, var(--k) 4%, var(--bg)); stroke: color-mix(in srgb, var(--k) 42%, var(--bg)); stroke-width: 1.25;
+  transition: fill .3s, stroke .3s; }
+.b7-stage .mat .hot .cell { fill: color-mix(in srgb, var(--k) 20%, var(--bg)); stroke: var(--k); }
+.reveal .b7-stage .mat .cellg text { fill: var(--fg); }
+.b7-stage .arrow .ln { fill: none; stroke: var(--k); }
+.b7-stage .arrow .hd { fill: var(--k); stroke: none; }
+.b7-stage .ol { fill: none; stroke: var(--k, var(--blue)); stroke-width: 2; }
+.b7-stage .fillk { fill: var(--k); stroke: none; }
+.b7-stage .softk { fill: color-mix(in srgb, var(--k) 10%, var(--bg)); stroke: var(--k); stroke-width: 1.5; }
+.b7-stage .bar { fill: var(--k); stroke: none; }
+.b7-stage .track { fill: var(--track); stroke: none; }
+.b7-stage .rule { stroke: var(--border-strong); stroke-width: 1; fill: none; }
+.b7-stage .axisln { stroke: var(--dim); stroke-width: 1.5; fill: none; }
+.b7-stage .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.b7-stage .box.fill { fill: var(--layer-01); stroke: var(--layer-01); }
+.b7-stage .box.on { fill: var(--blue); stroke: var(--blue); }
+.b7-stage .box.ghost { fill: var(--bg); stroke: var(--line); stroke-dasharray: 5 4; }
+/* a cell that a row may not use */
+.b7-stage .mat .off .cell { fill: var(--layer-01); stroke: var(--border-subtle); }
+.reveal .b7-stage .mat .off text { fill: var(--text-secondary); }
+/* a cell of a pattern drawn as a picture: the fill is set by the scene from the Blue ramp */
+.b7-stage .mat .heat .cell { stroke: var(--bg); stroke-width: 2; }
+.reveal .b7-stage .mat .heat.dark text { fill: var(--text-on-color); }
+.b7-stage .sq { fill: color-mix(in srgb, var(--k) 22%, var(--bg)); stroke: var(--k); stroke-width: 1.25; }
+/* ---------- c09-attn: a matrix is one rectangle; its colour says its shape (scenes/01-shared.js) ---------- */
+.b7-stage .blkr { fill: color-mix(in srgb, var(--k) 16%, var(--bg)); stroke: var(--k); stroke-width: 2; }
+.b7-stage .blkr.wts { fill: color-mix(in srgb, var(--k) 30%, var(--bg)); stroke-width: 3.5; }
+.b7-stage .blk .mat .cell { fill: none; stroke: color-mix(in srgb, var(--k) 45%, var(--bg)); }
+.b7-stage .mat.heat .masked .cell { fill: var(--layer-01); stroke: var(--bg); }
+.b7-stage .legend text, .b7-stage .legend .tex { fill: var(--dim); color: var(--dim); }

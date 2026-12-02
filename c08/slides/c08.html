@@ -211,53 +211,8 @@
 <section id="the-whole-box" class="slide level2 b7" data-scene="p1-whole">
 <h2>The whole box</h2>
 </section>
-<section id="part-2-why-it-works" class="slide level2 divider dark d2" data-background-color="#161616" data-section="Why it works">
-<h2>Part 2: Why it works</h2>
-<p class="lead">Why each part of a head is there.</p>
-</section>
-<section id="questions" class="slide level2 qs">
-<h2>Questions</h2>
-<ol type="1">
-<li>Why mix rows?</li>
-<li>What does <span class="math inline">AV</span> do?</li>
-<li>Where do the attention weights come from?</li>
-<li>Why softmax and the square root?</li>
-<li>Why the mask?</li>
-<li>How do we read a pattern?</li>
-<li>Why three weight matrices?</li>
-<li>Why many parallel heads?</li>
-<li>Why <span class="math inline">W_O</span> and the addition?</li>
-</ol>
-</section>
-<section id="why-mix-rows" class="slide level2 b7" data-scene="p2-mix" data-section="Why it works">
-<h2>Why mix rows?</h2>
-</section>
-<section id="what-does-av-do" class="slide level2 b7" data-scene="p2-avg">
-<h2>What does <span class="math inline">AV</span> do?</h2>
-</section>
-<section id="where-do-the-attention-weights-come-from" class="slide level2 b7" data-scene="p2-qk">
-<h2>Where do the attention weights come from?</h2>
-</section>
-<section id="why-softmax-and-the-square-root" class="slide level2 b7" data-scene="p2-soft">
-<h2>Why softmax and the square root?</h2>
-</section>
-<section id="why-the-mask" class="slide level2 b7" data-scene="p3-mask" data-section="Why it works">
-<h2>Why the mask?</h2>
-</section>
-<section id="how-do-we-read-a-pattern" class="slide level2 b7" data-scene="p3-viz">
-<h2>How do we read a pattern?</h2>
-</section>
-<section id="why-three-weight-matrices" class="slide level2 b7" data-scene="p3-three">
-<h2>Why three weight matrices?</h2>
-</section>
-<section id="why-many-parallel-heads" class="slide level2 b7" data-scene="p3-many">
-<h2>Why many parallel heads?</h2>
-</section>
-<section id="why-w_o-and-the-addition" class="slide level2 b7" data-scene="p3-wo">
-<h2>Why <span class="math inline">W_O</span> and the addition?</h2>
-</section>
-<section id="part-3-by-hand" class="slide level2 divider dark d3" data-background-color="#161616" data-section="By hand">
-<h2>Part 3: By hand</h2>
+<section id="part-2-by-hand" class="slide level2 divider dark d2" data-background-color="#161616" data-section="By hand">
+<h2>Part 2: By hand</h2>
 <p class="lead">Two small heads, every number checked with pen and paper.</p>
 </section>
 <section id="example" class="slide level2 b7" data-scene="p4-x" data-section="By hand">
@@ -266,8 +221,8 @@
 <section id="q-k-and-v-by-hand" class="slide level2 b7" data-scene="p4-qkv">
 <h2><span class="math inline">Q</span>, <span class="math inline">K</span> and <span class="math inline">V</span> by hand</h2>
 </section>
-<section id="the-row-of-cabinet" class="slide level2 b7" data-scene="p4-row">
-<h2>The row of <span class="ex">cabinet</span></h2>
+<section id="the-row-of-are" class="slide level2 b7" data-scene="p4-row">
+<h2>The row of <span class="ex">are</span></h2>
 </section>
 <section id="the-second-head" class="slide level2 b7" data-scene="p4-head2">
 <h2>The second head</h2>
@@ -287,10 +242,6 @@
 /* example words in bold IBM Plex Sans, the face of the sentence (instructor, 2 Dec 2026; CMU Serif before) */
 @font-face { font-family: "IBM Plex Sans"; font-weight: 700; font-style: normal; font-display: block; src: local("IBM Plex Sans Bold"), local("IBMPlexSans-Bold"), url("../../theme/fonts/IBMPlexSans-Bold.otf") format("opentype"); }
 .reveal .ex { font-family: var(--sans); font-weight: 700; }
-/* the questions of Part 2 */
-.reveal section.qs ol { margin: 8px 0 0 0; padding-left: 52px; }
-.reveal section.qs ol li { font-size: 30px; line-height: 44px; margin: 0 0 6px 0; color: var(--text-primary); }
-.reveal section.qs ol li::marker { color: var(--interactive); font-weight: 400; }
 </style>
 <!-- images that the boards load from their scripts, named here so that the website build copies them -->
 <link rel="preload" as="image" href="img/vaswani2017_fig3.png">
