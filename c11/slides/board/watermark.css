@@ -1,0 +1,66 @@
+/* The section "Watermarking" of class 11 (c11_watermark.qmd, later c11.qmd): the styles of its own boards, on top of
+   board/kit/board.css. Color carries meaning only. Two fills: Blue 40 is a bar or a piece, Purple 20 is what a key
+   term names; Blue 60 and Purple 70 are for lines and text. Green and red are the colors of the green list and the
+   red list on these slides: Green 40 and Red 40 fill a token or a square of that list, Green 60 and Red 60 are its
+   lines and text. The theme has no tokens for Green 40, Green 60 and Red 40, so their Carbon values stand here. */
+:root, .reveal { --key: #6929c4; --key-tint: #e8daff; --wm-g40: #42be65; --wm-g60: #198038; --wm-r40: #ff8389; --wm-r60: #da1e28; }
+/* key terms are purple (instructor, 9 Dec 2026): Purple 70, semibold, in the sentence's own face */
+.reveal .key { color: var(--key); font-weight: 600; }
+/* an example word is bold IBM Plex Mono (course/style.md, rule 0) */
+.reveal .ex { font-family: var(--mono); font-weight: 700; }
+/* the lead of the section slide, a little larger than the theme's */
+.reveal section.divider .lead { font-size: 30px; line-height: 40px; }
+/* maths in a caption: at 90 % of the caption's size its digits are as tall as those of the sentence */
+.reveal section.b7 .b7-cap mjx-container { font-size: 90%; }
+
+/* a piece of a bar: Blue 40; a piece that is pointed at keeps its fill and gets a Blue 60 outline */
+.b7-stage .wpc { fill: var(--blue-40); stroke: var(--blue-60); stroke-width: 0; }
+.b7-stage .wpc.g { fill: var(--wm-g40); }
+.b7-stage .wpc.r { fill: var(--wm-r40); }
+/* a token in its box; a token of the green list or of the red list */
+.b7-stage .wbox { fill: var(--background); stroke: var(--border-strong); stroke-width: 1.5; }
+.b7-stage .wbox.g { fill: var(--wm-g40); stroke: var(--wm-g60); }
+.b7-stage .wbox.r { fill: var(--wm-r40); stroke: var(--wm-r60); }
+/* a box of plain words (hash, the loop of slide 1) and the box of the secret key */
+.b7-stage .wplain { fill: var(--layer-01); stroke: var(--border-strong); stroke-width: 1.5; }
+.b7-stage .wkeybox { fill: var(--key-tint); stroke: var(--key); stroke-width: 1.5; }
+/* what a key term names */
+.b7-stage .wkey-tint { fill: var(--key-tint); stroke: none; }
+.b7-stage .wkey-line { fill: none; stroke: var(--key); stroke-width: 2; }
+.b7-stage .wkey-line.dash { stroke-dasharray: 6 5; }
+.reveal .b7-stage text.wkey { fill: var(--key); font-weight: 600; }
+.b7-stage .tex.wkey { color: var(--key); }
+/* labels of the lists */
+.reveal .b7-stage text.wred { fill: var(--wm-r60); font-weight: 600; }
+/* a square of a text: a token whose list is known, or not */
+.b7-stage .wsq { fill: var(--mark-quiet); stroke: none; }
+.b7-stage .wsq.g { fill: var(--wm-g40); }
+.b7-stage .wsq.r { fill: var(--wm-r40); }
+/* brackets, leaders, arrows, axes */
+.b7-stage .wbr { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.b7-stage .wlead { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.b7-stage .warrow { fill: none; stroke: var(--text-secondary); stroke-width: 2; }
+.b7-stage .warrowhd { fill: var(--text-secondary); stroke: none; }
+.b7-stage .waxis { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+/* a draw: a tick that falls on a bar */
+.b7-stage .wmark { fill: none; stroke: var(--text-primary); stroke-width: 2; }
+.b7-stage .wmark.rug { stroke-width: 1.5; stroke-opacity: 0.75; }
+/* a dot on the axis of z: a text; the flagged one has a Blue 60 ring */
+.b7-stage .wdot { fill: var(--text-primary); stroke: none; }
+.b7-stage .wdot.on { fill: var(--background); stroke: var(--blue-60); stroke-width: 3.5; }
+/* slide 1: the curves of the generations, their base lines, the pages */
+.b7-stage .wcurve { fill: var(--blue-40); stroke: none; }
+.b7-stage .wcurve.key { fill: var(--key-tint); stroke: var(--key); stroke-width: 1.5; }
+.b7-stage .wbase { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.b7-stage .wpage { fill: var(--background); stroke: var(--border-strong); stroke-width: 1.5; }
+.b7-stage .wline { fill: var(--mark-quiet); stroke: none; }
+.reveal .b7-stage text.wq { font-weight: 300; }
+/* slide 2: the banknote, its lines, the rays of the light, the oval window and the mark in it */
+.b7-stage .wnote { fill: var(--layer-accent); stroke: var(--text-secondary); stroke-width: 1.5; }
+.b7-stage .wnote-in { fill: none; stroke: var(--text-secondary); stroke-width: 1; }
+.b7-stage .wnote-deco { fill: none; stroke: var(--border-strong); stroke-width: 1.25; }
+.b7-stage .wwin { fill: none; stroke: var(--border-strong); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.b7-stage .wray { fill: none; stroke: var(--border-strong); stroke-width: 2; stroke-linecap: round; }
+.b7-stage .wlily { fill: var(--key-tint); stroke: var(--key); stroke-width: 1.5; stroke-linejoin: round; }
+/* a source line */
+.reveal .b7-stage text.wsrc { fill: var(--text-secondary); }

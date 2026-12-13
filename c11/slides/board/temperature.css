@@ -1,0 +1,9 @@
+/* The three slides on temperature in the section "Decoding" of class 11 (in c11.qmd): the styles of their own boards,
+   on top of board/kit/board.css and board/decoding.css, whose bars, pieces, words, the purple of key terms (.key,
+   .dkey, .dkey-line) and the tail they use as they are. Two fills: Blue 40 is a bar or a piece, Purple 20 is what a
+   key term names (here the knob of the slider for T). Blue 60 and Purple 70 are for lines and text. */
+/* the slider for T: a Purple 70 track with its ticks, and a knob of Purple 20 with a Purple 70 ring */
+.b7-stage .tmtrack { fill: none; stroke: var(--key); stroke-width: 1.5; }
+.b7-stage .tmknob { fill: var(--key-tint); stroke: var(--key); stroke-width: 3; }
+/* the thin line that joins a kept piece to its copy */
+.b7-stage .tmjoin { fill: none; stroke: var(--border-strong); stroke-width: 1; }

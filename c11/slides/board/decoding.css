@@ -1,0 +1,52 @@
+/* The section "Decoding" of class 11 (in c11.qmd): the styles of its own boards, on top of board/kit/board.css.
+   Color carries meaning only. Two fills: Blue 40 is a bar or a piece (a probability), Purple 20 is what a key term
+   names. Blue 60 and Purple 70 are for lines and text: Blue 60 points at something (an outline, a word, a line),
+   Purple 70 is a key term and the lines of its object. Red is a wrong answer, gray what has been set aside. */
+/* key terms are purple in the class 11 deck (instructor, 9 Dec 2026): Purple 70, semibold, in the sentence's own
+   face; the object that the term names carries Purple 20 */
+.reveal { --key: #6929c4; --key-tint: #e8daff; }
+.reveal .key { color: var(--key); font-weight: 600; }
+/* an example word is bold IBM Plex Mono in this deck (course/style.md, rule 0) */
+.reveal .ex { font-family: var(--mono); font-weight: 700; }
+/* the lead of the section slide, a little larger than the theme's */
+.reveal section.divider .lead { font-size: 30px; line-height: 40px; }
+
+/* a bar of a list, which is also a piece of the line from 0 to 1: Blue 40. A bar that is pointed at gets a Blue 60
+   outline (the scene raises the width of this stroke); Blue 60 fills nothing (theme/README.md, section 9, rule 11) */
+.b7-stage .dpc { fill: var(--blue-40); stroke: var(--blue-60); stroke-width: 0; }
+.b7-stage .dpc.gray { fill: var(--mark-quiet); }
+/* the part of a line that is too fine to draw piece by piece */
+.b7-stage .dtail { stroke: none; }
+/* the leader from a thin piece down to its word */
+.b7-stage .dlead { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+/* a draw: a tick that falls on the line; the draws that have landed stand lighter, so that many can be read */
+.b7-stage .dmark { fill: none; stroke: var(--text-primary); stroke-width: 2; }
+.b7-stage .dmark.rug { stroke-width: 1.5; stroke-opacity: 0.6; }
+.b7-stage .dmark.pick { stroke: var(--blue-60); stroke-width: 3; }
+.b7-stage .dmark.pick5 { stroke-width: 3; }
+/* the number r as a line through the rows of the staircase */
+.b7-stage .drline { fill: none; stroke: var(--blue-60); stroke-width: 2; }
+/* a lit line of text: the highlight of a lit line of code */
+.b7-stage .dhl { fill: var(--highlight); stroke: none; }
+.b7-stage .dhm { fill: var(--blue-60); stroke: none; }
+/* what a key term names */
+.b7-stage .dkey-tint { fill: var(--key-tint); stroke: none; }
+.b7-stage .dkey-line { fill: none; stroke: var(--key); stroke-width: 1.5; }
+.b7-stage .dkey-line.dash { stroke-dasharray: 6 5; }
+.reveal .b7-stage text.dkey { fill: var(--key); font-weight: 600; }
+.b7-stage .tex.dkey { color: var(--key); }
+/* a bracket, a cut, the line along the tops of bars, an axis */
+.b7-stage .dbr { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.b7-stage .dcut { fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 6 5; }
+.b7-stage .dprof { fill: none; stroke: var(--text-primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.b7-stage .daxis { fill: none; stroke: var(--text-primary); stroke-width: 1.5; }
+.b7-stage .dknob { fill: var(--background); stroke: var(--blue-60); stroke-width: 3; }
+/* slide 8: the text of people is a line across the axis; a rule is a dot on it */
+.b7-stage .dhuman { fill: none; stroke: var(--text-primary); stroke-width: 2; }
+.b7-stage .ddot { fill: var(--text-primary); stroke: none; }
+.b7-stage .ddot.on { fill: var(--background); stroke: var(--blue-60); stroke-width: 3.5; }
+/* 1,000 draws: thinner and lighter, so that the line under them stays the subject */
+.b7-stage .dmark.rug.dense { stroke-width: 1; stroke-opacity: 0.5; }
+/* maths in a caption: MathJax sets its size by the x-height of the sentence, and that of IBM Plex Sans is large;
+   at this size the digits of the maths are as tall as the digits of the sentence */
+.reveal section.b7 .b7-cap mjx-container { font-size: 90%; }

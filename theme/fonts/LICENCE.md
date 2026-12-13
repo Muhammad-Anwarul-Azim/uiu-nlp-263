@@ -14,6 +14,7 @@ https://github.com/IBM/plex
 | IBMPlexSans-Bold.otf | IBM Plex Sans Bold (700): example words in a sentence (added 2026-12-02; declared by the decks that use it) |
 | IBMPlexMono-Regular.otf | IBM Plex Mono (400): text quoted from the data, code |
 | IBMPlexMono-SemiBold.otf | IBM Plex Mono SemiBold (600) |
+| IBMPlexMono-Bold.otf | IBM Plex Mono Bold (700): example words in a sentence (added 2026-12-09, from the installed font) |
 
 `theme/fonts.html` declares them with `@font-face`, trying the installed font first
 (`local()`), then these files. Bangla uses the macOS font Kohinoor Bangla (a sans that pairs
