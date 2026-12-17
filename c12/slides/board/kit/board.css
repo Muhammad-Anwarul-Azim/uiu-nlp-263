@@ -1,0 +1,220 @@
+/* The boards of the deck "Mechanistic interpretability" (c-interp, T-121), copied on 2026-12-15 from the class 11 deck
+   (c11-generating-text/slides/board/kit/board.css); the block styles of the attention deck and the rules of the four
+   pictures (scenes/05-shared.js) are added in the last two sections. The class 11 deck was copied on 2026-12-09 from c11-generate/slides/board/kit/, inside Carbon slides. Started from c05/slides/board/kit/board.css
+   (2026-11-23) and redrawn in the Carbon look of the course theme: IBM Plex Sans for words, IBM Plex Mono for tokens
+   and numbers, square corners, thin lines. The maths is MathJax, drawn as SVG paths. Every colour is a token of
+   theme/tokens.scss. The roles:
+     ink            Gray 100    text-primary
+     labels         Gray 70     text-secondary
+     the row that looks, its query and its weights    Blue 60    interactive
+     keys           Orange 70   topic-4
+     values and what the head writes                  Teal 50    topic-6 (darkened for text)
+     a problem      Red 60      support-error          a fix   Green 50   support-success
+   The slide is 1280 x 720: title 48 to 98, board 0 to 656 (1:1, the footer band left free), the line of the build
+   612 to 648, the theme's footer below. */
+.reveal section.b7 {
+  --bg: var(--background); --fg: var(--text-primary); --dim: var(--text-secondary); --faint: var(--mark-quiet); --line: var(--border-strong);
+  --blue: var(--interactive); --orange: var(--topic-4); --red: var(--support-error); --green: var(--support-success);
+  --teal: color-mix(in srgb, var(--topic-6) 72%, var(--text-primary)); --tealmark: var(--topic-6); --purple: var(--topic-1);
+}
+.reveal section.b7 > h2 { position: relative; z-index: 1; }
+.reveal section.b7 .b7-stage { position: absolute; left: 0; top: 0; width: 1280px; height: 656px; max-width: none; max-height: none; margin: 0; display: block;
+  overflow: visible; user-select: none; -webkit-user-select: none; }
+.reveal section.b7 .b7-cap { position: absolute; left: var(--pad-side); right: var(--pad-side); bottom: calc(var(--pad-bottom) + var(--spacing-03)); margin: 0;
+  min-height: 36px; font-family: var(--sans); font-weight: var(--weight-regular); font-size: 28px; line-height: 36px; color: var(--text-primary);
+  text-wrap: pretty; transition: opacity .2s; }
+.reveal section.b7 .b7-cap.swap { opacity: 0; }
+.reveal section.b7 .b7-cap b { font-weight: var(--weight-semibold); }
+/* a Problem line is red and a Solved line green, the whole line in semibold */
+.reveal section.b7 .b7-cap.b7-bad, .reveal section.b7 .b7-cap.b7-bad .b7-problem { color: var(--support-error); font-weight: var(--weight-semibold); }
+.reveal section.b7 .b7-cap.b7-good, .reveal section.b7 .b7-cap.b7-good .b7-solved { color: var(--support-success); font-weight: var(--weight-semibold); }
+/* maths in the line is a little larger than its words, so that a subscript is not under 22 px */
+.reveal section.b7 .b7-cap mjx-container, .reveal section.b7 .b7-ask mjx-container { display: inline-block; margin: 0 .06em; font-size: 114%; }
+.reveal section.b7 .b7-cap mjx-container svg path { stroke-width: 3; }
+.reveal section.b7 .b7-ask mjx-container { font-size: 100%; }
+.reveal section.b7 .b7-pz { position: absolute; right: 104px; bottom: 22px; font-family: var(--mono); font-size: 22px; line-height: 28px;
+  color: var(--text-helper); letter-spacing: 0.16px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+html.b7-paused .reveal section.b7.present .b7-pz { opacity: 1; }
+html.print-pdf .reveal section.b7 .b7-pz { display: none; }
+.reveal section.b7 .b7-f { display: none; }
+
+/* the question card: the question alone, large, in the middle of the slide */
+.reveal section.b7 > h2, .reveal section.b7 .b7-stage { transition: opacity .35s; }
+.reveal section.b7 .b7-ask { position: absolute; left: 0; right: 0; top: 0; bottom: 64px; display: flex; align-items: center; justify-content: center; padding: 0 150px;
+  box-sizing: border-box; opacity: 0; pointer-events: none; transition: opacity .35s;
+  font-family: var(--sans); font-weight: var(--weight-light); font-size: 54px; line-height: 68px; color: var(--text-primary); text-align: center; text-wrap: balance; }
+.reveal section.b7.b7-asking .b7-ask { opacity: 1; }
+.reveal section.b7.b7-asking > h2, .reveal section.b7.b7-asking .b7-stage, .reveal section.b7.b7-asking .b7-cap { opacity: 0; }
+.reveal section.b7.b7-instant, .reveal section.b7.b7-instant * { transition: none !important; }
+
+/* ---------- board vocabulary ---------- */
+.b7-stage .k-fg, .b7-cap .k-fg { --k: var(--fg); } .b7-stage .k-dim, .b7-cap .k-dim { --k: var(--dim); }
+.b7-stage .k-faint { --k: var(--faint); } .b7-stage .k-line { --k: var(--line); }
+.b7-stage .k-blue, .b7-cap .k-blue { --k: var(--blue); } .b7-stage .k-orange, .b7-cap .k-orange { --k: var(--orange); }
+.b7-stage .k-teal, .b7-cap .k-teal { --k: var(--teal); } .b7-stage .k-purple { --k: var(--purple); }
+.b7-stage .k-red, .b7-cap .k-red { --k: var(--red); } .b7-stage .k-green, .b7-cap .k-green { --k: var(--green); }
+.b7-stage .k-white { --k: var(--text-on-color); }
+.b7-stage :is(.k-fg, .k-dim, .k-faint, .k-line, .k-blue, .k-orange, .k-teal, .k-purple, .k-red, .k-green, .k-white),
+.b7-cap :is(.k-fg, .k-dim, .k-blue, .k-orange, .k-teal, .k-red, .k-green) { color: var(--k); fill: var(--k); stroke: var(--k); }
+.reveal .b7-stage text { white-space: pre; stroke: none; fill: var(--k, var(--fg)); font-family: var(--sans); font-weight: var(--weight-regular); }
+.reveal .b7-stage text.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.reveal .b7-stage text.bn { font-family: var(--bangla); }
+.b7-stage .tex { color: var(--k, var(--fg)); }
+.b7-stage .tex path, .b7-stage .tex rect { stroke-width: 5; }
+/* a grid of cells: hairlines in the role's colour, the numbers in ink; a lit cell is tinted */
+.b7-stage .mat .cell { fill: color-mix(in srgb, var(--k) 4%, var(--bg)); stroke: color-mix(in srgb, var(--k) 42%, var(--bg)); stroke-width: 1.25;
+  transition: fill .3s, stroke .3s; }
+.b7-stage .mat .hot .cell { fill: color-mix(in srgb, var(--k) 20%, var(--bg)); stroke: var(--k); }
+.reveal .b7-stage .mat .cellg text { fill: var(--fg); }
+.b7-stage .arrow .ln { fill: none; stroke: var(--k); }
+.b7-stage .arrow .hd { fill: var(--k); stroke: none; }
+.b7-stage .ol { fill: none; stroke: var(--k, var(--blue)); stroke-width: 2; }
+.b7-stage .fillk { fill: var(--k); stroke: none; }
+.b7-stage .softk { fill: color-mix(in srgb, var(--k) 10%, var(--bg)); stroke: var(--k); stroke-width: 1.5; }
+.b7-stage .bar { fill: var(--k); stroke: none; }
+.b7-stage .track { fill: var(--track); stroke: none; }
+.b7-stage .rule { stroke: var(--border-strong); stroke-width: 1; fill: none; }
+.b7-stage .axisln { stroke: var(--dim); stroke-width: 1.5; fill: none; }
+.b7-stage .box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+.b7-stage .box.fill { fill: var(--layer-01); stroke: var(--layer-01); }
+.b7-stage .box.on { fill: var(--blue); stroke: var(--blue); }
+.b7-stage .box.ghost { fill: var(--bg); stroke: var(--line); stroke-dasharray: 5 4; }
+/* a cell that a row may not use */
+.b7-stage .mat .off .cell { fill: var(--layer-01); stroke: var(--border-subtle); }
+.reveal .b7-stage .mat .off text { fill: var(--text-secondary); }
+/* a cell of a pattern drawn as a picture: the fill is set by the scene from the Blue ramp */
+.b7-stage .mat .heat .cell { stroke: var(--bg); stroke-width: 2; }
+.reveal .b7-stage .mat .heat.dark text { fill: var(--text-on-color); }
+.b7-stage .sq { fill: color-mix(in srgb, var(--k) 22%, var(--bg)); stroke: var(--k); stroke-width: 1.25; }
+
+/* ---------- added for deck 11 ---------- */
+/* a token in a box: the border takes the colour of its role when it has one */
+.b7-stage :is(.k-blue, .k-red, .k-green, .k-teal, .k-orange) > rect.box { stroke: var(--k); }
+/* a piece of the line from 0 to 1, lit by a random number */
+.b7-stage rect.box.pick { fill: var(--highlight); stroke: var(--blue); }
+/* a number over a line: a ring of the page colour around its letters keeps it legible */
+.reveal .b7-stage text.halo { paint-order: stroke; stroke: var(--bg); stroke-width: 6px; stroke-linejoin: round; }
+
+/* ---------- added for the class 11 deck, "Generating text" (2026-12-09) ---------- */
+/* an example word is bold IBM Plex Mono, in the caption and on the board (course/style.md, rule 0) */
+.reveal section.b7 .b7-cap .ex { font-family: var(--mono); font-weight: 700; }
+/* a slide whose captions run from one line to three: the caption starts on the same line at every build */
+.reveal section.b7.cap-top .b7-cap { bottom: auto; top: 548px; }
+/* a term of the caption that glows together with the board and stays marked; the scene drives the two variables */
+.reveal section.b7 .b7-cap { --term-glow: 0; --term-mark: 0; }
+.reveal section.b7 .b7-cap .term { padding: 0 .14em; margin: 0 -.14em;
+  background-color: color-mix(in srgb, var(--highlight) calc(var(--term-mark) * 100%), transparent);
+  box-shadow: 0 0 calc(var(--term-glow) * 20px) calc(var(--term-glow) * 3px) color-mix(in srgb, var(--blue-60) calc(var(--term-glow) * 55%), transparent); }
+/* the prompt: the field in which it is typed, the caret, a token in its box */
+.b7-stage .fieldbg { fill: var(--layer-01); stroke: none; }
+.b7-stage .fieldln { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+.b7-stage .caret { fill: var(--blue); stroke: none; }
+.b7-stage .pbox { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+/* a number of a vector or of a row of the table, drawn as a cell without its digits */
+.b7-stage .vc { stroke: var(--bg); stroke-width: 2; }
+/* the stack of layers: thin ribs on the page colour, and the light that travels through them */
+.b7-stage .stack-bg { fill: var(--bg); stroke: none; }
+.b7-stage .rib { fill: var(--border-strong); stroke: none; }
+.b7-stage .stack-glow { fill: var(--blue-40); stroke: none; filter: blur(9px); }
+.b7-stage .kvbox { fill: var(--layer-01); stroke: var(--line); stroke-width: 1.5; }
+/* the row that is pointed at: a mark and a glow */
+.b7-stage .rowmark { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+.b7-stage .rowglow { fill: none; stroke: var(--blue); stroke-width: 7; filter: blur(7px); }
+.b7-stage .barglow { fill: var(--blue); stroke: none; filter: blur(8px); }
+/* a probability as a bar; the tokens too small to draw one by one are hatched */
+.b7-stage .pbar { fill: var(--blue-40); stroke: none; }
+.b7-stage .vdot { fill: var(--text-secondary); stroke: none; }
+.b7-stage .route { fill: none; stroke: var(--blue); stroke-width: 1.75; }
+.b7-stage .routehd { fill: var(--blue); stroke: none; }
+/* the Python loop: nearly monochrome, as the theme sets code; a lit line has Blue 20 behind it and a Blue 60 mark */
+.reveal .b7-stage text.code tspan.c-kw { font-weight: var(--weight-semibold); }
+.reveal .b7-stage text.code tspan.c-num { fill: var(--text-secondary); }
+.reveal .b7-stage text.code tspan.c-com { fill: var(--text-helper); }
+.b7-stage .chl { fill: var(--highlight); stroke: none; opacity: 0; transition: opacity .1s; }
+.b7-stage .cmk { fill: var(--blue); stroke: none; opacity: 0; transition: opacity .1s; }
+.b7-stage .cline.on .chl, .b7-stage .cline.on .cmk { opacity: 1; }
+.b7-stage .cspan { fill: var(--highlight); stroke: var(--blue); stroke-width: 1.5; }
+.b7-stage .watchbox { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1; }
+/* the small matrix and table beside the stack, one strip for each token */
+.b7-stage .mrow { fill: var(--mark-quiet); stroke: none; }
+.b7-stage .mrow.last { fill: var(--blue); }
+/* the window of the model as a queue */
+.b7-stage .qframe { fill: none; stroke: var(--fg); stroke-width: 2; }
+.b7-stage .qcell { fill: var(--layer-01); stroke: var(--line); stroke-width: 1.5; }
+.b7-stage .qcell.new { fill: var(--highlight); stroke: var(--blue); }
+/* the cycle of the last build */
+.reveal .b7-stage text.cyc { font-weight: var(--weight-light); }
+.b7-stage .cycarc { fill: none; stroke: var(--blue); stroke-width: 2.5; }
+.b7-stage .cychd { fill: var(--blue); stroke: none; }
+
+
+/* ---------- from the attention deck (c09-attn-mango/slides/board/kit/board.css): a matrix is one rectangle; its colour
+   says its shape (scenes/05-shared.js) ---------- */
+.b7-stage .blkr { fill: color-mix(in srgb, var(--k) 16%, var(--bg)); stroke: var(--k); stroke-width: 2; }
+.b7-stage .blkr.wts { fill: color-mix(in srgb, var(--k) 30%, var(--bg)); stroke-width: 3.5; }
+.b7-stage .blk .mat .cell { fill: none; stroke: color-mix(in srgb, var(--k) 45%, var(--bg)); }
+.b7-stage .mat.heat .masked .cell { fill: var(--layer-01); stroke: var(--bg); }
+.b7-stage .legend text, .b7-stage .legend .tex { fill: var(--dim); color: var(--dim); }
+
+/* ---------- the deck "Mechanistic interpretability" (2026-12-15) ---------- */
+/* the key term of a caption is Purple 70, semibold; the object it names takes the Purple 20 tint, or a Purple 70 frame
+   when it is a matrix whose colour gives its shape (course/style.md, rule 0; theme/README.md section 9, rule 11) */
+.reveal { --key: #6929c4; --key-tint: #e8daff; }
+.reveal .key { color: var(--key); font-weight: 600; }
+.reveal section.b7 .b7-cap .key { color: var(--key); font-weight: 600; }
+.b7-stage .keytint { fill: var(--key-tint); stroke: none; }
+.b7-stage .keyframe { fill: none; stroke: var(--key); stroke-width: 2.5; }
+.b7-stage .k-key { --k: var(--key); }
+/* the colour of W_E and W_U (|V| x d and d x |V|) */
+.reveal section.b7 { --magenta: var(--topic-2); --gray: var(--mark-context); --gray-quiet: var(--mark-quiet); }
+.b7-stage .k-magenta { --k: var(--magenta); color: var(--k); fill: var(--k); stroke: var(--k); }
+.b7-stage .k-gray { --k: var(--gray); }
+/* an example word on the board: bold IBM Plex Mono */
+.reveal .b7-stage text.ex, .reveal .b7-stage tspan.ex { font-family: var(--mono); font-weight: 700; }
+/* the map: a rail is the residual stream of one token; the corrupted run is gray */
+.b7-stage .rail { fill: none; stroke: var(--blue-40); stroke-width: 6; }
+.b7-stage .rail.gray { stroke: var(--gray-quiet); }
+.b7-stage .rail.on { stroke: var(--blue); }
+.b7-stage .map.gray .tok .box { stroke: var(--gray); }
+.b7-stage .mbox .box { fill: var(--bg); stroke: var(--k); stroke-width: 1.5; }
+.b7-stage .mbox.lit .box { fill: var(--key-tint); }
+.b7-stage .mbox .feat { fill: var(--bg); stroke: var(--k); stroke-width: 1.5; }
+.b7-stage .mbox .feat.on { fill: var(--blue-40); stroke: var(--blue); }
+.b7-stage .wire .wl { fill: none; stroke: var(--k); stroke-width: 1.5; }
+.b7-stage .wire.on .wl { stroke-width: 3; }
+.b7-stage .wire .wdot { fill: var(--k); stroke: none; }
+.b7-stage .wire.on .wdot { fill: var(--blue-40); stroke: var(--blue); stroke-width: 1.5; }
+.b7-stage .wire .pluso { fill: var(--bg); stroke: var(--k); stroke-width: 1.5; }
+.b7-stage .wire.on .pluso { stroke-width: 2.5; }
+.b7-stage .stack .stackneck { fill: none; stroke: var(--blue-40); stroke-width: 2; }
+.b7-stage .stripe rect { fill: var(--blue-40); stroke: none; }
+.b7-stage .stripe.k-key rect { fill: var(--key-tint); stroke: var(--key); stroke-width: 1.5; }
+.b7-stage .stripe.k-gray rect { fill: var(--gray-quiet); }
+.b7-stage .tap .tapring { fill: var(--bg); stroke: var(--k); stroke-width: 2.5; }
+.b7-stage .piece rect { fill: var(--blue-40); stroke: var(--blue); stroke-width: 2; }
+/* the plane */
+.b7-stage .pl-axis { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.b7-stage .pl-axhd { fill: var(--line); stroke: none; }
+.b7-stage .pl-qr { fill: var(--layer-01); stroke: none; }
+.b7-stage .pl-perp { fill: none; stroke: var(--dim); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.b7-stage .pl-bar { fill: none; stroke: var(--blue-40); stroke-width: 10; stroke-linecap: butt; }
+.b7-stage .pl-bar.neg { stroke: color-mix(in srgb, var(--orange) 55%, var(--bg)); }
+/* a point or a cloud in the colour of what is pointed at is filled Blue 40 (Blue 60 is for lines and text) */
+.b7-stage :is(.pl-pt, .pl-cloud).k-blue .fillk { fill: var(--blue-40); }
+.b7-stage :is(.pl-pt, .pl-cloud).k-key .fillk { fill: var(--key-tint); stroke: var(--key); stroke-width: 1.5; }
+.b7-stage .pl-line { fill: none; stroke: var(--k); stroke-width: 2; }
+/* the head grid: positive blue, negative orange, zero white */
+.b7-stage .hg-cell { fill: var(--bg); stroke: var(--border-subtle); stroke-width: 1; }
+.b7-stage .hg-fill { stroke: none; }
+.b7-stage .hg-scaleframe { fill: none; stroke: var(--border-subtle); stroke-width: 1; }
+.b7-stage .hg-ring { fill: none; stroke: var(--k); stroke-width: 2; }
+.b7-stage .hg-flier { stroke: var(--line); stroke-width: 1; }
+/* a bar of a signed value (hbar9) */
+.b7-stage .hbar { fill: var(--blue-40); stroke: none; }
+.b7-stage .hbar.neg { fill: color-mix(in srgb, var(--orange) 55%, var(--bg)); }
+/* the meter */
+.b7-stage .meter .mt-bar { fill: var(--blue-40); stroke: none; }
+.b7-stage .meter .mt-bar.neg { fill: color-mix(in srgb, var(--orange) 55%, var(--bg)); }
+.b7-stage .meter .mt-zero { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .meter .mt-mark { fill: none; stroke: var(--dim); stroke-width: 2; stroke-dasharray: 3 3; }
+.b7-stage .meter.gray .mt-bar { fill: var(--gray-quiet); }

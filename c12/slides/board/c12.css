@@ -1,0 +1,46 @@
+/* The class 12 deck, "Prompting a model": what its boards add to kit/board.css. Two colors carry the class: a positive
+   review is Blue 40 and a negative one is Orange 30; every other token is Gray 20. */
+.reveal section.b7 { --pos: var(--blue-40); --neg: #ffb784; --oth: var(--layer-accent); }
+.reveal section.b7.cap-top .b7-cap { top: 564px; }
+/* the theme has a class .swap of its own (an inline grid); a caption that fades out must keep its lines */
+.reveal section.b7 .b7-cap.swap { display: block; }
+.b7-stage .pos { fill: var(--pos); stroke: none; }
+.b7-stage .neg { fill: var(--neg); stroke: none; }
+.b7-stage .oth { fill: var(--oth); stroke: none; }
+/* a document: a white page with a folded corner */
+.b7-stage .pg { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; transition: fill .3s; }
+.b7-stage .pg.key { fill: color-mix(in srgb, var(--key-tint) 55%, var(--bg)); stroke: var(--key); }
+.b7-stage .pgfold { fill: var(--layer-01); stroke: var(--border-strong); stroke-width: 1.5; stroke-linejoin: round; }
+.b7-stage .pgline { fill: var(--mark-quiet); stroke: none; }
+.b7-stage .pgline.made { fill: var(--blue-40); }
+/* a highlight behind a word of a page */
+.b7-stage .hl { fill: var(--highlight); stroke: none; }
+.b7-stage .hl.key { fill: var(--key-tint); }
+.b7-stage .hl.bad { fill: color-mix(in srgb, var(--support-error) 16%, var(--bg)); }
+/* a review on a card */
+.b7-stage .card { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; transition: fill .4s; }
+.b7-stage .card.pos1 { fill: color-mix(in srgb, var(--pos) 34%, var(--bg)); stroke: var(--blue-40); }
+.b7-stage .card.neg1 { fill: color-mix(in srgb, var(--neg) 46%, var(--bg)); stroke: #eb6200; }
+/* the model: a closed box with thin layers */
+.b7-stage .mdl { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .mrib { fill: var(--border-subtle); stroke: none; }
+.b7-stage .mglow { fill: var(--blue-40); stroke: none; opacity: 0; filter: blur(8px); }
+/* a token as a small square (the cost), a weight as a square */
+.b7-stage .tkq { fill: var(--mark-quiet); stroke: var(--bg); stroke-width: 2; }
+.b7-stage .tkq.new { fill: var(--blue-40); }
+.b7-stage .wcell { stroke: var(--bg); stroke-width: 2; }
+/* a message of a chat */
+.b7-stage .bub { fill: var(--layer-01); stroke: none; }
+.b7-stage .bub.sys { fill: color-mix(in srgb, var(--key-tint) 60%, var(--bg)); }
+.b7-stage .bub.me { fill: var(--highlight); }
+.b7-stage .chart { fill: none; stroke: var(--k); stroke-width: 3; stroke-linejoin: round; }
+.b7-stage .gridln { stroke: var(--border-subtle); stroke-width: 1; fill: none; }
+.b7-stage .shape { fill: none; stroke: var(--fg); stroke-width: 2.5; }
+.reveal .b7-stage text.ex.bn { font-family: var(--bangla); font-weight: 700; }
+/* the labels circle and square of an invented task: Teal 30 and Magenta 30 */
+.b7-stage .shp { --pos: #3ddbd9; --neg: #ffafd2; }
+/* a token in a box, and an arc of attention */
+.b7-stage .tkb { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; transition: fill .3s; }
+.b7-stage .tkb.hot { fill: var(--highlight); stroke: var(--blue-60); }
+.b7-stage .tkb.key { fill: var(--key-tint); stroke: var(--key); }
+.b7-stage .arc { fill: none; stroke: var(--blue-60); stroke-width: 3; stroke-linecap: round; }
