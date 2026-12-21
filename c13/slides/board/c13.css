@@ -1,0 +1,43 @@
+/* The class 13 deck, "Pre-training and scaling laws": what its boards add to kit/board.css (PLAN.md, section 4).
+   Bars and pieces are Blue 40; what a sentence points at gets a Blue 60 outline of 2 px; the object that a key term
+   names carries the Purple 20 tint; Gray 20 is the rest of a bar and Gray 10 a removed tile; gray text is the kit's
+   dim. The scenes animate fills with the same tokens (scenes/05-shared.js, C). No transitions here: every change is a
+   GSAP tween, so that a build stepped back to ends in the state in which it was played. */
+.reveal section.b7.cap-top .b7-cap { top: 564px; }
+/* the theme has a class .swap of its own (an inline grid); a caption that fades out must keep its lines */
+.reveal section.b7 .b7-cap.swap { display: block; }
+/* example text in Bangla: the Bangla face, bold */
+.reveal .b7-stage text.ex.bn { font-family: var(--bangla); font-weight: 700; }
+/* a page with a folded corner */
+.b7-stage .pg { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
+.b7-stage .pgfold { fill: var(--layer-01); stroke: var(--border-strong); stroke-width: 1.5; stroke-linejoin: round; }
+.b7-stage .hl13 { fill: var(--highlight); stroke: none; }
+.b7-stage .hl13.key { fill: var(--key-tint); }
+/* the strip of the crawl: a tile in, looked at (the outline), removed (Gray 10, Gray 30), tinted (Purple 20) */
+.b7-stage .tl13 { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+.b7-stage .look13 { fill: none; stroke: var(--blue-60); stroke-width: 2; }
+/* the pieces of a bar, a strip, a ruler: the scene sets the fill */
+.b7-stage .lbp { stroke: none; }
+.b7-stage .mark13 { fill: var(--blue-60); stroke: none; }
+/* a hairline of a table, a dashed curve */
+.b7-stage .hair13 { fill: none; stroke: var(--mark-quiet); stroke-width: 1; }
+.b7-stage .dash13 { fill: none; stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 6 5; }
+/* a box with centered lines, a chip of a word pair, a card */
+.b7-stage .bx13 { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+.b7-stage .chipb13 { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1; }
+.b7-stage .card { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.5; }
+/* the run: its rectangles and its two bars */
+.b7-stage .run13b { fill: var(--blue-40); stroke: none; }
+/* the chart: a black line, Blue 40 dots, an open Blue 60 circle */
+.b7-stage .cline13 { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .dotc13 { fill: var(--blue-40); stroke: none; }
+.b7-stage .ring13 { fill: none; stroke: var(--blue-60); stroke-width: 2; }
+/* the table of hash numbers: no cell borders */
+.b7-stage .htab13 .mat .cell, .b7-stage .htab13 .mat .hot .cell { fill: none; stroke: none; }
+.b7-stage .band13 { fill: var(--key-tint); stroke: none; }
+.b7-stage .gray13 { fill: var(--layer-accent); stroke: none; }
+/* the grids of p4-flop: white cells with a black hairline, as the boxes of the sketch flop.svg */
+.b7-stage .flop13 .mat .cell { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+
+/* the question card: an example word is bold IBM Plex Mono, a little smaller than the light words around it */
+.reveal section.b7 .b7-ask .ex { font-family: var(--mono); font-weight: 700; font-size: 0.85em; white-space: nowrap; }
