@@ -203,14 +203,16 @@ footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,2
 <style>
 .back{display:inline-flex;align-items:center;gap:10px;margin:0 0 6px;font-size:15px;line-height:22.5px}
 .back:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:2px}
+.hero{position:relative}
+.btn,.btn:visited{position:absolute;right:20px;bottom:48px;display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:5px;font-weight:600;color:var(--white);background:var(--slate);text-decoration:none}.btn:hover{background:var(--teal);color:var(--white)}
 .ct{border-top:1px solid var(--line)}
 .ct>section{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 40px;padding:24px 0;border-bottom:1px solid var(--line)}
 .ct h3{font-size:20px;line-height:30px}
 .ct p{margin:0;max-width:38em}.ct p+p{margin-top:10px}
 .ct ol{margin:0;padding:0 0 0 1.3em;max-width:38em}.ct ol li{margin:0 0 6px;padding-left:4px}.ct ol li:last-child{margin:0}
 .files{list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;margin:14px 0 0;padding:0}
-@media(max-width:860px){.ct>section{grid-template-columns:1fr;gap:6px 0;padding:20px 0}.files{gap:8px 24px}}
-@media print{.back{display:none}}
+@media(max-width:860px){.btn,.btn:visited{position:static;margin-top:24px}.ct>section{grid-template-columns:1fr;gap:6px 0;padding:20px 0}.files{gap:8px 24px}}
+@media print{.back,.btn{display:none}}
 </style>
 </head>
 <body>
@@ -223,6 +225,7 @@ footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,2
   <h1>Term paper</h1>
   <p class="course">CSE&nbsp;4811 / DS&nbsp;4213, Fall&nbsp;2026</p>
   <p class="lead">The term paper is 30 marks. Each group reproduces a published result and reports it in four pages in the NeurIPS format.</p>
+  <a class="btn" href="../queue/">Job queue</a>
 </div></div>
 <div class="page">
 <h2 class="sh" id="task1">Task 1</h2>

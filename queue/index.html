@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The job queue page of the course server. It takes the style, header and footer of the course website at the
+     three site: markers, as src/term-paper/ does. It reads public files at DATA_URL, written on the server: status.json for
+     everybody, and gNN.json with the details of one group, which are encrypted and are opened here, in the browser, with
+     the group's password. The password is sent nowhere. -->
+<title>Job queue, Natural Language Processing, UIU, Fall 2026</title>
+<meta name="description" content="The jobs of the term paper groups on the course server: running, waiting and finished.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F4858">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="preload" href="../fonts/open-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/open-sans-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--orange:#F68B1F;--grey:#6b6560;--slate:#2F4858;--teal:#2c5d73;--ink:#160c0c;--text:#415462;--band:#F3F0EC;--cream:#FFFBF6;--rust:#994D33;
+  --purple:#865994;--navy:#485680;--light:#ebebeb;--line:#dcd7d0;--white:#fff;
+  --oct:var(--rust);--nov:var(--teal);--dec:var(--purple);--jan:var(--navy);
+  --sans:"Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);font-size:20px;line-height:30px;-webkit-font-smoothing:antialiased}
+a{color:var(--teal);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--slate);outline-offset:2px}.bar :focus-visible,footer :focus-visible{outline-color:var(--white)}
+h1,h2,h3{margin:0;font-weight:700;color:var(--ink)}
+h1,h2,h3,h4{text-wrap:balance}p,li{text-wrap:pretty}
+img{display:block}
+.page{max-width:1170px;margin:0 auto;padding:0 20px}
+
+.bar{background:var(--slate);color:var(--white)}
+.bar .page{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--white);font-size:15px;line-height:18px;font-weight:700}
+.brand img{width:44px;height:44px;object-fit:contain}
+.brand small{display:block;font-size:15px;font-weight:400}
+.nav{display:flex;gap:4px;font-size:15px;line-height:18px}
+.nav a{color:var(--white);font-weight:500;padding:10px;border-radius:5px}.nav a:hover{background:rgba(255,255,255,.2);text-decoration:none}
+
+.band{background:var(--band);padding:40px 0}
+.hero h1{font-size:44px;line-height:66px}
+.hero .course{margin:0;font-size:25px;line-height:37.5px;font-weight:500}
+.teacher{display:flex;align-items:center;gap:20px;margin:20px 0 0}
+.teacher img{width:80px;height:80px;border-radius:50%;border:3px solid var(--orange);object-fit:cover;flex:0 0 auto}
+.teacher b{font-weight:700}.teacher b a{color:inherit;text-decoration:none}.teacher b a:hover{text-decoration:underline}.teacher>a{flex:0 0 auto;display:block}
+.hero .lead{margin:20px 0 0;max-width:38em}
+.spec{margin:30px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec .c{padding:20px 24px 20px 0}.spec .c:nth-child(n+5){border-top:1px solid var(--line)}
+.spec .c:not(:nth-child(4n+1)){border-left:1px solid var(--line);padding-left:24px}
+.spec .k{display:block;font-size:15px;line-height:22.5px;font-weight:700}.spec p{margin:2px 0 0}
+
+.sh{font-size:30px;line-height:45px;margin:60px 0 20px}
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:0 30px}
+.score .b{height:5px;border-radius:3px;background:var(--light)}.score .b i{display:block;height:100%;border-radius:3px;background:var(--orange)}
+.score .v{font-size:44px;line-height:66px;font-weight:700;margin-top:10px}
+.score .l{font-weight:600}
+.score p{margin:4px 0 0;font-size:15px;line-height:22.5px;font-weight:500;color:var(--text)}
+/* an item with its own page, src/NAME/index.html, is an a.c element that links to NAME/ (README.md) */
+.score a.c{display:block;margin:-12px -14px;padding:12px 14px;border-radius:5px;color:var(--ink);font-weight:inherit}
+.score a.c:hover{background:rgba(47,72,88,.06);text-decoration:none}.score a.c .l{color:var(--teal)}.score a.c:hover .l{text-decoration:underline}
+.score .go{display:inline-block;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 0 2px 8px}
+
+.shrow{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:60px 0 20px}.shrow h2{font-size:30px;line-height:45px;margin:0}
+.tools{display:flex;align-items:center;gap:20px}.sw{display:flex;gap:6px}
+.xall{font:inherit;font-size:15px;line-height:18px;font-weight:600;color:var(--teal);background:none;border:0;padding:0;height:44px;cursor:pointer;white-space:nowrap}.xall:hover{text-decoration:underline}
+.sw button{font:inherit;font-size:15px;line-height:18px;font-weight:600;background:var(--white);color:var(--text);border:1px solid var(--line);border-radius:5px;height:44px;padding:0 16px;cursor:pointer;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.sw button:hover{border-color:var(--slate)}.sw button.on{background:var(--slate);color:var(--white);border-color:var(--slate)}
+.chk{display:none;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 2px 0}
+.sw button.on .chk{display:inline-block}
+
+
+.line{position:relative;padding:20px 30px 20px 240px;background:var(--band);border-radius:5px}
+.line:before{content:"";position:absolute;left:200px;top:36px;bottom:36px;width:4px;border-radius:2px;background:var(--line)}
+.line .prog{position:absolute;left:200px;top:36px;width:4px;border-radius:2px;background:var(--orange)}
+.part{position:relative;padding:16px 0 10px}
+.part h3{position:absolute;left:-210px;width:160px;top:22px;font-size:15px;line-height:22.5px;font-weight:700}
+.part h3 .pn{display:block;font-weight:400;color:var(--text)}
+.part ol{list-style:none;margin:0;padding:0}
+.st{position:relative;border-radius:5px}
+.st .hd{display:grid;grid-template-columns:36px minmax(0,1fr) 170px 24px;gap:0 24px;align-items:start;padding:20px 20px;cursor:pointer;border-radius:5px;outline:none;-webkit-tap-highlight-color:transparent}
+.st .hd:hover{background:rgba(47,72,88,.06)}.st .hd:focus-visible{box-shadow:inset 0 0 0 2px var(--slate)}
+.st .chev{width:11px;height:11px;border:solid var(--text);border-width:0 2px 2px 0;transform:rotate(45deg);margin:7px 7px 0 0;justify-self:end;transition:transform .2s,margin .2s}
+.st.open .chev{transform:rotate(-135deg);margin-top:13px}
+.st .x{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}.st.open .x{grid-template-rows:1fr}.st .x>div{overflow:hidden;min-height:0}
+.st .bd{padding:0 68px 20px 80px}
+@media (prefers-reduced-motion:reduce){.st .x,.st .chev{transition:none}}
+.st.next{background:var(--white)}
+.st:before{content:"";position:absolute;left:-48px;top:25px;width:20px;height:20px;border-radius:50%;background:var(--band);border:2px solid var(--line);box-sizing:border-box}
+.st.done:before{background:var(--orange);border-color:var(--orange)}
+.st.done:after{content:"";position:absolute;left:-41px;top:28px;width:5px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.st.next:before{border-color:var(--orange);background:var(--white)}
+.st .no{font-size:16px;line-height:30px;font-weight:600;color:var(--text)}
+
+.tag{display:inline-block;margin-left:10px;font-size:15px;line-height:22.5px;font-weight:600;padding:1px 8px;border-radius:5px;background:var(--orange);color:var(--ink)}.tag.now{background:var(--ink);color:var(--white)}
+.st h4{margin:0;font-size:20px;line-height:30px;font-weight:400;color:var(--ink)}.st.done h4,.st.next h4{font-weight:600}
+.st .tp{margin:0;font-size:16px;line-height:24px;color:var(--text)}
+.st .rd{display:grid;grid-template-columns:96px 1fr;gap:0 8px;margin:8px 0 0;font-size:16px;line-height:24px}.st .rd>span:first-child{font-weight:600;color:var(--text)}.st .pl{margin:0;padding:0;list-style:none}.st .pl li{margin:0 0 2px}.st .ml{list-style:none;margin:0;padding:0}.st .ml li{display:grid;grid-template-columns:72px 1fr;gap:0 8px;margin:0 0 2px}.st .ml b{font-weight:600;color:var(--text)}
+.st .ev{margin:8px 0 0;font-size:16px;line-height:24px;font-weight:600;color:var(--ink)}
+.st .d{display:block;font-size:18px;line-height:30px;font-weight:600;color:var(--ink)}.st .d small{font-size:15px;line-height:22.5px;font-weight:500;color:var(--text)}
+/* the primary materials of a class: its slides, recording, practice problems and textbook pages */
+.st .pm{margin:12px 0 4px;padding:12px 16px 12px 17px;background:var(--white);border-left:3px solid var(--orange);border-radius:0 5px 5px 0;font-size:16px;line-height:24px}.st.next .pm{background:var(--band)}
+.st .pm ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center}.st .pm a{font-weight:700}
+/* the slides of a class: the one control a student should find first, a slate button with an orange ring */
+.st .pm a.go{display:inline-block;padding:6px 18px;border-radius:5px;background:var(--slate);color:var(--white);box-shadow:0 0 0 3px rgba(246,139,31,.45),0 2px 10px rgba(246,139,31,.35);transition:background .15s,box-shadow .15s}
+.st .pm a.go:hover{background:var(--teal);text-decoration:none;box-shadow:0 0 0 3px rgba(246,139,31,.75),0 2px 14px rgba(246,139,31,.5)}
+.st .pm a.go:focus-visible{outline-offset:4px}
+.st .pm .bk{display:grid;grid-template-columns:80px 1fr;gap:0 8px}.st .pm ul+.bk{margin-top:6px}.st .pm .bk>span{font-weight:600;color:var(--text)}
+
+.calw{position:relative}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 40px;align-items:start}
+.mo h3{font-size:20px;line-height:30px;font-weight:700;margin:0 0 12px}.mo h3 span{font-weight:400;color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.grid>b{font-size:13px;line-height:18px;font-weight:600;color:var(--text);text-align:center;padding:0 0 8px}
+.dc{display:flex;justify-content:center;align-items:flex-start;height:46px;padding-top:3px}
+.dc.ex{background:var(--band)}.dc.exs{border-radius:6px 0 0 6px}.dc.exe{border-radius:0 6px 6px 0}.dc.exs.exe{border-radius:6px}
+.dc.off{background:repeating-linear-gradient(135deg,#ebe6df 0 2px,transparent 2px 7px)}
+.dc[data-cls]{cursor:pointer}
+.dn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;font-weight:500;color:var(--ink)}
+.dn.cls{background:var(--slate);color:var(--white);font-weight:600}
+.dn.ct{background:var(--purple);color:var(--white);font-weight:600}
+.dn.onl{box-shadow:inset 0 0 0 2px var(--slate);color:var(--slate);font-weight:700}
+.dn.miss{border:1.5px dashed #8d867d;color:var(--grey)}
+.dn.hol{color:var(--rust);font-weight:700}
+.dn.past{color:var(--grey)}.dn.past.cls{background:#d5dce1;color:var(--slate)}.dn.past.ct{background:#e6dcea;color:#5e3a6a}.dn.past.onl{box-shadow:inset 0 0 0 2px #a7b3bb;color:var(--slate)}
+.dn.out{color:#bdb6ad;font-weight:400}
+.dn.tdy{box-shadow:0 0 0 2px var(--ink);font-weight:700}
+.dn.tdy.cls,.dn.tdy.ct{box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--ink)}
+.dn.tdy.onl{box-shadow:inset 0 0 0 2px var(--slate),0 0 0 2px var(--white),0 0 0 4px var(--ink)}
+.dot{position:absolute;left:50%;top:calc(100% + 3px);width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--orange)}
+.dates{list-style:none;margin:14px 0 0;padding:14px 0 0;border-top:1px solid var(--line);font-size:15px;line-height:22px}
+.dates li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 10px;margin:0 0 8px}
+.dates .dt{font-weight:600;white-space:nowrap}.dates .pcs>span{display:block}
+.dates li.past{color:var(--text)}.dates li.past .dt{font-weight:500}
+.mk{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.mk.k-ct{background:var(--purple)}.mk.k-due{background:var(--orange)}.mk.k-hol{background:var(--rust)}.mk.k-term{background:var(--slate)}
+.mk.k-exam{border-radius:2px;background:var(--band);box-shadow:inset 0 0 0 1px #c9c1b6}
+.mk.k-onl{box-shadow:inset 0 0 0 2px var(--slate)}.mk.k-miss,.mk.k-off{box-shadow:inset 0 0 0 1.5px #9b948b}
+.legend{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;line-height:22px;font-weight:500;color:var(--text)}
+.legend>span{display:inline-flex;align-items:center;gap:10px}.legend i{display:inline-block}
+.legend .dn{width:20px;height:20px}.legend .dn.tdy{box-shadow:inset 0 0 0 2px var(--ink)}
+.lg-due{width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.lg-ex,.lg-off{width:26px;height:16px;border-radius:4px}
+.lg-ex{background:var(--band);box-shadow:inset 0 0 0 1px #d6cfc5}
+.lg-off{background:repeating-linear-gradient(135deg,#d9d3cb 0 2px,var(--white) 2px 6px);box-shadow:inset 0 0 0 1px #e1dbd3}
+.lg-hol{color:var(--rust);font-weight:700}
+.mtabs{display:none}
+.tip{position:absolute;z-index:20;transform:translate(-50%,calc(-100% - 12px));width:max-content;max-width:300px;background:var(--ink);color:var(--white);font-size:14px;line-height:20px;padding:8px 12px;border-radius:5px;pointer-events:none;box-shadow:0 4px 16px rgba(22,12,12,.2)}
+.tip:after{content:"";position:absolute;left:calc(50% + var(--ax,0px));bottom:-5px;width:10px;height:10px;margin-left:-5px;background:var(--ink);transform:rotate(45deg)}
+.tip b{font-weight:700}
+
+footer{margin:60px 0 0;background:var(--slate);color:var(--white);padding:50px 0}
+footer .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+footer h3{color:var(--white);font-size:20px;line-height:24px;font-weight:600;text-decoration:underline;margin:0 0 20px}
+footer p{margin:0 0 8px;font-size:15px;line-height:21px}
+footer a{color:var(--white);font-weight:400}
+footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,255,.8)}
+
+@media(max-width:860px){
+  .bar .page{min-height:56px}.nav{display:none}.brand img{width:40px;height:40px}
+  .band{padding:30px 0}.hero h1{font-size:34px;line-height:46px}.hero .course{font-size:20px;line-height:30px}
+  .teacher img{width:64px;height:64px}
+  .spec{grid-template-columns:1fr 1fr}.spec .c{padding:14px 16px 14px 0}.spec .c:not(:nth-child(4n+1)){border-left:0;padding-left:0}
+  .spec .c:nth-child(2n){border-left:1px solid var(--line);padding-left:16px}.spec .c:nth-child(n+3){border-top:1px solid var(--line)}
+  .sh{font-size:26px;line-height:36px;margin:48px 0 16px}.shrow{margin:48px 0 16px;gap:16px}.shrow h2{font-size:26px;line-height:36px}
+  .tools{width:100%;flex-wrap:wrap;gap:8px 16px}.sw{width:100%}.sw button{flex:1;justify-content:center;padding:0 12px}
+  .score{grid-template-columns:1fr;gap:0}.score .c{display:grid;grid-template-columns:64px 1fr;gap:0 16px;padding:12px 0;border-top:1px solid var(--line)}
+  .score .b{display:none}.score .v{font-size:30px;line-height:40px;margin:0;grid-row:span 2}.score p{margin:0}
+  .score a.c{display:grid;margin:0;padding:12px 0;border-radius:0}
+  .line{padding:8px 16px 8px 52px}.line:before,.line .prog{left:22px}
+  .part h3{position:static;width:auto;margin:0 0 8px 20px}.part h3 .pn{display:inline;margin-right:8px}
+  .st .hd{grid-template-columns:30px 1fr 20px;gap:0 12px;padding:16px 14px}.st .no,.st .chev{grid-row:1}.st h4,.st .d{grid-column:2}.st .chev{grid-column:3;margin-top:9px}.st.open .chev{margin-top:15px}.st .d{font-size:16px;line-height:24px}
+  .st .bd{padding:0 14px 16px 56px}.st .pm ul{gap:4px 20px}.st .pm .bk{grid-template-columns:1fr}.st .rd{grid-template-columns:1fr;gap:0}.st .ml li{display:block}.st .ml b{margin-right:8px}.st:before{left:-38px}.st.done:after{left:-31px}
+  .mtabs{display:flex;gap:6px;margin:0 0 20px}
+  .mtabs button{flex:1;font:inherit;font-size:15px;line-height:18px;font-weight:600;height:44px;padding:0;border:1px solid var(--line);border-radius:5px;background:var(--white);color:var(--text);cursor:pointer}
+  .mtabs button.on{background:var(--slate);border-color:var(--slate);color:var(--white)}
+  .months{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;gap:0 24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+  .months::-webkit-scrollbar{display:none}.mo{scroll-snap-align:start;min-width:0}
+  .months .dn{width:38px;height:38px;font-size:16px}.months .dc{height:54px}.legend{gap:8px 20px}
+  footer .cols{grid-template-columns:1fr}
+}
+@media print{
+  @page{margin:14mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bar,.band,.line,footer{background:none}
+  .bar,.brand,footer,footer h3,footer a,footer .end{color:var(--ink)}
+  .bar{border-bottom:1px solid var(--line)}
+  .nav,.xall,.mtabs,.tip,.st .chev{display:none!important}
+  .st .pm a.go{background:none;color:var(--teal);box-shadow:none;padding:0}
+  .sw button:not(.on){display:none}.sw button.on{background:none;border:0;color:var(--text);padding:0;height:auto}.sw button.on .chk{display:none}
+  .st .x{grid-template-rows:1fr!important}.st,.mo,.score .c,.spec .c,.legend{break-inside:avoid}h2,h3,.shrow{break-after:avoid}
+  .months{display:grid!important;grid-template-columns:1fr 1fr!important;grid-auto-flow:row!important;gap:28px 40px!important;overflow:visible!important}
+  footer{margin-top:40px;padding:24px 0 0;border-top:1px solid var(--line)}
+  a,.score a.c .l{color:var(--ink)}.score .go{display:none}
+}
+</style>
+<style>
+.back{display:inline-flex;align-items:center;gap:10px;margin:0 0 6px;font-size:15px;line-height:22.5px}
+.back:before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:2px}
+.login{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 20px;margin:0}
+.login label{font-weight:600}
+.login select,.login input[type=password]{display:block;font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--grey);border-radius:5px;height:48px;padding:0 12px;margin-top:4px}
+.login input[type=password]{width:290px;max-width:100%}
+.btn{font:inherit;font-weight:600;color:var(--white);background:var(--slate);border:0;border-radius:5px;height:48px;padding:0 24px;cursor:pointer}.btn:hover{background:var(--teal)}.btn:disabled{opacity:.6;cursor:default}
+.login .keep{display:flex;align-items:center;gap:10px;flex-basis:100%;font-weight:400}.keep input{width:20px;height:20px;margin:0;accent-color:var(--slate)}
+.hint{margin:16px 0 0;font-size:15px;line-height:22.5px;color:var(--text)}
+.err{margin:16px 0 0;font-weight:600;color:var(--rust)}.err:empty{display:none}
+.who{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin:0 0 20px}.who p{margin:0}
+.link{font:inherit;font-weight:600;color:var(--teal);background:none;border:0;padding:0;height:44px;cursor:pointer}.link:hover{text-decoration:underline}
+.logh{font-size:20px;line-height:30px;margin:32px 0 10px}
+.log{margin:0;padding:16px 20px;background:var(--band);border-radius:5px;font:400 15px/24px ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre}
+[hidden]{display:none!important}
+.fresh{margin:24px 0 0;font-size:15px;line-height:22.5px;color:var(--text)}
+.fresh.old{color:var(--rust);font-weight:600}
+.q{width:100%;border-collapse:collapse;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.q th{font-size:15px;line-height:22.5px;font-weight:700;text-align:left;padding:10px 20px 10px 0;border-bottom:1px solid var(--line)}
+.q td{padding:12px 20px 12px 0;border-bottom:1px solid var(--line);vertical-align:baseline}
+.q th:first-child,.q td:first-child{padding-left:12px;width:150px}
+.q td:first-child{font-weight:600}
+.q code{font:400 17px/30px ui-monospace,Menlo,Consolas,monospace}
+.q tr.me td{background:var(--cream)}.q tr.me td:first-child{box-shadow:inset 4px 0 0 var(--orange)}
+.jstate{font-weight:600;white-space:nowrap}.jstate.finished{color:#1d6b38}.jstate.failed,.jstate.stopped{color:var(--rust)}.jstate.running{color:var(--teal)}
+.none{margin:0;padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(max-width:760px){
+  .q thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .q tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;padding:14px 12px;border-bottom:1px solid var(--line)}
+  .q td,.q td:first-child{display:block;padding:0;border:0;width:auto}
+  .q td:before{content:attr(data-h);display:block;font-size:15px;line-height:20px;font-weight:400;color:var(--text)}
+  .q tr.me{background:var(--cream);box-shadow:inset 4px 0 0 var(--orange)}.q tr.me td:first-child{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="page">
+  <div class="brand"><img src="../img/uiu-logo.png" alt="" width="44" height="44"><span>United International University<small>Department of Computer Science and Engineering</small></span></div>
+  <nav class="nav" aria-label="Page"><a href="../#assessment">Assessment</a><a href="../#classes">Classes</a><a href="../#calendar">Calendar</a></nav>
+</div></header>
+<div class="band"><div class="page hero">
+  <a class="back" href="../">Natural Language Processing</a>
+  <h1>Job queue</h1>
+  <p class="lead">Each commit on the <b>main</b> branch of a group&rsquo;s repository becomes a job on the course server. The results of a job go to the <b>results</b> branch of the same repository.</p>
+</div></div>
+<div class="page">
+  <p class="fresh" id="fresh">Reading the queue.</p>
+  <h2 class="sh">Now in the queue</h2><div id="queue"></div>
+  <h2 class="sh" id="yours">Your group</h2>
+  <div id="out">
+    <form class="login" id="form">
+      <label>Group<select id="group" required><option value="">Choose</option></select></label>
+      <label>Password<input type="password" id="pass" autocomplete="current-password" autocapitalize="none" spellcheck="false" required></label>
+      <button class="btn" id="open">Show details</button>
+      <label class="keep"><input type="checkbox" id="keep">Remember on this device</label>
+    </form>
+    <p class="err" id="err" role="alert"></p>
+    <p class="hint">The password of your group is in the file QUEUE_PASSWORD.txt of your repository.</p>
+  </div>
+  <div id="in" hidden>
+    <div class="who"><p id="mine" aria-live="polite"></p><button class="link" id="leave">Log out</button></div>
+    <div id="jobs"></div>
+    <h3 class="logh" id="logh"></h3><pre class="log" id="log" tabindex="0"></pre>
+  </div>
+</div>
+<footer><div class="page">
+  <div class="cols">
+    <div><h3>Class hours</h3><p>Section BA, Saturday and Tuesday, 8:30&nbsp;am<br>Room:&nbsp;708</p><p>Section BB, Sunday and Wednesday, 12:31&nbsp;pm<br>Room:&nbsp;707</p></div>
+    <div><h3>Course teacher</h3><p><a href="https://cse.uiu.ac.bd/faculty/muhammad-anwarul-azim/">Muhammad Anwarul Azim</a>, Lecturer</p><p>Room:&nbsp;619&nbsp;(D)</p></div>
+    <div><h3>Links</h3><p><a href="https://github.com/Muhammad-Anwarul-Azim/uiu-nlp-263">Website repository on GitHub</a></p><p><a href="https://cse.uiu.ac.bd/">Department of CSE</a></p></div>
+  </div>
+  <p class="end">Department of Computer Science and Engineering, United International University.</p>
+</div></footer>
+<script>
+const DATA_URL = "https://raw.githubusercontent.com/uiu-nlp-263/queue-status/main/";
+const GROUPS = 22, STALE_MIN = 20, TZ = "Asia/Dhaka", STORE = "queue-login";
+const $ = id => document.getElementById(id);
+const WORD = { queued: "Waiting", waiting: "Waiting", running: "Running", finished: "Finished", failed: "Failed", stopped: "Stopped at the time limit" };
+let pub = null, unread = false, me = null, mine = null;      // me: { group, password, key, salt }
+
+for (let g = 0; g <= GROUPS; g++) $("group").add(new Option("Group " + g, g));
+
+const ms = s => s ? Date.parse(s) : null;
+const day = t => new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "numeric", month: "short" }).format(t);
+const clock = t => new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit", hour12: true }).format(t).toLowerCase();
+const when = s => { const t = ms(s); return t === null ? "" : (day(t) === day(Date.now()) ? "" : day(t) + ", ") + clock(t); };
+const dur = m => { m = Math.max(0, Math.round(m / 60000)); const h = Math.floor(m / 60); return m < 1 ? "under 1 min" : h ? h + " h" + (m % 60 ? " " + m % 60 + " min" : "") : m + " min"; };
+
+function table(rows, heads, cells, empty, marked) {
+  if (!rows.length) { const p = document.createElement("p"); p.className = "none"; p.textContent = empty; return p; }
+  const t = document.createElement("table"); t.className = "q";
+  const hr = t.createTHead().insertRow();
+  heads.forEach(h => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; hr.append(th); });
+  const b = t.createTBody();
+  rows.forEach(j => {
+    const tr = b.insertRow(); if (marked && marked(j)) tr.className = "me";
+    cells(j).forEach((c, k) => { const td = tr.insertCell(); td.dataset.h = heads[k]; td.append(c); });
+  });
+  return t;
+}
+const code = j => { const c = document.createElement("code"); c.textContent = j.commit; return c; };
+const state = j => { const s = document.createElement("span"); s.className = "jstate " + j.state; s.textContent = WORD[j.state] || j.state; return s; };
+
+function drawPublic() {
+  const f = $("fresh");
+  if (!pub) { f.textContent = unread ? "The queue could not be read. This page tries again every minute." : "Reading the queue."; f.classList.toggle("old", unread); return; }
+  const old = Date.now() - ms(pub.written) > STALE_MIN * 60000;
+  f.classList.toggle("old", old);
+  f.textContent = old ? `The last report from the server came at ${when(pub.written)}. The jobs below may have changed since then.`
+                      : `Last report from the server: ${when(pub.written)}, Dhaka time. A change can take about 6 minutes to appear here.`;
+  let place = 0;
+  const rows = [...pub.jobs.filter(j => j.state === "running"), ...pub.jobs.filter(j => j.state !== "running").map(j => ({ ...j, place: ++place }))];
+  $("queue").replaceChildren(table(rows, ["Group", "Job", "State"],
+    j => ["Group " + j.group, "Job " + j.n, j.place ? `Waiting, number ${j.place} in the queue` : state(j)],
+    "No job is running or waiting.", j => me && mine && j.group === me.group));
+}
+function drawMine() {
+  $("out").hidden = !!mine; $("in").hidden = !mine;
+  $("yours").textContent = mine ? "Group " + me.group : "Your group";
+  if (!mine) { $("jobs").replaceChildren(); $("log").textContent = $("logh").textContent = $("mine").textContent = ""; return; }
+  const now = Date.now(), J = mine.jobs, run = J.find(j => j.state === "running"), wait = J.find(j => !j.ended && j !== run);
+  const last = J.filter(j => j.ended).sort((a, b) => ms(b.ended) - ms(a.ended))[0];
+  $("mine").textContent = run ? `Job ${run.n} has been running for ${dur(now - ms(run.started))}. It is stopped after ${dur(run.limit_hours * 3600000)}.`
+    : wait ? `Job ${wait.n} has been waiting for ${dur(now - ms(wait.queued))}.`
+    : last ? `No job is running or waiting. Job ${last.n} ended at ${when(last.ended)}.` : "Your group has no job yet.";
+  $("jobs").replaceChildren(table([...J].sort((a, b) => b.n - a.n), ["Job", "Commit", "State", "Queued", "Started", "Time taken"],
+    j => ["Job " + j.n, code(j), state(j), when(j.queued), when(j.started) || "Not yet",
+          j.started ? dur((j.ended ? ms(j.ended) : now) - ms(j.started)) + (j.ended ? "" : " so far") : "None yet"], "No job yet."));
+  const has = !!(mine.log && mine.log.text);
+  $("log").hidden = $("logh").hidden = !has;
+  if (has) { $("logh").textContent = `Last lines of the log of job ${mine.log.n}`; $("log").textContent = mine.log.text; }
+}
+const draw = () => { drawPublic(); drawMine(); };
+
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const file = g => "g" + String(g).padStart(2, "0");
+async function get(name) { const r = await fetch(DATA_URL + name, { cache: "no-cache" }); if (!r.ok) throw new Error(r.status === 404 ? "absent" : "unread"); return r.json(); }
+async function keyOf(password, b) {
+  const plain = password.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(plain), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(b.salt), iterations: b.rounds }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+}
+async function openBox(who) {                  // throws "unread" if the file is missing and "password" if it does not open
+  const b = await get(file(who.group) + ".json");
+  if (!who.key || who.salt !== b.salt) { who.key = await keyOf(who.password, b); who.salt = b.salt; }
+  let raw;
+  try { raw = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(b.nonce), additionalData: new TextEncoder().encode(file(who.group)) }, who.key, bytes(b.box)); }
+  catch (e) { throw new Error("password"); }
+  return JSON.parse(new TextDecoder().decode(raw));
+}
+const store = { get() { try { return JSON.parse(localStorage.getItem(STORE)); } catch (e) { return null; } },
+  set(v) { try { v ? localStorage.setItem(STORE, JSON.stringify(v)) : localStorage.removeItem(STORE); } catch (e) {} } };
+function leave() { me = mine = null; store.set(null); $("pass").value = ""; $("keep").checked = false; draw(); }
+
+async function login(group, password, keep) {
+  const who = { group, password };
+  $("err").textContent = ""; $("open").disabled = true;
+  try { const d = await openBox(who); me = who; mine = d; if (keep) store.set({ group, password }); $("pass").value = ""; }
+  catch (e) {
+    if (e.message === "password") { store.set(null); $("err").textContent = `This password does not open the details of Group ${group}.`; }
+    else if (e.message === "absent") $("err").textContent = `Group ${group} is not connected to the server yet.`;
+    else $("err").textContent = `The details of Group ${group} could not be read. Try again in a few minutes.`;
+  }
+  $("open").disabled = false; draw();
+}
+$("form").onsubmit = e => { e.preventDefault(); login(+$("group").value, $("pass").value, $("keep").checked); };
+$("leave").onclick = leave;
+
+async function read() {
+  try { pub = await get("status.json"); unread = false; } catch (e) { unread = true; }
+  const who = me;
+  if (who) try { const d = await openBox(who); if (me === who) mine = d; } catch (e) { if (e.message === "password" && me === who) { leave(); $("err").textContent = "The password of your group has changed."; } }
+  draw();
+}
+const kept = store.get();
+if (kept) { $("group").value = kept.group; login(kept.group, kept.password, true); }
+read(); setInterval(read, 60000); setInterval(draw, 15000);
+</script>
+</body>
+</html>
