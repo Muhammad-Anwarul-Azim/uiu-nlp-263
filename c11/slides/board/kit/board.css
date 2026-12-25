@@ -21,7 +21,8 @@
 .reveal section.b7 .b7-cap { position: absolute; left: var(--pad-side); right: var(--pad-side); bottom: calc(var(--pad-bottom) + var(--spacing-03)); margin: 0;
   min-height: 36px; font-family: var(--sans); font-weight: var(--weight-regular); font-size: 28px; line-height: 36px; color: var(--text-primary);
   text-wrap: pretty; transition: opacity .2s; }
-.reveal section.b7 .b7-cap.swap { opacity: 0; }
+/* while its words change the caption has the class swap; it must stay a block, because .swap of theme/course.scss is a grid */
+.reveal section.b7 .b7-cap.swap { display: block; opacity: 0; }
 .reveal section.b7 .b7-cap b { font-weight: var(--weight-semibold); }
 /* a Problem line is red and a Solved line green, the whole line in semibold */
 .reveal section.b7 .b7-cap.b7-bad, .reveal section.b7 .b7-cap.b7-bad .b7-problem { color: var(--support-error); font-weight: var(--weight-semibold); }

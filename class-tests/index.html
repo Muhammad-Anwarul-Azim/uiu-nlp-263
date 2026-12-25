@@ -6,11 +6,11 @@
 <!-- The Class tests page. build.py puts the style, header and footer of ../index.html at the three
      site: markers, with their links made relative to this folder; the style below adds only this page's parts. -->
 <title>Class tests, Natural Language Processing, UIU, Fall 2026</title>
-<meta name="description" content="Class Test 1: its topics, the question format, the practice problems and the practice slides.">
+<meta name="description" content="Class Test 2: the dates, the topics, the slides to read and a sample question with its solution. Class Test 1: the topics and the practice problems.">
 <link rel="canonical" href="https://muhammad-anwarul-azim.github.io/uiu-nlp-263/class-tests/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Class tests, Natural Language Processing, UIU, Fall 2026">
-<meta property="og:description" content="Class Test 1: its topics, the question format, the practice problems and the practice slides.">
+<meta property="og:description" content="Class Test 2: the dates, the topics, the slides to read and a sample question with its solution. Class Test 1: the topics and the practice problems.">
 <meta property="og:url" content="https://muhammad-anwarul-azim.github.io/uiu-nlp-263/class-tests/">
 <meta property="og:image" content="https://muhammad-anwarul-azim.github.io/uiu-nlp-263/img/preview.png">
 <meta property="og:image:width" content="1200">
@@ -209,6 +209,7 @@ footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,2
 .ct p{margin:0;max-width:38em}.ct p+p{margin-top:10px}
 .ct ol{margin:0;padding:0 0 0 1.3em;max-width:38em}.ct ol li{margin:0 0 6px;padding-left:4px}.ct ol li:last-child{margin:0}
 .files{list-style:none;display:flex;flex-wrap:wrap;gap:8px 32px;margin:14px 0 0;padding:0}
+.rl{list-style:none;margin:0;padding:0;max-width:38em}.rl li+li{margin-top:14px}.rl span{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:2px}
 @media(max-width:860px){.ct>section{grid-template-columns:1fr;gap:6px 0;padding:20px 0}.files{gap:8px 24px}}
 @media print{.back{display:none}}
 </style>
@@ -222,9 +223,48 @@ footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,2
   <a class="back" href="../">Natural Language Processing</a>
   <h1>Class tests</h1>
   <p class="course">CSE&nbsp;4811 / DS&nbsp;4213, Fall&nbsp;2026</p>
-  <p class="lead">There are four class tests, 20 marks in all. Each test is written on paper, in class, in 25 minutes.</p>
+  <p class="lead">There are four class tests, 20 marks in all. Each test is written on paper, in class.</p>
 </div></div>
 <div class="page">
+<h2 class="sh" id="ct2">Class Test 2</h2>
+<div class="ct">
+  <section>
+    <h3>Date and time</h3>
+    <div>
+      <p><b>Section BA:</b> Saturday, 26 December 2026, in the 8:30&nbsp;am class, room 708.</p>
+      <p><b>Section BB:</b> Sunday, 27 December 2026, in the 12:31&nbsp;pm class, room 707.</p>
+      <p>The test takes 40 minutes. Please bring a scientific calculator.</p>
+    </div>
+  </section>
+  <section>
+    <h3>Topics</h3>
+    <ol>
+      <li>The transformer from input to output: the embedding, the attention block, the MLP, the residual connection, the unembedding and softmax, with the size of each matrix.</li>
+      <li>The number of parameters in each part of the model.</li>
+      <li>One attention head by hand: queries, keys and values, the scaled attention scores, the attention weights and the output of the head.</li>
+      <li>From the output of the head to the probabilities of the next word: the residual connection, the logits and softmax.</li>
+      <li>Generating text: choosing the next word by top-<i>p</i> sampling.</li>
+    </ol>
+  </section>
+  <section>
+    <h3>Slides to read</h3>
+    <ul class="rl">
+      <li><b>Class 7, Transformer overview:</b> slides 3 to 24. <span><a href="../c07/slides/c07.html">Slides</a> <a href="../c07/slides/c07.pdf">Slides as PDF</a></span></li>
+      <li><b>Class 8, Attention:</b> slides 3 to 17. <span><a href="../c08/slides/c08.html">Slides</a> <a href="../c08/slides/c08.pdf">Slides as PDF</a></span></li>
+      <li><b>Class 11, Generating text:</b> slides 3 to 11. <span><a href="../c11/slides/c11.html">Slides</a> <a href="../c11/slides/c11.pdf">Slides as PDF</a></span></li>
+    </ul>
+  </section>
+  <section>
+    <h3>Sample question</h3>
+    <div>
+      <p>The question in the test will be similar to this sample. Only the tokens and the values will be different. The dimensions of the matrices and the amount of calculation will be almost the same.</p>
+      <p>The PDF gives the question, then the solution with an explanation of each step, and the marking rubric. Try the question before you read the solution.</p>
+      <ul class="files">
+        <li><a href="../ct2/sample/ct2_sample_question.pdf">Sample question with solution</a></li>
+      </ul>
+    </div>
+  </section>
+</div>
 <h2 class="sh" id="ct1">Class Test 1</h2>
 <div class="ct">
   <section>
@@ -239,7 +279,7 @@ footer .end{margin:40px 0 0;font-size:15px;line-height:21px;color:rgba(255,255,2
   </section>
   <section>
     <h3>Questions</h3>
-    <p>Each question gives four statements, A to D. Write the set of the false statements, which may be empty or may hold all four, and correct each false statement by stating the right fact.</p>
+    <p>Each question gives four statements, A to D. The test takes 25 minutes. Write the set of the false statements, which may be empty or may hold all four, and correct each false statement by stating the right fact.</p>
   </section>
   <section>
     <h3>Practice</h3>

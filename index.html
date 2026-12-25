@@ -276,8 +276,9 @@ const CD=JSON.parse(document.getElementById("class-data").textContent);
 const P=["Words to probabilities","The transformer","Evaluation","Training and inference at scale","The assistant","Retrieval and agents"];
 // a row: [number, part, BA date, BB date, title]; "o" after a date marks an online class; "rN" is a row without a number
 const C=[[1,0,"2026-10-27","2026-10-28","Introduction to natural language processing"],[2,0,"2026-10-31","2026-11-01","Classification with probabilities"],[3,0,"2026-11-10","2026-11-08","n-gram language models"],[4,0,"2026-11-14","2026-11-15","The neural language model"],[5,0,"2026-11-17","2026-11-18","Word vectors"],["r1",0,"2026-11-21","2026-11-22","Recap and practice for Class test 1"],[6,0,"2026-11-24","2026-11-25","Class test 1"],[7,1,"2026-11-26o","2026-11-26o","Transformer overview"],[8,1,"2026-11-28","2026-11-29","One attention head"],[9,1,"2026-12-01","2026-12-02","Attention from the top down"],[10,1,"2026-12-15","2026-12-13","The full transformer block"],[11,1,"2026-12-19","2026-12-17o","Generating text"],[12,1,"2026-12-22","2026-12-20","Prompting a model"],[13,2,"2026-12-26","2026-12-23","Pre-training and scaling"],[14,3,"2026-12-29","2026-12-27","Evaluation and benchmarks"],[15,3,"2026-12-31o","2026-12-30","Training on many GPUs"],[16,3,"2027-01-02","2027-01-03","Fast inference and long context"],[17,4,"2027-01-05","2027-01-06","Fine-tuning"],[18,4,"2027-01-09","2027-01-10","Learning from feedback"],[19,4,"2027-01-12","2027-01-13","Reasoning"],[20,5,"2027-01-16","2027-01-17","Retrieval-augmented generation"],[21,5,"2027-01-19","2027-01-20","Agents and tool use"]];
-// class tests and term paper milestones by class, and other due dates by day: each only once it is announced
-const CT={6:"Class test 1"},MS={},DL={};
+// class tests and term paper milestones by class, and other due dates by day: each only once it is announced;
+// a class test that falls on different classes in the two sections is given by section
+const CT={6:"Class test 1",13:{BA:"Class test 2"},14:{BB:"Class test 2"}},MS={},DL={};
 const EV=[["2026-10-27","term","Classes begin"],["2026-11-07","hol","Holiday"],["2026-12-05","exam","Mid-term exams","2026-12-12"],["2026-12-16","hol","Holiday"],["2026-12-23","term","Withdrawal closes"],["2026-12-25","hol","Christmas"],["2027-01-20","term","Last class day"],["2027-01-21","off","Classes suspended","2027-01-24"],["2027-01-24","hol","Shab-e-Barat"],["2027-01-25","exam","Final exams","2027-02-01"]];
 const MISS={BA:["2026-11-03","2026-11-05","2026-11-09","2026-11-12"],BB:["2026-11-04","2026-11-11","2026-11-30"]},TODAY=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Dhaka"}),SKEY="uiu-nlp-263-section";
 const TERM=["2026-10-27","2027-02-01"],MONTHS=[[2026,9],[2026,10],[2026,11],[2027,0]];
@@ -298,8 +299,8 @@ let sec=(()=>{const q={ba:"BA",bb:"BB"}[(new URLSearchParams(location.search).ge
   try{if(q)localStorage.setItem(SKEY,q);else{const v=localStorage.getItem(SKEY);if(v=="BA"||v=="BB")return v}}catch(e){}return q||"BA"})();
 
 // a class is done once its day has passed in Dhaka; the first class not done is the next one
-function schedule(){const di=sec=="BA"?2:3,s=C.map(c=>{const d=CD[c[0]]||{};return {no:c[0],part:c[1],title:c[4],date:c[di].slice(0,10),online:c[di].endsWith("o"),
-    ct:CT[c[0]],ms:MS[c[0]],events:[CT[c[0]],MS[c[0]]].filter(e=>e&&e!=c[4]),mat:d.mat||{},top:d.top||"",read:d.read||{}}});
+function schedule(){const di=sec=="BA"?2:3,ct=n=>typeof CT[n]=="object"?CT[n][sec]:CT[n],s=C.map(c=>{const d=CD[c[0]]||{};return {no:c[0],part:c[1],title:c[4],date:c[di].slice(0,10),online:c[di].endsWith("o"),
+    ct:ct(c[0]),ms:MS[c[0]],events:[ct(c[0]),MS[c[0]]].filter(e=>e&&e!=c[4]),mat:d.mat||{},top:d.top||"",read:d.read||{}}});
   s.forEach(c=>{c.done=!!c.date&&c.date<TODAY;c.today=c.date==TODAY});const nx=s.find(c=>!c.done);if(nx)nx.next=true;return s}
 function keyDates(s){const L=[],add=(k,kind,sh,t,k2)=>L.push({k,k2:k2||k,kind,s:sh,t:t||sh}),o={term:0,exam:1,off:2,ct:3,onl:4,due:5,hol:6,miss:7};
   EV.forEach(([k,kind,t,k2])=>add(k,kind,t,0,k2));
