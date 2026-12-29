@@ -1,0 +1,46 @@
+/* The pictures of the class 14 deck, Tokenization (board/scenes/05-shared.js). The kit's board.css gives the board
+   its type, its box and its key colors; these rules add the pieces that this deck draws. Fills are Blue 40 (bars,
+   squares, rows of numbers), Purple 20 (what a key term names) and Gray 30 (what is fixed or empty); Blue 60, red
+   and green are lines. */
+
+/* an example word in a caption: bold IBM Plex Mono, and Kohinoor Bangla for a Bangla word */
+.reveal section.b7 .b7-cap .ex { font-family: "IBM Plex Mono", "Kohinoor Bangla", "Noto Sans Bengali", Menlo, monospace; font-weight: 700; }
+.reveal section.b7 .b7-ask .ex { font-family: "IBM Plex Mono", "Kohinoor Bangla", "Noto Sans Bengali", Menlo, monospace; font-weight: 700; }
+.reveal .b7-stage text.bn { font-family: var(--bangla); font-weight: 700; }
+
+/* a word with a hyphen stays in one line (kit/20-engine.js, boardCapHTML) */
+.reveal section.b7 :is(.b7-cap, .b7-ask) .nb { white-space: nowrap; }
+
+/* a box is white with an ink line of 1.5 px (the kit draws it gray) */
+.b7-stage .box { stroke: var(--fg); }
+
+/* fills */
+.b7-stage .b40 { fill: var(--blue-40); stroke: none; }
+.b7-stage .quiet { fill: #e0e0e0; stroke: none; }
+.b7-stage .soft { fill: var(--layer-01); stroke: none; }
+.b7-stage .piece14 { fill: var(--blue-40); stroke: var(--fg); stroke-width: 0; }
+
+/* a box of the byte frame: a bit; a fixed bit of the pattern is gray */
+.b7-stage .bit { fill: var(--bg); stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .bit.fixed { fill: #e0e0e0; }
+
+/* lines */
+.b7-stage .fr { fill: none; stroke-width: 2.5; }
+.b7-stage .fr.fr-blue { stroke: var(--blue-60); }
+.b7-stage .fr.fr-red { stroke: var(--support-error); }
+.b7-stage .fr.fr-green { stroke: var(--support-success); }
+.b7-stage .under14 { fill: none; stroke: var(--blue-60); stroke-width: 3; }
+.b7-stage .spmark { fill: none; stroke: var(--mark-context); stroke-width: 2; }
+.b7-stage .cut14 { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .ink14 { fill: none; stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .keyline { fill: none; stroke: var(--key); stroke-width: 2.5; }
+.b7-stage .hd14 { fill: var(--fg); stroke: none; }
+
+/* text roles */
+.reveal .b7-stage text.dim14 { fill: var(--text-secondary); }
+.reveal .b7-stage text.red14 { fill: var(--support-error); }
+.reveal .b7-stage text.key14 { fill: var(--key); font-weight: 600; }
+.reveal .b7-stage text.x14 { fill: var(--text-secondary); }
+
+/* the vocabulary where its name is first taught */
+.b7-stage .box.voc { fill: #e8daff; }
