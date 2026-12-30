@@ -41,3 +41,6 @@
 .reveal .b7-stage text.red14 { fill: var(--support-error); }
 .reveal .b7-stage text.key14 { fill: var(--key); font-weight: 600; }
 .reveal .b7-stage text.x14 { fill: var(--text-secondary); }
+
+/* the vocabulary where its name is first taught */
+.b7-stage .box.voc { fill: #e8daff; }

@@ -1,0 +1,9 @@
+/* pieces that this deck adds to the boards of c14-bpe-steps */
+.b7-stage .cell { fill: var(--bg); fill-opacity: 0; stroke: var(--mark-quiet); stroke-width: 1; }
+.b7-stage .fillkey { fill: #e8daff; stroke: none; }
+.b7-stage .whitebox { fill: var(--bg); stroke: none; }
+.b7-stage .b60 { fill: var(--blue-60); stroke: none; }
+.b7-stage .b40.edge { stroke: var(--fg); stroke-width: 1.5; }
+.b7-stage .att { fill: var(--bg); stroke: var(--mark-context); stroke-width: 1; }
+.b7-stage .att.low { fill: var(--blue-40); stroke: var(--bg); }
+.b7-stage .wordgap { fill: none; stroke: var(--blue-60); stroke-width: 2.5; }

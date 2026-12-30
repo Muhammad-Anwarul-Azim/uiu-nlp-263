@@ -160,125 +160,116 @@
   <img class="k-logo" src="../../theme/uiu-logo.png" alt="United International University">
 </div>
 </section>
-<section id="why-text-needs-tokens" class="slide level2 divider dark" data-background-color="#161616" data-section="Why text needs tokens">
-<h2>Why text needs tokens</h2>
-<p class="lead">A model computes with numbers, so a text must become a row of numbers before the model can read it.</p>
+<section id="one-byte" class="slide level2 b7 cap-top" data-scene="byte" data-section="Bytes and characters">
+<h2>One byte</h2>
 </section>
-<section id="from-text-to-numbers" class="slide level2 b7 cap-top" data-scene="p1-ids">
-<h2>From text to numbers</h2>
+<section id="english-in-one-byte" class="slide level2 b7 cap-top" data-scene="english">
+<h2>English in one byte</h2>
 </section>
-<section id="a-new-word" class="slide level2 b7 cap-top" data-scene="p1-oov">
-<h2>A new word</h2>
+<section id="a-word-in-bytes" class="slide level2 b7 cap-top" data-scene="rice">
+<h2>A word in bytes</h2>
 </section>
-<section id="unicode-and-bytes" class="slide level2 divider dark" data-background-color="#161616" data-section="Unicode and bytes">
-<h2>Unicode and bytes</h2>
-<p class="lead">Before a text can be cut into tokens, we must know what a computer stores for one letter.</p>
+<section id="two-bytes" class="slide level2 b7 cap-top" data-scene="two">
+<h2>Two bytes</h2>
 </section>
-<section id="code-points" class="slide level2 b7 cap-top" data-scene="p2-codepoint">
-<h2>Code points</h2>
+<section id="numbers-up-to-65535" class="slide level2 b7 cap-top" data-scene="fits">
+<h2>Numbers up to 65,535</h2>
 </section>
-<section id="utf-8" class="slide level2 b7 cap-top" data-scene="p2-utf8">
-<h2>UTF-8</h2>
+<section id="the-characters-of-the-world" class="slide level2 b7 cap-top" data-scene="world">
+<h2>The characters of the world</h2>
 </section>
-<section id="three-bytes-for-one-letter" class="slide level2 b7 cap-top" data-scene="p2-three">
-<h2>Three bytes for one letter</h2>
+<section id="unicode" class="slide level2 b7 cap-top" data-scene="unicode">
+<h2>Unicode</h2>
 </section>
-<section id="a-row-of-bytes" class="slide level2 b7 cap-top" data-scene="p2-bytes">
-<h2>A row of bytes</h2>
+<section id="bangla-in-unicode" class="slide level2 b7 cap-top" data-scene="bangla">
+<h2>Bangla in Unicode</h2>
 </section>
-<section id="byte-pair-encoding" class="slide level2 divider dark" data-background-color="#161616" data-section="Byte-pair encoding">
-<h2>Byte-pair encoding</h2>
-<p class="lead">The training text itself can decide which pieces deserve a token of their own.</p>
+<section id="one-character-or-two" class="slide level2 b7 cap-top" data-scene="plain">
+<h2>One character or two</h2>
 </section>
-<section id="counting-pairs" class="slide level2 b7 cap-top" data-scene="p3-count">
+<section id="from-numbers-to-bytes" class="slide level2 b7 cap-top" data-scene="utf8">
+<h2>From numbers to bytes</h2>
+</section>
+<section id="words-as-tokens" class="slide level2 b7 cap-top" data-scene="words" data-section="Words, characters and subwords">
+<h2>Words as tokens</h2>
+</section>
+<section id="one-word-many-forms" class="slide level2 b7 cap-top" data-scene="family">
+<h2>One word, many forms</h2>
+</section>
+<section id="the-growth-of-the-vocabulary" class="slide level2 b7 cap-top" data-scene="growth">
+<h2>The growth of the vocabulary</h2>
+</section>
+<section id="the-cost-of-a-large-vocabulary" class="slide level2 b7 cap-top" data-scene="embed">
+<h2>The cost of a large vocabulary</h2>
+</section>
+<section id="characters-as-tokens" class="slide level2 b7 cap-top" data-scene="chars">
+<h2>Characters as tokens</h2>
+</section>
+<section id="the-same-training-budget" class="slide level2 b7 cap-top" data-scene="budget">
+<h2>The same training budget</h2>
+</section>
+<section id="the-attention-pattern" class="slide level2 b7 cap-top" data-scene="attn">
+<h2>The attention pattern</h2>
+</section>
+<section id="subwords" class="slide level2 b7 cap-top" data-scene="subword">
+<h2>Subwords</h2>
+</section>
+<section id="the-tokenizer" class="slide level2 b7 cap-top" data-scene="machine" data-section="Byte-pair encoding">
+<h2>The tokenizer</h2>
+</section>
+<section id="letters-as-tokens" class="slide level2 b7 cap-top" data-scene="start">
+<h2>Letters as tokens</h2>
+</section>
+<section id="counting-pairs" class="slide level2 b7 cap-top" data-scene="count">
 <h2>Counting pairs</h2>
 </section>
-<section id="the-first-merge" class="slide level2 b7 cap-top" data-scene="p3-merge">
+<section id="the-first-merge" class="slide level2 b7 cap-top" data-scene="merge1">
 <h2>The first merge</h2>
 </section>
-<section id="the-second-and-third-merge" class="slide level2 b7 cap-top" data-scene="p3-again">
-<h2>The second and third merge</h2>
+<section id="the-second-merge" class="slide level2 b7 cap-top" data-scene="merge2">
+<h2>The second merge</h2>
 </section>
-<section id="merge-rules" class="slide level2 b7 cap-top" data-scene="p3-rules">
-<h2>Merge rules</h2>
+<section id="the-third-merge" class="slide level2 b7 cap-top" data-scene="merge3">
+<h2>The third merge</h2>
 </section>
-<section id="byte-level-bpe" class="slide level2 b7 cap-top" data-scene="p3-bytes">
-<h2>Byte-level BPE</h2>
+<section id="the-fourth-merge" class="slide level2 b7 cap-top" data-scene="merge4">
+<h2>The fourth merge</h2>
 </section>
-<section id="the-space" class="slide level2 b7 cap-top" data-scene="p3-space">
-<h2>The space</h2>
+<section id="the-end-of-the-training" class="slide level2 b7 cap-top" data-scene="stop">
+<h2>The end of the training</h2>
 </section>
-<section id="the-new-word-again" class="slide level2 b7 cap-top" data-scene="p3-nounk">
-<h2>The new word again</h2>
+<section id="the-trained-tokenizer" class="slide level2 b7 cap-top" data-scene="result">
+<h2>The trained tokenizer</h2>
 </section>
-<section id="vocabulary-size" class="slide level2 divider dark" data-background-color="#161616" data-section="Vocabulary size">
-<h2>Vocabulary size</h2>
-<p class="lead">The designer chooses how many merges to make, and the choice trades the length of a text against the size of the model.</p>
+<section id="applying-the-merge-rules" class="slide level2 b7 cap-top" data-scene="apply">
+<h2>Applying the merge rules</h2>
 </section>
-<section id="the-number-of-merges" class="slide level2 b7 cap-top" data-scene="p4-stair">
-<h2>The number of merges</h2>
+<section id="from-tokens-to-numbers" class="slide level2 b7 cap-top" data-scene="numbers">
+<h2>From tokens to numbers</h2>
 </section>
-<section id="compression-ratio" class="slide level2 b7 cap-top" data-scene="p4-ratio">
+<section id="the-same-steps-in-bangla" class="slide level2 b7 cap-top" data-scene="bn-train" data-section="Bangla">
+<h2>The same steps in Bangla</h2>
+</section>
+<section id="compression-ratio" class="slide level2 b7 cap-top" data-scene="compress">
 <h2>Compression ratio</h2>
 </section>
-<section id="the-best-size" class="slide level2 b7 cap-top" data-scene="p4-tao" data-leave-out="yes">
-<h2>The best size</h2>
+<section id="bangla-in-the-training-text" class="slide level2 b7 cap-top" data-scene="share">
+<h2>Bangla in the training text</h2>
 </section>
-<section id="the-cost-of-bangla" class="slide level2 divider dark" data-background-color="#161616" data-section="The cost of Bangla">
-<h2>The cost of Bangla</h2>
-<p class="lead">The same tokenizer serves English well and leaves Bangla in small pieces.</p>
-</section>
-<section id="one-sentence-two-languages" class="slide level2 b7 cap-top" data-scene="p5-two">
-<h2>One sentence, two languages</h2>
-</section>
-<section id="two-tokens-for-one-letter" class="slide level2 b7 cap-top" data-scene="p5-rule">
-<h2>Two tokens for one letter</h2>
-</section>
-<section id="tokenization-parity" class="slide level2 b7 cap-top" data-scene="p5-parity">
-<h2>Tokenization parity</h2>
-</section>
-<section id="fertility" class="slide level2 b7 cap-top" data-scene="p5-fertility">
-<h2>Fertility</h2>
-</section>
-<section id="failures-of-tokenization" class="slide level2 divider dark" data-background-color="#161616" data-section="Failures of tokenization">
-<h2>Failures of tokenization</h2>
-<p class="lead">Some mistakes of a model begin before the model, in the way its text was cut.</p>
-</section>
-<section id="numbers-in-pieces" class="slide level2 b7 cap-top" data-scene="p6-numbers">
-<h2>Numbers in pieces</h2>
-</section>
-<section id="cutting-from-the-right" class="slide level2 b7 cap-top" data-scene="p6-right" data-leave-out="yes">
-<h2>Cutting from the right</h2>
-</section>
-<section id="glitch-tokens" class="slide level2 b7 cap-top" data-scene="p6-glitch">
-<h2>Glitch tokens</h2>
-</section>
-<section id="bits-per-byte" class="slide level2 b7 cap-top" data-scene="p6-bpb">
-<h2>Bits per byte</h2>
-</section>
-<section id="practice" class="slide level2 divider dark" data-background-color="#161616" data-section="Practice">
-<h2>Practice</h2>
-<p class="lead">Now you encode a letter, merge pairs and compare two models by hand.</p>
-</section>
-<section id="utf-8-by-hand" class="slide level2 b7 cap-top" data-scene="p7-utf8">
-<h2>UTF-8 by hand</h2>
-</section>
-<section id="bpe-merges-by-hand" class="slide level2 b7 cap-top" data-scene="p7-bpe">
-<h2>BPE merges by hand</h2>
-</section>
-<section id="bits-per-byte-by-hand" class="slide level2 b7 cap-top" data-scene="p7-bpb">
-<h2>Bits per byte by hand</h2>
+<section id="two-reasons-for-the-cost" class="slide level2 b7 cap-top" data-scene="why">
+<h2>Two reasons for the cost</h2>
 <!-- The board is loaded here, in the last board slide of the deck, so that every slide is in the page and
      Reveal.initialize has not run yet when board.js adds the fragments. GSAP and MathJax are kept in board/lib/. -->
 <link rel="stylesheet" href="board/kit/board.css">
 <link rel="stylesheet" href="board/c14.css">
+<link rel="stylesheet" href="extra.css">
 <script src="../../theme/d3/d3.min.js"></script>
 <script src="board/lib/gsap.min.js"></script>
 <script>
 window.MathJax = { svg: { fontCache: 'none' }, startup: { typeset: false } };
 </script>
 <script src="board/lib/tex-svg-full.js"></script>
-<script src="board/board.js"></script>
+<script src="board.js"></script>
 <script>
 /* The slides without a board (the cover, the section slides, References, the last slide) come in with a short motion
    when the deck moves forward to them. html.k-in allows it: not in still mode, not in print, not when the reader has
@@ -339,21 +330,16 @@ html.k-in .reveal section.present .k-refs p { animation: k-rise-8 .35s var(--eas
 <h2>References</h2>
 <div class="k-refs">
 <div>
-<p>Jurafsky, D. and Martin, J. H. (2026). Speech and Language Processing, 3rd ed. draft. <span class="so">Stanford University. Sections 2.3 to 2.5.</span></p>
-<p>Mielke, S. J. et al. (2021). Between words and characters. <span class="so">arXiv:2112.10508. Johns Hopkins University.</span></p>
 <p>Sennrich, R., Haddow, B. and Birch, A. (2016). Neural machine translation of rare words with subword units. <span class="so">ACL 2016. University of Edinburgh.</span></p>
 <p>Radford, A. et al. (2019). Language models are unsupervised multitask learners. <span class="so">Technical report. OpenAI.</span></p>
-<p>Kudo, T. and Richardson, J. (2018). SentencePiece. <span class="so">EMNLP 2018 System Demonstrations. Google.</span></p>
-<p>Gao, L. et al. (2020). The Pile. <span class="so">arXiv:2101.00027. EleutherAI.</span></p>
+<p>Brown, T. et al. (2020). Language models are few-shot learners. <span class="so">NeurIPS 2020. OpenAI. Word counts: github.com/openai/gpt-3.</span></p>
+<p>Hoffmann, J. et al. (2022). Training compute-optimal large language models. <span class="so">NeurIPS 2022. DeepMind.</span></p>
 </div>
 <div>
-<p>Goldman, O. et al. (2024). Unpacking tokenization. <span class="so">Findings of EMNLP 2024. Google Research.</span></p>
-<p>Tao, C. et al. (2024). Scaling laws with vocabulary. <span class="so">NeurIPS 2024. The University of Hong Kong.</span></p>
 <p>Petrov, A. et al. (2023). Language model tokenizers introduce unfairness between languages. <span class="so">NeurIPS 2023. University of Oxford.</span></p>
-<p>Rust, P. et al. (2021). How good is your tokenizer? <span class="so">ACL 2021. Technical University of Darmstadt.</span></p>
-<p>Qwen Team (2024). Qwen2.5 technical report. <span class="so">arXiv:2412.15115. Alibaba.</span></p>
-<p>Singh, A. K. and Strouse, D. J. (2024). Tokenization counts. <span class="so">arXiv:2402.14903. University College London.</span></p>
-<p>Rumbelow, J. and Watkins, M. (2023). SolidGoldMagikarp. <span class="so">LessWrong, 5 February 2023. SERI-MATS.</span></p>
+<p>The Unicode Consortium (2026). The Unicode Standard, version 18.0.</p>
+<p>Ethnologue (2026). How many languages are there in the world? <span class="so">SIL International.</span></p>
+<p>Misra, R. (2022). News category dataset. <span class="so">arXiv:2209.11429.</span></p>
 </div>
 </div>
 </section>
